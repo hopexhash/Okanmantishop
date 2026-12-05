@@ -231,10 +231,10 @@ html, body { overflow-x: clip; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 /* Scroll reveal (progressive enhancement: content is visible without JS) */
-.js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft); transition-delay: var(--reveal-delay, 0ms); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
-.js [data-reveal="image"] { clip-path: inset(8% 8% 8% 8%); transform: scale(1.04); opacity: 1; transition: clip-path 1.2s var(--ease-out-soft), transform 1.4s var(--ease-out-soft); }
-.js [data-reveal="image"].is-visible { clip-path: inset(0 0 0 0); transform: none; }
+.reveal-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft); transition-delay: var(--reveal-delay, 0ms); }
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+.reveal-ready [data-reveal="image"] { clip-path: inset(8% 8% 8% 8%); transform: scale(1.04); opacity: 1; transition: clip-path 1.2s var(--ease-out-soft), transform 1.4s var(--ease-out-soft); }
+.reveal-ready [data-reveal="image"].is-visible { clip-path: inset(0 0 0 0); transform: none; }
 
 .marquee-track { animation: marquee 38s linear infinite; }
 
@@ -243,6 +243,6 @@ html, body { overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal], .js [data-reveal="image"] { opacity: 1; transform: none; clip-path: none; }
+  .reveal-ready [data-reveal], .reveal-ready [data-reveal="image"] { opacity: 1; transform: none; clip-path: none; }
   .marquee-track { animation: none; }
 }
