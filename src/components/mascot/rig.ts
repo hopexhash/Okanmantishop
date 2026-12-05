@@ -21,7 +21,9 @@ export const PARTS = {
 } satisfies Record<string, Part>;
 
 /** Point between thumb and index finger of the OK ("pinching") hand, where packs are held. */
-export const PINCH: [number, number] = [384, 304];
+export const PINCH: [number, number] = [376, 314];
+/** Thumb of the OK hand, drawn in front of a held pack so its edge sits between index and thumb. */
+export const THUMB_SRC = "/mascot/thumb.webp";
 
 /** Pinch point relative to the right-arm box, as CSS percentages. */
 export function pinchInArm(): { left: string; top: string } {

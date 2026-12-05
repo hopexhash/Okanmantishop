@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { playAction, type ActionName, type RigParts } from "./actions";
-import { boxStyle, originOf, PARTS, pinchInArm, UPPER_ORIGIN } from "./rig";
+import { boxStyle, originOf, PARTS, pinchInArm, THUMB_SRC, UPPER_ORIGIN } from "./rig";
 
 export type MascotPose = "idle" | "sit" | "walk" | "present" | "rest";
 export type MascotHandle = {
@@ -252,6 +252,9 @@ export function OkanMascot({
             {/* Left (OK / pinching) hand: arm → hand (pivots at the pinch) → pack held between thumb and index */}
             <span ref={set("armR")} className="om-part om-armR" style={{ ...boxStyle(PARTS.armR), transformOrigin: originOf(PARTS.armR) }}>
               <span ref={set("hand")} className="om-hand" style={{ transformOrigin: `${pinchInArm().left} ${pinchInArm().top}` }}>
+                {/* the hand itself (fingers above the pack's edge) */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={PARTS.armR.src} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
                 {product && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -265,8 +268,11 @@ export function OkanMascot({
                     style={{ left: pinchInArm().left, top: pinchInArm().top }}
                   />
                 )}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={PARTS.armR.src} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
+                {/* the thumb, in front of the pack: the edge is pinched between index and thumb */}
+                {product && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={THUMB_SRC} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
+                )}
               </span>
             </span>
             {img("armL", "armL")}
