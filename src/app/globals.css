@@ -2,7 +2,6 @@
 @import "../components/mascot/mascot.css";
 
 html, body { overflow-x: clip; }
-@media (max-width: 1023.98px) { .hero-eyebrow.eyebrow-rule::before { display: none; } }
 
 /* ──────────────────────────────────────────────────────────────
    OKAN MANTI DESIGN SYSTEM

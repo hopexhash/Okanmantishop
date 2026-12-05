@@ -117,8 +117,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     primaryHref: "/winkel",
     secondaryCta: "Bekijk bestsellers",
     secondaryHref: "/winkel?sort=popular",
-    image: "/images/site/hero-manti.jpg",
-    imageAlt: "Turkse mantı met yoghurt en paprika op een koperen schaal",
+    image: "/images/products/kayseri-mantisi-1.jpg",
+    imageAlt: "Kayseri mantısı met yoghurt, tomatensaus en paprikaboter",
     packshot: "/images/products/kayseri-mantisi-verpakking.png",
   },
   home: {
