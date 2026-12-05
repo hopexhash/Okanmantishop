@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Never index preview/hosting domains (e.g. the Railway URL); the real domain is indexed normally.
+      { source: "/:path*", has: [{ type: "host", value: "(.+\\.)?(up\\.railway\\.app|railway\\.app|vercel\\.app)" }], headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ...(process.env.SITE_NOINDEX === "1" || process.env.SITE_NOINDEX === "true"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
     ];
   },
 };

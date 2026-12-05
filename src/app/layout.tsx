@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { shouldNoindex } from "@/lib/indexing";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { getSettings } from "@/lib/settings";
@@ -26,8 +28,10 @@ const manrope = localFont({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSettings();
+  const [s, h] = await Promise.all([getSettings(), headers()]);
+  const noindex = shouldNoindex(h.get("x-forwarded-host") ?? h.get("host"));
   return {
+    ...(noindex ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
     metadataBase: new URL(appUrl()),
     title: { default: s.seo.defaultTitle, template: s.seo.titleTemplate },
     description: s.seo.defaultDescription,

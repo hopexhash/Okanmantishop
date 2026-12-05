@@ -59,6 +59,7 @@ See **`.env.example`** for the full, documented list.
 | `CRON_SECRET` | for abandoned-cart reminders | Protects `/api/cron/abandoned-carts` |
 | `DATABASE_POOL_MAX` | – | Connection pool size |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | – | First admin during `db:seed` |
+| `SITE_NOINDEX` | – | `1` = block search engines on every domain. Preview domains (`*.up.railway.app`) are always blocked |
 | `MOLLIE_API_BASE`, `DISABLE_RATE_LIMIT` | test only | Never set in production |
 
 Secrets live only in environment variables, never in the database or the browser bundle. The admin area shows
