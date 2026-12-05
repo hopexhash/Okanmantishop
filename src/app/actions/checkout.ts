@@ -98,6 +98,17 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   if (quote.selectedShippingId !== d.shippingMethodId) return { ok: false, message: "De gekozen verzendmethode is niet beschikbaar voor je bestelling.", errors: { shippingMethodId: "Kies een andere verzendmethode." } };
   if (d.discountCode && quote.discountError) return { ok: false, message: quote.discountError, errors: { discountCode: quote.discountError } };
   if (quote.totals.total <= 0) return { ok: false, message: "Het totaalbedrag moet hoger zijn dan € 0." };
+  // Per-customer usage limit for discount codes (counted on paid orders by email address).
+  if (quote.discount) {
+    const [dc] = await db.select().from(schema.discountCodes).where(sql`upper(${schema.discountCodes.code}) = ${quote.discount.code.toUpperCase()}`);
+    if (dc?.perCustomerLimit != null) {
+      const [{ n }] = await db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(schema.orders)
+        .where(sql`${schema.orders.discountCodeId} = ${dc.id} and lower(${schema.orders.email}) = ${d.email} and ${schema.orders.status} in ('paid','processing','shipped','delivered')`);
+      if (n >= dc.perCustomerLimit) return { ok: false, message: "Je hebt deze kortingscode al het maximale aantal keren gebruikt.", errors: { discountCode: "Al gebruikt." } };
+    }
+  }
 
   const user = await getCurrentUser();
   const method = quote.shippingOptions.find((o) => o.id === quote.selectedShippingId)!;
