@@ -28,7 +28,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden" aria-labelledby="hero-title">
         {/* Mobile/tablet: full-bleed photo behind the text */}
         <div className="absolute inset-0 lg:hidden" aria-hidden>
-          <Image src={h.image} alt="" fill priority sizes="(min-width:1024px) 1px, 100vw" quality={80} className="object-cover object-[50%_75%]" />
+          <Image src={h.image} alt="" fill priority sizes="(min-width:1024px) 1px, 100vw" quality={85} className="object-cover object-[50%_60%]" />
           <span className="absolute inset-0 bg-gradient-to-b from-ink/10 via-ink/5 to-ink/45" />
         </div>
         <div className="container-x relative grid items-center gap-12 pb-5 pt-[24svh] max-lg:min-h-[calc(100svh-7.5rem)] max-lg:content-end lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
