@@ -1,0 +1,235 @@
+import "server-only";
+import { cache } from "react";
+import { eq } from "drizzle-orm";
+import { db, schema } from "@/db";
+
+/**
+ * Typed site settings with safe defaults. Defaults contain ONLY information that was
+ * published on www.okanmanti.nl; anything unverified is left empty for the administrator.
+ */
+export type SiteSettings = {
+  business: {
+    name: string;
+    tagline: string;
+    legalName: string;
+    email: string;
+    phone: string;
+    addressLine: string;
+    city: string;
+    country: string;
+    kvk: string;
+    vatNumber: string;
+    openingHours: { label: string; hours: string }[];
+    foundedYear: string;
+  };
+  social: { facebook: string; instagram: string; tiktok: string; youtube: string };
+  announcement: { enabled: boolean; messages: string[]; link: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    primaryCta: string;
+    primaryHref: string;
+    secondaryCta: string;
+    secondaryHref: string;
+    image: string;
+    imageAlt: string;
+    packshot: string;
+  };
+  home: {
+    showCategories: boolean;
+    showBestsellers: boolean;
+    showStory: boolean;
+    showFeatured: boolean;
+    showWhy: boolean;
+    showPromo: boolean;
+    showNewsletter: boolean;
+    storyEyebrow: string;
+    storyTitle: string;
+    storyText: string;
+    storyImage: string;
+    whyTitle: string;
+    whyItems: { title: string; text: string }[];
+  };
+  promo: {
+    enabled: boolean;
+    eyebrow: string;
+    title: string;
+    text: string;
+    cta: string;
+    href: string;
+    image: string;
+  };
+  newsletter: { title: string; text: string; consentText: string };
+  footer: { description: string; slogan: string };
+  commerce: {
+    currency: string;
+    pricesIncludeVat: boolean;
+    defaultVatRate: number;
+    allowedCountries: string[];
+    lowStockAlertEmail: string;
+    orderNotificationEmail: string;
+    abandonedCartReminders: boolean;
+  };
+  seo: { defaultTitle: string; titleTemplate: string; defaultDescription: string; ogImage: string };
+  locale: { default: string; available: string[] };
+  analytics: { gaMeasurementId: string };
+};
+
+export const DEFAULT_SETTINGS: SiteSettings = {
+  business: {
+    name: "Okan Mantı",
+    tagline: "Ek işimiz değil, tek işimiz mantı.",
+    legalName: "",
+    email: "info@okanmanti.nl",
+    phone: "+31 6 41717461",
+    addressLine: "Okan Pasta",
+    city: "Amsterdam",
+    country: "Nederland",
+    kvk: "",
+    vatNumber: "",
+    openingHours: [
+      { label: "Maandag – vrijdag", hours: "08:30 – 18:00" },
+      { label: "Zaterdag", hours: "10:00 – 16:00" },
+    ],
+    foundedYear: "2002",
+  },
+  social: {
+    facebook: "https://www.facebook.com/Okan-Mantı-108596708456324",
+    instagram: "https://www.instagram.com/okanmanti/",
+    tiktok: "",
+    youtube: "",
+  },
+  announcement: {
+    enabled: true,
+    messages: [
+      "Ontdek onze Turkse specialiteiten",
+      "Ek işimiz değil, tek işimiz mantı",
+      "Bekijk onze nieuwste producten",
+    ],
+    link: "/winkel",
+  },
+  hero: {
+    eyebrow: "Sinds 2002 · Kayseri mantısı",
+    title: "De authentieke smaak van Turkije.",
+    text: "Ontdek onze heerlijke Turkse specialiteiten en breng de smaak van traditie naar jouw tafel.",
+    primaryCta: "Ontdek onze producten",
+    primaryHref: "/winkel",
+    secondaryCta: "Bekijk bestsellers",
+    secondaryHref: "/winkel?sort=popular",
+    image: "/images/products/kayseri-mantisi-1.jpg",
+    imageAlt: "Kayseri mantısı met yoghurt, tomatensaus en paprikaboter",
+    packshot: "/images/products/kayseri-mantisi-verpakking.png",
+  },
+  home: {
+    showCategories: true,
+    showBestsellers: true,
+    showStory: true,
+    showFeatured: true,
+    showWhy: true,
+    showPromo: true,
+    showNewsletter: true,
+    storyEyebrow: "Sinds 2002",
+    storyTitle: "In elk stukje de perfecte smaak.",
+    storyText:
+      "Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken. Langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten mantı gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
+    storyImage: "/images/products/kayseri-mantisi-2.jpg",
+    whyTitle: "Waarom Okan Mantı?",
+    whyItems: [
+      {
+        title: "Praktisch",
+        text: "Geïnspireerd door onze moeders. Recht uit de vriezer in kokend water en binnen ongeveer 10 minuten op tafel.",
+      },
+      {
+        title: "Vertrouwde smaak",
+        text: "De smaken waarmee we zijn opgegroeid, aan iedere tafel. Okan Mantı nodigt je elke dag uit aan de tafel van je moeder.",
+      },
+      {
+        title: "Helal",
+        text: "Sinds onze oprichting houden we vast aan ons helal-principe. Je verdient het beste, en wij doen ons uiterste om dat te leveren.",
+      },
+      {
+        title: "Eén vak: mantı",
+        text: "Ek işimiz değil, tek işimiz mantı. Mantı is niet ons bijbaantje, het is ons enige vak.",
+      },
+    ],
+  },
+  promo: {
+    enabled: true,
+    eyebrow: "Uit de keuken van Kayseri",
+    title: "Kleine mantı, groot vakmanschap.",
+    text: "Gevuld met gekruid rundergehakt en ui, klaar om te koken. Serveer met yoghurt en paprikasaus.",
+    cta: "Bestel Kayseri mantısı",
+    href: "/product/kayseri-mantisi",
+    image: "/images/products/kayseri-mantisi-3.jpg",
+  },
+  newsletter: {
+    title: "Blijf op de hoogte van acties en kortingen",
+    text: "Ontvang als eerste nieuws over nieuwe producten, acties en kortingen van Okan Mantı.",
+    consentText:
+      "Ik ga akkoord met het ontvangen van de Okan Mantı nieuwsbrief per e-mail. Afmelden kan altijd via de link in elke e-mail.",
+  },
+  footer: {
+    description:
+      "Okan Mantı maakt sinds 2002 traditionele Turkse mantı volgens het recept van onze moeders. Diepvriesvers, klaar om te koken.",
+    slogan: "Ek işimiz değil, tek işimiz MANTI",
+  },
+  commerce: {
+    currency: "EUR",
+    pricesIncludeVat: true,
+    defaultVatRate: 9,
+    allowedCountries: ["NL"],
+    lowStockAlertEmail: "",
+    orderNotificationEmail: "",
+    abandonedCartReminders: false,
+  },
+  seo: {
+    defaultTitle: "Okan Mantı — Turkse mantı bestellen | Kayseri mantısı sinds 2002",
+    titleTemplate: "%s | Okan Mantı",
+    defaultDescription:
+      "Bestel authentieke Turkse mantı online bij Okan Mantı. Kayseri mantısı en patatesli hingel, diepvriesvers en klaar om te koken. Sinds 2002.",
+    ogImage: "/images/products/kayseri-mantisi-1.jpg",
+  },
+  locale: { default: "nl", available: ["nl"] },
+  analytics: { gaMeasurementId: "" },
+};
+
+export type SettingsKey = keyof SiteSettings;
+
+function merge<T>(base: T, override: unknown): T {
+  if (override == null || typeof override !== "object" || Array.isArray(override)) return (override ?? base) as T;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(override as Record<string, unknown>)) {
+    const b = (base as Record<string, unknown>)[k];
+    out[k] = b && typeof b === "object" && !Array.isArray(b) ? merge(b, v) : v;
+  }
+  return out as T;
+}
+
+export const getSettings = cache(async (): Promise<SiteSettings> => {
+  try {
+    const rows = await db.select().from(schema.settings);
+    let s = DEFAULT_SETTINGS;
+    for (const r of rows) {
+      if (r.key in DEFAULT_SETTINGS) {
+        s = { ...s, [r.key]: merge(DEFAULT_SETTINGS[r.key as SettingsKey], r.value) };
+      }
+    }
+    return s;
+  } catch (e) {
+    console.error("[settings] falling back to defaults:", (e as Error).message);
+    return DEFAULT_SETTINGS;
+  }
+});
+
+export async function saveSetting<K extends SettingsKey>(key: K, value: SiteSettings[K]) {
+  await db
+    .insert(schema.settings)
+    .values({ key, value })
+    .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
+}
+
+export async function getRawSetting(key: string) {
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, key));
+  return row?.value;
+}

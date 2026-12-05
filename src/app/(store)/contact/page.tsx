@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { getSettings } from "@/lib/settings";
+import { Breadcrumbs } from "@/components/store/breadcrumbs";
+import { ContactForm } from "@/components/store/contact-form";
+import { IconClock, IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } from "@/components/icons";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Neem contact op met Okan Mantı in Amsterdam. Vragen of suggesties over onze producten? Mail, bel of stuur een bericht.",
+  alternates: { canonical: "/contact" },
+};
+
+export default async function ContactPage() {
+  const s = await getSettings();
+  const b = s.business;
+  return (
+    <div className="container-x pb-10 pt-8">
+      <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
+      <div className="mt-10 grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="eyebrow eyebrow-rule">İletişim · Contact</p>
+          <h1 className="display-lg mt-4">We horen graag van je.</h1>
+          <p className="mt-5 text-lg text-ink-soft">Heb je een vraag of suggestie over onze producten? Schrijf ons gerust.</p>
+          <ul className="mt-10 space-y-6">
+            <li className="flex gap-4">
+              <IconPin className="mt-1 flex-none text-red" />
+              <span><strong className="block">{b.name}</strong>{b.addressLine}<br />{b.city}, {b.country}</span>
+            </li>
+            <li className="flex gap-4">
+              <IconPhone className="mt-1 flex-none text-red" />
+              <a href={`tel:${b.phone.replace(/\s/g, "")}`} className="link-underline">{b.phone}</a>
+            </li>
+            <li className="flex gap-4">
+              <IconMail className="mt-1 flex-none text-red" />
+              <a href={`mailto:${b.email}`} className="link-underline">{b.email}</a>
+            </li>
+            <li className="flex gap-4">
+              <IconClock className="mt-1 flex-none text-red" />
+              <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1">
+                {b.openingHours.map((h) => (
+                  <div key={h.label} className="contents">
+                    <dt>{h.label}</dt>
+                    <dd className="font-semibold">{h.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          </ul>
+          <div className="mt-10 flex gap-2">
+            {s.social.instagram && <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><IconInstagram size={18} /> Instagram</a>}
+            {s.social.facebook && <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><IconFacebook size={18} /> Facebook</a>}
+          </div>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <div className="rounded-sm bg-ivory p-7 sm:p-10">
+            <p className="font-display text-3xl">Stuur een bericht</p>
+            <p className="mt-2 text-sm text-stone">We reageren zo snel mogelijk tijdens onze openingstijden.</p>
+            <ContactForm />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

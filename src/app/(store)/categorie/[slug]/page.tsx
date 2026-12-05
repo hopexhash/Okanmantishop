@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getCategoryBySlug } from "@/lib/catalog";
+import { Breadcrumbs } from "@/components/store/breadcrumbs";
+import { ProductListing, parseListingParams, type ListingSearchParams } from "@/components/store/product-listing";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const c = await getCategoryBySlug(slug);
+  if (!c) return { title: "Categorie niet gevonden" };
+  return {
+    title: c.seoTitle || `${c.name} bestellen`,
+    description: c.seoDescription || c.description || undefined,
+    alternates: { canonical: `/categorie/${c.slug}` },
+    openGraph: { images: c.image ? [{ url: c.image }] : undefined },
+  };
+}
+
+export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<ListingSearchParams> }) {
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const c = await getCategoryBySlug(slug);
+  if (!c) notFound();
+  return (
+    <>
+      <section className="border-b border-line bg-ivory">
+        <div className="container-x grid items-center gap-10 py-10 lg:grid-cols-12 lg:py-14">
+          <div className="lg:col-span-7">
+            <Breadcrumbs items={[{ name: "Winkel", path: "/winkel" }, { name: c.name, path: `/categorie/${c.slug}` }]} />
+            <p className="eyebrow eyebrow-rule mt-8">Categorie</p>
+            <h1 className="display-xl mt-4">{c.name}</h1>
+            {c.description && <p className="mt-5 max-w-xl text-lg text-ink-soft">{c.description}</p>}
+          </div>
+          {c.image && (
+            <div className="arch relative mx-auto hidden aspect-[4/5] w-full max-w-[20rem] lg:col-span-4 lg:col-start-9 lg:block">
+              <Image src={c.image} alt="" fill priority sizes="20rem" className="object-cover" />
+            </div>
+          )}
+        </div>
+      </section>
+      <div className="container-x pb-10 pt-12">
+        <ProductListing query={parseListingParams(sp)} basePath={`/categorie/${c.slug}`} lockedCategory={c.slug} />
+      </div>
+    </>
+  );
+}

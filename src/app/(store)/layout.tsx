@@ -1,0 +1,30 @@
+import { Header } from "@/components/store/header";
+import { Footer } from "@/components/store/footer";
+import { ShopStateProvider } from "@/components/store/shop-state";
+import { CartDrawer } from "@/components/store/cart-drawer";
+import { CookieConsent } from "@/components/store/cookie-consent";
+import { RevealObserver } from "@/components/store/reveal";
+import { getCurrentUser } from "@/lib/auth";
+import { getSettings } from "@/lib/settings";
+import { JsonLd, organizationJsonLd } from "@/lib/seo";
+
+// Storefront reads live catalogue/settings data so admin edits show immediately.
+export const dynamic = "force-dynamic";
+
+export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+  const [user, settings] = await Promise.all([getCurrentUser(), getSettings()]);
+  return (
+    <ShopStateProvider isLoggedIn={!!user}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        Naar de inhoud
+      </a>
+      <Header isLoggedIn={!!user} />
+      <main id="main" className="min-h-[60vh]">{children}</main>
+      <Footer />
+      <CartDrawer />
+      <CookieConsent gaId={settings.analytics.gaMeasurementId || undefined} />
+      <RevealObserver />
+      <JsonLd data={organizationJsonLd(settings)} />
+    </ShopStateProvider>
+  );
+}

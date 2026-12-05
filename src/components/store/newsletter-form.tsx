@@ -1,0 +1,54 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState, useId } from "react";
+import { subscribeNewsletter, type FormState } from "@/app/actions/public";
+import { IconArrow, IconCheck } from "../icons";
+
+export function NewsletterForm({ consentText, source = "website", tone = "light" }: { consentText: string; source?: string; tone?: "light" | "dark" }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(subscribeNewsletter, null);
+  const id = useId();
+  const dark = tone === "dark";
+  if (state?.ok) {
+    return (
+      <div role="status" className={`flex items-start gap-3 rounded-sm p-5 ${dark ? "bg-white/10" : "bg-white"} animate-fade-up`}>
+        <span className="mt-0.5 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-red text-white"><IconCheck size={16} /></span>
+        <p className="font-semibold">{state.message}</p>
+      </div>
+    );
+  }
+  return (
+    <form action={action} noValidate className="w-full">
+      <input type="hidden" name="source" value={source} />
+      <div aria-hidden className="absolute -left-[9999px]"><label>Bedrijf<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
+      <div className={`flex items-stretch border-b-2 ${dark ? "border-white/70" : "border-ink"} focus-within:border-red transition-colors`}>
+        <label htmlFor={`${id}-email`} className="sr-only">E-mailadres</label>
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="Jouw e-mailadres"
+          aria-invalid={!!state?.errors?.email}
+          aria-describedby={state?.errors?.email ? `${id}-err` : undefined}
+          className={`min-w-0 flex-1 bg-transparent py-3 text-lg outline-none ${dark ? "placeholder:text-white/60" : "placeholder:text-stone"}`}
+        />
+        <button type="submit" disabled={pending} className={`inline-flex items-center gap-2 pl-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors ${dark ? "hover:text-white/70" : "text-red hover:text-ink"}`}>
+          {pending ? "Bezig…" : "Aanmelden"} <IconArrow size={16} />
+        </button>
+      </div>
+      <label className={`mt-4 flex items-start gap-3 text-[0.82rem] leading-relaxed ${dark ? "text-white/80" : "text-stone"}`}>
+        <input type="checkbox" name="consent" className="checkbox" required aria-invalid={!!state?.errors?.consent} />
+        <span>
+          {consentText} Lees ons <Link href="/privacy" className="underline underline-offset-2">privacybeleid</Link>.
+        </span>
+      </label>
+      {state && !state.ok && (
+        <p id={`${id}-err`} role="alert" className={`mt-3 text-sm font-semibold ${dark ? "text-white" : "text-red"}`}>
+          {state.message}
+        </p>
+      )}
+    </form>
+  );
+}

@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { getSettings } from "@/lib/settings";
+import { appUrl } from "@/lib/url";
+import "./globals.css";
+
+const fraunces = localFont({
+  src: [
+    { path: "../fonts/fraunces-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../fonts/fraunces-latin-ext-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../fonts/fraunces-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
+  preload: true,
+});
+
+const manrope = localFont({
+  src: [
+    { path: "../fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "../fonts/manrope-latin-ext-wght-normal.woff2", weight: "200 800", style: "normal" },
+  ],
+  variable: "--font-manrope",
+  display: "swap",
+  preload: true,
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings();
+  return {
+    metadataBase: new URL(appUrl()),
+    title: { default: s.seo.defaultTitle, template: s.seo.titleTemplate },
+    description: s.seo.defaultDescription,
+    applicationName: s.business.name,
+    openGraph: {
+      type: "website",
+      locale: "nl_NL",
+      siteName: s.business.name,
+      images: s.seo.ogImage ? [{ url: s.seo.ogImage }] : undefined,
+    },
+    twitter: { card: "summary_large_image" },
+    formatDetection: { telephone: false },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#FBF9F5",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="nl" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Enables progressive scroll-reveal styles only when JS runs */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { getDietaryOptions, getNavCategories, getPriceBounds, queryProducts, type ProductQuery, type SortKey } from "@/lib/catalog";
+import { ProductCard } from "./product-card";
+import { ListingControls } from "./listing-controls";
+
+export type ListingSearchParams = Record<string, string | string[] | undefined>;
+
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const SORTS: SortKey[] = ["popular", "price-asc", "price-desc", "newest", "name"];
+
+export function parseListingParams(sp: ListingSearchParams): ProductQuery {
+  const euro = (v?: string) => {
+    if (!v) return undefined;
+    const n = Math.round(parseFloat(v.replace(",", ".")) * 100);
+    return Number.isFinite(n) && n >= 0 ? n : undefined;
+  };
+  const sort = one(sp.sort) as SortKey | undefined;
+  return {
+    q: one(sp.q)?.slice(0, 80) || undefined,
+    category: one(sp.categorie) || undefined,
+    minPrice: euro(one(sp.min)),
+    maxPrice: euro(one(sp.max)),
+    availability: one(sp.voorraad) === "1" ? "in-stock" : undefined,
+    temperature: one(sp.type) || undefined,
+    dietary: one(sp.dieet) || undefined,
+    sort: sort && SORTS.includes(sort) ? sort : "popular",
+  };
+}
+
+export async function ProductListing({ query, basePath, lockedCategory }: { query: ProductQuery; basePath: string; lockedCategory?: string }) {
+  const q = { ...query, category: lockedCategory ?? query.category };
+  const [products, categories, bounds, dietary] = await Promise.all([queryProducts(q), getNavCategories(), getPriceBounds(), getDietaryOptions()]);
+  const activeFilters = [q.minPrice != null, q.maxPrice != null, !!q.availability, !!q.temperature, !!q.dietary, !lockedCategory && !!q.category].filter(Boolean).length;
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-[15rem_1fr] xl:grid-cols-[17rem_1fr]">
+      <Suspense fallback={<div className="hidden lg:block" />}>
+      <ListingControls
+        basePath={basePath}
+        categories={categories.map((c) => ({ slug: c.slug, name: c.name, count: c.productCount }))}
+        lockedCategory={lockedCategory}
+        dietaryOptions={dietary}
+        priceBounds={{ min: bounds?.min ?? null, max: bounds?.max ?? null }}
+        resultCount={products.length}
+        activeFilters={activeFilters}
+      />
+      </Suspense>
+      <div className="lg:col-start-2">
+        {products.length === 0 ? (
+          <div className="rounded-sm border border-dashed border-line px-6 py-20 text-center">
+            <p className="font-display text-3xl">Geen producten gevonden</p>
+            <p className="mx-auto mt-3 max-w-md text-stone">
+              {q.q ? <>We vonden niets voor “{q.q}”. </> : null}Pas je filters aan of bekijk ons volledige assortiment.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href={basePath} className="btn btn-outline btn-sm">Filters wissen</Link>
+              <Link href="/winkel" className="btn btn-primary btn-sm">Alle producten</Link>
+            </div>
+            {categories.length > 0 && (
+              <div className="mt-10">
+                <p className="eyebrow mb-3">Populaire categorieën</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {categories.map((c) => (
+                    <Link key={c.slug} href={`/categorie/${c.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-ink">{c.name}</Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 xl:grid-cols-3">
+            {products.map((p, i) => (
+              <li key={p.id}>
+                <ProductCard p={p} index={i} priority={i < 2} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
