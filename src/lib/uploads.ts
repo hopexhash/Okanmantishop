@@ -4,7 +4,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { randomToken } from "./password";
 
-export const UPLOAD_DIR = path.resolve(process.env.UPLOAD_DIR || "./uploads");
+export const UPLOAD_DIR = path.resolve(/*turbopackIgnore: true*/ process.env.UPLOAD_DIR || "./uploads");
 const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
@@ -21,16 +21,16 @@ export async function saveImage(file: File, folder: "products" | "content" | "ca
     .webp({ quality: 86 })
     .toBuffer({ resolveWithObject: true });
   const name = `${Date.now().toString(36)}-${randomToken(6)}.webp`;
-  const dir = path.join(UPLOAD_DIR, folder);
+  const dir = path.join(/*turbopackIgnore: true*/ UPLOAD_DIR, folder);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, name), data);
+  await writeFile(path.join(/*turbopackIgnore: true*/ dir, name), data);
   return { url: `/media/${folder}/${name}`, width: info.width, height: info.height };
 }
 
 /** Deletes a previously uploaded file (only paths under /media/). */
 export async function deleteUpload(url: string) {
   if (!url.startsWith("/media/")) return;
-  const file = path.resolve(UPLOAD_DIR, url.slice("/media/".length));
+  const file = path.resolve(/*turbopackIgnore: true*/ UPLOAD_DIR, url.slice("/media/".length));
   if (!file.startsWith(UPLOAD_DIR + path.sep)) return;
   await unlink(file).catch(() => {});
 }

@@ -9,7 +9,7 @@ const TYPES: Record<string, string> = { ".webp": "image/webp", ".jpg": "image/jp
 export async function GET(_req: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const parts = (await params).path;
   if (parts.some((p) => p.startsWith(".") || p.includes("\\"))) return new NextResponse("Not found", { status: 404 });
-  const file = path.resolve(UPLOAD_DIR, ...parts);
+  const file = path.resolve(/*turbopackIgnore: true*/ UPLOAD_DIR, ...parts);
   const type = TYPES[path.extname(file).toLowerCase()];
   if (!type || !file.startsWith(UPLOAD_DIR + path.sep)) return new NextResponse("Not found", { status: 404 });
   try {

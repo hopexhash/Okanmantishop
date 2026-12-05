@@ -220,7 +220,7 @@ export function CheckoutForm({
             <textarea id="note" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} className="field h-auto py-3" />
           </div>
           <label className="mt-6 flex items-start gap-3 text-sm">
-            <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 h-4 w-4 accent-red" aria-invalid={!!err("acceptTerms")} />
+            <input id="acceptTerms" type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 h-4 w-4 accent-red" aria-invalid={!!err("acceptTerms")} />
             <span>
               Ik ga akkoord met de <Link href="/algemene-voorwaarden" target="_blank" className="font-semibold link-underline">algemene voorwaarden</Link> en heb de{" "}
               <Link href="/privacy" target="_blank" className="font-semibold link-underline">privacyverklaring</Link> gelezen.
