@@ -8,7 +8,7 @@ import { randomToken } from "@/lib/password";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { sendContactNotification } from "@/lib/email";
 
-export type FormState = { ok: boolean; message: string; errors?: Record<string, string> } | null;
+export type FormState = { ok: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string> } | null;
 
 const emailSchema = z.string().trim().toLowerCase().max(320).email("Vul een geldig e-mailadres in.");
 
