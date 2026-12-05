@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HeadingHop } from "@/components/mascot/scenes";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ProductListing, parseListingParams, type ListingSearchParams } from "@/components/store/product-listing";
 
@@ -15,7 +16,9 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       <Breadcrumbs items={[{ name: "Winkel", path: "/winkel" }]} />
       <header className="mb-12 mt-8 max-w-3xl">
         <p className="eyebrow eyebrow-rule">Het assortiment</p>
-        <h1 className="display-lg mt-4">Alle producten</h1>
+        <HeadingHop reactToCards>
+          <h1 className="display-lg mt-4">Alle producten</h1>
+        </HeadingHop>
         <p className="mt-4 text-lg text-stone">Traditionele Turkse mantı, diepvriesvers en klaar om te koken. Volgens het recept van onze moeders.</p>
       </header>
       <ProductListing query={parseListingParams(sp)} basePath="/winkel" />

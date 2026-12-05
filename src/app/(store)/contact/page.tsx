@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ContactForm } from "@/components/store/contact-form";
+import { SitOnEdge } from "@/components/mascot/scenes";
 import { IconClock, IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -52,7 +53,8 @@ export default async function ContactPage() {
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-sm bg-ivory p-7 sm:p-10">
+          <div className="relative mt-16 rounded-sm bg-ivory p-7 sm:p-10 lg:mt-12">
+            <SitOnEdge size="clamp(5.5rem, 18vw, 7rem)" className="right-6" bubble="Merhaba!" bubbleSide="left" />
             <p className="font-display text-3xl">Stuur een bericht</p>
             <p className="mt-2 text-sm text-stone">We reageren zo snel mogelijk tijdens onze openingstijden.</p>
             <ContactForm />

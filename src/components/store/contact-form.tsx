@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { submitContact, type FormState } from "@/app/actions/public";
-import { IconCheck } from "../icons";
+import { CelebratingMascot } from "../mascot/scenes";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(submitContact, null);
   if (state?.ok)
     return (
-      <div role="status" className="mt-8 flex items-start gap-3 rounded-sm bg-white p-6 animate-fade-up">
-        <span className="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-red text-white"><IconCheck size={18} /></span>
+      <div role="status" className="mt-8 flex items-center gap-5 rounded-sm bg-white p-6 animate-fade-up">
+        <CelebratingMascot size="6rem" />
         <p className="font-semibold">{state.message}</p>
       </div>
     );

@@ -11,6 +11,10 @@ import { NewsletterForm } from "@/components/store/newsletter-form";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
 import { SectionHeading } from "@/components/store/section-heading";
 import { Stamp } from "@/components/store/stamp";
+import { OkanMascot } from "@/components/mascot/okan-mascot";
+import { HeadingHop, HeroMascot, PeekMascot, SitOnEdge } from "@/components/mascot/scenes";
+import { SignaturePromo } from "@/components/mascot/signature-promo";
+import { PACKS, DEFAULT_PACK } from "@/components/mascot/rig";
 
 export default async function HomePage() {
   const [s, categories, bestsellers, featured] = await Promise.all([getSettings(), getNavCategories(), getBestsellers(8), getFeatured(3)]);
@@ -30,10 +34,10 @@ export default async function HomePage() {
             </h1>
             <p className="mt-7 max-w-xl animate-fade-up text-lg text-ink-soft [animation-delay:160ms] sm:text-xl">{h.text}</p>
             <div className="mt-10 flex animate-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row">
-              <Link href={h.primaryHref} className="btn btn-primary group">
+              <Link href={h.primaryHref} className="btn btn-primary group" data-mascot-cta>
                 {h.primaryCta} <IconArrow size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href={h.secondaryHref} className="btn btn-outline">{h.secondaryCta}</Link>
+              <Link href={h.secondaryHref} className="btn btn-outline" data-mascot-cta>{h.secondaryCta}</Link>
             </div>
             <dl className="mt-12 grid max-w-lg animate-fade-up grid-cols-3 gap-6 border-t border-line pt-6 [animation-delay:320ms]">
               <div>
@@ -63,7 +67,10 @@ export default async function HomePage() {
                   <Image src={h.packshot} alt="Verpakking Okan Mantı" width={780} height={900} sizes="13rem" className="h-auto w-full -rotate-6" />
                 </div>
               )}
-              <Stamp className="absolute -right-2 bottom-10 h-28 w-28 sm:-right-8 sm:h-36 sm:w-36" text={`${s.footer.slogan.toUpperCase()} • `} />
+              <Stamp className="absolute -right-2 top-6 h-24 w-24 sm:-right-8 sm:top-10 sm:h-32 sm:w-32" text={`${s.footer.slogan.toUpperCase()} • `} />
+              <div className="absolute bottom-[4%] right-0 sm:-right-6">
+                <HeroMascot headlineId="hero-title" />
+              </div>
             </div>
           </div>
         </div>
@@ -122,7 +129,12 @@ export default async function HomePage() {
               {bestsellers.map((p, i) => (
                 <ProductCard key={p.id} p={p} index={i} />
               ))}
-              {bestsellers.length % 4 !== 0 && bestsellers.length < 4 && <DiscoverTile index={bestsellers.length} />}
+              {bestsellers.length % 4 !== 0 && bestsellers.length < 4 && (
+                <div className="relative col-span-2 sm:col-span-1">
+                  <PeekMascot className="absolute bottom-full left-1/2 -translate-x-1/2" size="clamp(5rem, 16vw, 7rem)" />
+                  <DiscoverTile index={bestsellers.length} />
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -137,6 +149,7 @@ export default async function HomePage() {
                 <Image src={home.storyImage} alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
               </div>
               <div className="absolute -bottom-8 -right-4 hidden bg-red px-7 py-6 text-white shadow-[var(--shadow-lift)] sm:block lg:-right-10">
+                <SitOnEdge size="6.5rem" className="right-3" />
                 <p className="font-display text-5xl leading-none">{s.business.foundedYear}</p>
                 <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em]">Sindsdien maken wij mantı</p>
               </div>
@@ -145,7 +158,8 @@ export default async function HomePage() {
               <p className="eyebrow eyebrow-rule">{home.storyEyebrow}</p>
               <h2 id="story-title" className="display-lg mt-5 text-balance">{home.storyTitle}</h2>
               <p className="mt-7 text-lg leading-relaxed text-ink-soft">{home.storyText}</p>
-              <dl className="mt-10 grid grid-cols-2 gap-8 border-t border-line pt-8">
+              <dl className="relative mt-10 grid grid-cols-2 gap-8 border-t border-line pt-8">
+                <SitOnEdge size="4.75rem" className="right-2 sm:hidden" intro={["enter", "wave"]} />
                 <div>
                   <dt className="sr-only">Soorten mantı</dt>
                   <dd className="font-display text-6xl text-red">100+</dd>
@@ -173,7 +187,8 @@ export default async function HomePage() {
                 const unit = effectiveUnitPrice(p);
                 return (
                   <article key={p.id} className={`grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "" : ""}`}>
-                    <Link href={`/product/${p.slug}`} className={`group relative block aspect-[5/4] overflow-hidden rounded-sm bg-ivory lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`} data-reveal="image">
+                    <div className={`relative lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+                    <Link href={`/product/${p.slug}`} className="group relative block aspect-[5/4] overflow-hidden rounded-sm bg-ivory" data-reveal="image">
                       {p.hoverImage && <Image src={p.hoverImage} alt={p.imageAlt} fill sizes="(min-width:1024px) 58vw, 92vw" className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-soft)] group-hover:scale-105" />}
                       {p.image && (
                         <span className="absolute bottom-6 right-6 w-[34%] max-w-[12rem] drop-shadow-[0_20px_24px_rgba(0,0,0,0.3)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-2">
@@ -181,6 +196,14 @@ export default async function HomePage() {
                         </span>
                       )}
                     </Link>
+                    {i === 0 && p.image && (
+                      <div className="pointer-events-none absolute bottom-4 right-[calc(min(34%,12rem)+0.5rem)] sm:bottom-6">
+                        <div className="pointer-events-auto">
+                          <OkanMascot flip size="clamp(4.5rem, 15vw, 8.5rem)" hiddenUntilIntro intro={["enter", "point", "ok"]} ambient={["point", "look", "jump"]} ambientEvery={[10000, 16000]} interactive />
+                        </div>
+                      </div>
+                    )}
+                    </div>
                     <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:pr-10" : "lg:pl-6"}`} data-reveal>
                       <p className="font-display text-7xl text-sand">{String(i + 1).padStart(2, "0")}</p>
                       <p className="eyebrow mt-2">{p.categoryName}</p>
@@ -212,7 +235,9 @@ export default async function HomePage() {
           <div className="container-x">
             <div className="mb-14 max-w-2xl" data-reveal>
               <p className="eyebrow eyebrow-rule">04 — Onze belofte</p>
-              <h2 id="why-title" className="display-lg mt-5">{home.whyTitle}</h2>
+              <HeadingHop>
+                <h2 id="why-title" className="display-lg mt-5">{home.whyTitle}</h2>
+              </HeadingHop>
             </div>
             <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {home.whyItems.map((w, i) => {
@@ -235,21 +260,16 @@ export default async function HomePage() {
       {/* ───────── PROMO ───────── */}
       {home.showPromo && s.promo.enabled && (
         <section className="container-x py-20 lg:py-28" aria-labelledby="promo-title">
-          <div className="relative overflow-hidden rounded-sm bg-ink text-white">
-            <div className="grid lg:grid-cols-2">
-              <div className="relative z-10 flex flex-col justify-center p-10 sm:p-14 lg:p-20" data-reveal>
-                <p className="eyebrow text-white/70!">{s.promo.eyebrow}</p>
-                <h2 id="promo-title" className="display-lg mt-5 text-balance">{s.promo.title}</h2>
-                <p className="mt-6 max-w-md text-lg text-white/80">{s.promo.text}</p>
-                <Link href={s.promo.href} className="btn btn-primary mt-10 self-start">{s.promo.cta} <IconArrow size={18} /></Link>
-              </div>
-              <div className="relative min-h-[22rem] lg:min-h-[34rem]">
-                <Image src={s.promo.image} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-                <span className="absolute inset-0 bg-gradient-to-r from-ink via-ink/10 to-transparent max-lg:bg-gradient-to-t" />
-              </div>
-            </div>
-            <LogoMark variant="white" className="pointer-events-none absolute -bottom-16 left-1/3 h-72 w-auto opacity-[0.05]" />
-          </div>
+          <SignaturePromo
+            eyebrow={s.promo.eyebrow}
+            title={s.promo.title}
+            text={s.promo.text}
+            cta={s.promo.cta}
+            href={s.promo.href}
+            image={s.promo.image}
+            pack={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK}
+            packAlt="Verpakking Okan Mantı"
+          />
         </section>
       )}
 
@@ -327,7 +347,7 @@ function SingleCategory({
 
 function DiscoverTile({ index }: { index: number }) {
   return (
-    <Link href="/winkel" className="group relative col-span-2 flex min-h-[18rem] flex-col items-center justify-center overflow-hidden rounded-t-full border border-line bg-paper p-10 text-center transition-colors hover:border-red sm:col-span-1" data-reveal style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}>
+    <Link href="/winkel" className="group relative flex h-full min-h-[18rem] flex-col items-center justify-center overflow-hidden rounded-t-full border border-line bg-paper p-10 text-center transition-colors hover:border-red sm:col-span-1" data-reveal style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}>
       <LogoMark className="h-16 w-auto transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
       <span className="mt-6 font-display text-3xl leading-tight">Ontdek ons hele assortiment</span>
       <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-red">Naar de winkel <IconArrow size={14} className="transition-transform group-hover:translate-x-1" /></span>

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/money";
-import { IconBag, IconShield, IconSnow, IconTrash } from "../icons";
+import { IconShield, IconSnow, IconTrash } from "../icons";
+import { OkanMascot } from "../mascot/okan-mascot";
 import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
@@ -51,7 +52,7 @@ export function CartView() {
   if (cart.length === 0)
     return (
       <div role="status" className="rounded-sm border border-dashed border-line px-6 py-20 text-center">
-        <span className="mx-auto mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ivory text-red"><IconBag size={28} /></span>
+        <OkanMascot pose="rest" size="8rem" interactive label="Okan doet een dutje. Tik om hem wakker te maken" className="mx-auto mb-6" />
         <p className="font-display text-3xl">Je winkelwagen is leeg</p>
         <p className="mt-2 text-stone">Ontdek onze mantı en vind je nieuwe favoriet.</p>
         <Link href="/winkel" className="btn btn-primary mt-8">Ontdek onze producten</Link>

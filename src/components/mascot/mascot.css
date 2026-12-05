@@ -1,0 +1,113 @@
+/* ─────────────────────────────────────────────────────────────
+   Okan Mantı mascot: base poses (looping, CSS) + rig layout.
+   One-shot actions are played from actions.ts (Web Animations).
+   Only transform/opacity animate; loops pause off-screen.
+   ───────────────────────────────────────────────────────────── */
+.om { position: relative; width: var(--om-size, 8rem); aspect-ratio: 1; flex: none; contain: layout style; -webkit-tap-highlight-color: transparent; }
+.om-hit { position: absolute; inset: 0; display: block; margin: 0; padding: 0; border: 0; background: none; color: inherit; transition: opacity .4s ease; }
+button.om-hit { cursor: pointer; }
+button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offset: 6px; border-radius: 40%; }
+.om[data-flip] .om-hit { transform: scaleX(-1); }
+.om:not([data-revealed]) .om-hit { opacity: 0; }
+.om-rig, .om-upper { position: absolute; inset: 0; display: block; will-change: transform; }
+.om-rig { transform-origin: 50% 98%; }
+.om-part { position: absolute; max-width: none; height: auto; user-select: none; pointer-events: none; display: block; }
+.om-shadow { position: absolute; left: 22%; right: 14%; bottom: -1.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(29, 27, 26, 0.26), rgba(29, 27, 26, 0)); transform-origin: 50% 50%; }
+.om-on-dark .om-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
+.om[data-pose="sit"] .om-shadow { display: none; }
+
+/* Eyelid: brand red, masked to the exact shape of the open eye (blink / sleep). */
+.om-lid { position: absolute; display: block; background: var(--color-red); transform: scaleY(0); transform-origin: 50% 8%;
+  -webkit-mask: url(/mascot/eyemask.webp) center / 100% 100% no-repeat; mask: url(/mascot/eyemask.webp) center / 100% 100% no-repeat; }
+.om-lash { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.om-lash path { fill: none; stroke: #2b1d1d; stroke-width: 6; stroke-linecap: round; }
+
+/* Product pack held in the open (left) glove. */
+.om-product { position: absolute; left: -44%; top: 14%; width: 66%; max-width: none; height: auto; rotate: -9deg; transform-origin: 70% 92%;
+  filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
+
+.om[data-flip] .om-product { scale: -1 1; } /* keep the pack artwork readable when mirrored */
+.om-product-hidden .om-product { opacity: 0; }
+.om-fx { position: absolute; inset: 0; pointer-events: none; }
+.om-confetti { position: absolute; left: 50%; top: 32%; width: 6.5%; aspect-ratio: 1.25; border-radius: 45% 45% 55% 55% / 60% 60% 40% 40%; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
+
+/* Speech bubble */
+.om-bubble { position: absolute; bottom: 92%; z-index: 2; white-space: nowrap; background: #fff; color: var(--color-ink); border: 1px solid var(--color-line);
+  font-weight: 700; letter-spacing: 0.02em; font-size: clamp(0.72rem, calc(var(--om-size) * 0.1), 0.95rem); line-height: 1; padding: 0.6em 0.9em; border-radius: 999px;
+  box-shadow: 0 10px 24px -12px rgba(29, 27, 26, 0.35); opacity: 0; transform: translateY(8px) scale(0.85); transition: opacity 0.35s ease, transform 0.45s var(--ease-out-soft); pointer-events: none; }
+.om-bubble::after { content: ""; position: absolute; top: 100%; width: 10px; height: 10px; background: #fff; border-right: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); transform: translateY(-5px) rotate(45deg); }
+.om-bubble-right { left: 62%; transform-origin: 0 100%; }
+.om-bubble-right::after { left: 1.1em; }
+.om-bubble-left { right: 62%; transform-origin: 100% 100%; }
+.om-bubble-left::after { right: 1.1em; }
+.om-bubble[data-show] { opacity: 1; transform: none; }
+
+.om-zzz { position: absolute; left: 66%; top: 0; pointer-events: none; font-family: var(--font-display); font-style: italic; color: var(--color-stone); font-size: calc(var(--om-size) * 0.14); }
+.om-zzz span { position: absolute; opacity: 0; animation: om-zzz 3.6s ease-out infinite; }
+.om-zzz span:nth-child(2) { animation-delay: 1.2s; font-size: 0.8em; }
+.om-zzz span:nth-child(3) { animation-delay: 2.4s; font-size: 0.65em; }
+
+/* ── Base poses ─────────────────────────────────────────────── */
+.om[data-pose="idle"] .om-upper { animation: om-breathe 3.8s ease-in-out infinite; }
+.om[data-pose="idle"] .om-armL { animation: om-sway-l 4.4s ease-in-out infinite; }
+.om[data-pose="idle"] .om-armR { animation: om-sway-r 5.1s ease-in-out infinite; }
+.om:is([data-pose="idle"], [data-pose="sit"], [data-pose="present"], [data-pose="walk"]) .om-lid { animation: om-blink 5.6s linear infinite; }
+
+.om[data-pose="sit"] .om-upper { animation: om-breathe 4s ease-in-out infinite; }
+.om[data-pose="sit"] .om-legL { animation: om-swing 2.6s ease-in-out infinite; }
+.om[data-pose="sit"] .om-legR { animation: om-swing 2.6s ease-in-out -1.3s infinite; }
+.om[data-pose="sit"] .om-armL { animation: om-sway-l 4.6s ease-in-out infinite; }
+
+.om[data-pose="walk"] .om-upper { animation: om-bob 0.36s ease-in-out infinite alternate; }
+.om[data-pose="walk"] .om-legL { animation: om-step 0.72s ease-in-out infinite; }
+.om[data-pose="walk"] .om-legR { animation: om-step 0.72s ease-in-out -0.36s infinite; }
+.om[data-pose="walk"] .om-armL { animation: om-arm-swing 0.72s ease-in-out -0.36s infinite; }
+.om[data-pose="walk"] .om-armR { animation: om-arm-swing-r 0.72s ease-in-out infinite; }
+.om[data-pose="walk"] .om-shadow { animation: om-shadow-walk 0.36s ease-in-out infinite alternate; }
+
+.om[data-pose="present"] .om-armL { transform: rotate(-16deg); animation: om-hold 3.4s ease-in-out infinite; }
+.om[data-pose="present"] .om-product { animation: om-present 3.4s ease-in-out infinite; }
+.om[data-pose="present"] .om-upper { animation: om-lean 3.4s ease-in-out infinite; }
+.om[data-pose="present"] .om-armR { animation: om-sway-r 3.4s ease-in-out infinite; }
+
+.om[data-pose="rest"] .om-lid { transform: scaleY(1); }
+.om[data-pose="rest"] .om-lash { opacity: 1; }
+.om[data-pose="rest"] .om-upper { transform: rotate(-4deg); animation: om-sleep 4.8s ease-in-out infinite; }
+.om[data-pose="rest"] .om-armL { transform: rotate(8deg); }
+.om[data-pose="rest"] .om-armR { transform: rotate(-5deg); }
+
+.om:not([data-active]) :is(.om-upper, .om-part, .om-lid, .om-product, .om-shadow, .om-zzz span) { animation-play-state: paused; }
+
+@keyframes om-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.018); } }
+@keyframes om-sway-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4.5deg); } }
+@keyframes om-sway-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+@keyframes om-blink { 0%, 94%, 100% { transform: scaleY(0); } 96.5% { transform: scaleY(1); } }
+@keyframes om-swing { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(14deg); } }
+@keyframes om-step { 0%, 100% { transform: rotate(-21deg); } 50% { transform: rotate(19deg); } }
+@keyframes om-bob { from { transform: translateY(0) rotate(-1.6deg); } to { transform: translateY(-2.4%) rotate(1.6deg); } }
+@keyframes om-arm-swing { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(13deg); } }
+@keyframes om-arm-swing-r { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-9deg); } }
+@keyframes om-shadow-walk { from { transform: none; } to { transform: scale(0.92); } }
+@keyframes om-hold { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-19deg) translateY(-1.5%); } }
+@keyframes om-present { 0%, 100% { transform: none; } 50% { transform: translateY(-3%) rotate(1.5deg); } }
+@keyframes om-lean { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(-3.2deg) scale(1.01, 1.015); } }
+@keyframes om-sleep { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-4deg) scale(1.02, 0.985); } }
+@keyframes om-zzz { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(60%, -160%) scale(1.15); } }
+
+/* Signature promo headline reveal */
+.sig-word { display: inline-block; transition: opacity 0.7s ease, transform 0.9s var(--ease-out-soft), filter 0.7s ease; }
+.sig-word:not([data-in]) { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+.sig-fade { transition: opacity 0.8s ease 0.45s, transform 0.9s var(--ease-out-soft) 0.45s; }
+.sig-fade:not([data-in]) { opacity: 0; transform: translateY(12px); }
+
+/* Scene helpers */
+.om-stage { position: relative; isolation: isolate; }
+.om-clip { overflow: hidden; }
+.om-mover { position: absolute; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .om, .om * { animation: none !important; transition: none !important; }
+  .om:not([data-revealed]) .om-hit { opacity: 1; }
+  .om-zzz { display: none; }
+  .sig-word, .sig-fade { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

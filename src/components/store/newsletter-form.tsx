@@ -1,9 +1,11 @@
 "use client";
 
+import { CelebratingMascot } from "../mascot/scenes";
+
 import Link from "next/link";
 import { useActionState, useId } from "react";
 import { subscribeNewsletter, type FormState } from "@/app/actions/public";
-import { IconArrow, IconCheck } from "../icons";
+import { IconArrow } from "../icons";
 
 export function NewsletterForm({ consentText, source = "website", tone = "light" }: { consentText: string; source?: string; tone?: "light" | "dark" }) {
   const [state, action, pending] = useActionState<FormState, FormData>(subscribeNewsletter, null);
@@ -11,8 +13,8 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
   const dark = tone === "dark";
   if (state?.ok) {
     return (
-      <div role="status" className={`flex items-start gap-3 rounded-sm p-5 ${dark ? "bg-white/10" : "bg-white"} animate-fade-up`}>
-        <span className="mt-0.5 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-red text-white"><IconCheck size={16} /></span>
+      <div role="status" className={`flex items-center gap-4 rounded-sm p-5 ${dark ? "bg-white/10" : "bg-white"} animate-fade-up`}>
+        <CelebratingMascot size="4.5rem" className={dark ? "om-on-dark" : ""} />
         <p className="font-semibold">{state.message}</p>
       </div>
     );

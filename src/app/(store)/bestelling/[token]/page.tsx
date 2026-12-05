@@ -6,7 +6,9 @@ import { syncPaymentFromProvider } from "@/lib/orders";
 import { isMollieConfigured } from "@/lib/mollie";
 import { getSettings } from "@/lib/settings";
 import { OrderDetails, OrderProgress, StatusBadge } from "@/components/shared/order-details";
-import { IconCheck } from "@/components/icons";
+import { CelebratingMascot } from "@/components/mascot/scenes";
+import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
+import { slugify } from "@/lib/text";
 import { OrderClient } from "./order-client";
 
 export const metadata: Metadata = { title: "Je bestelling", robots: { index: false, follow: false } };
@@ -38,7 +40,9 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       <div className="mb-12 text-center">
         {paid ? (
           <>
-            <span className="mx-auto mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success"><IconCheck size={30} /></span>
+            <div className="mx-auto mb-4 flex justify-center pl-12">
+              <CelebratingMascot size="9rem" product={view.items.map((i) => PACKS[slugify(i.name)]).find(Boolean) ?? DEFAULT_PACK} />
+            </div>
             <p className="eyebrow justify-center">Bedankt voor je bestelling</p>
             <h1 className="display-md mt-3">Je betaling is ontvangen</h1>
             <p className="mx-auto mt-4 max-w-xl text-stone">

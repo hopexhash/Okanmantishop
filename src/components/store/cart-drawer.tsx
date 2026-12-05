@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/money";
-import { IconBag, IconClose, IconSnow, IconTrash } from "../icons";
+import { IconClose, IconSnow, IconTrash } from "../icons";
+import { OkanMascot } from "../mascot/okan-mascot";
 import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
@@ -56,14 +57,17 @@ export function CartDrawer() {
         </div>
 
         {recentlyAdded && (
-          <p role="status" className="animate-fade-in border-b border-line bg-ivory px-6 py-3 text-sm">
-            <span className="font-semibold">{lastAdded.name}</span> is toegevoegd aan je winkelwagen.
-          </p>
+          <div className="flex animate-fade-in items-center gap-3 border-b border-line bg-ivory px-6 py-2">
+            <OkanMascot key={lastAdded.at} size="3.25rem" hiddenUntilIntro autoplay intro={["enter", "celebrate"]} />
+            <p role="status" className="text-sm">
+              <span className="font-semibold">{lastAdded.name}</span> is toegevoegd aan je winkelwagen.
+            </p>
+          </div>
         )}
 
         {cart.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-            <span className="mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full bg-ivory text-red"><IconBag size={32} /></span>
+            <OkanMascot pose="rest" size="7rem" interactive label="Okan doet een dutje. Tik om hem wakker te maken" className="mb-6" />
             <p className="font-display text-3xl">Je winkelwagen is leeg</p>
             <p className="mt-2 text-stone">Ontdek onze mantı en vind je nieuwe favoriet.</p>
             <Link href="/winkel" className="btn btn-primary mt-8">Ontdek onze producten</Link>

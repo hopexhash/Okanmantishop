@@ -114,6 +114,22 @@ track & trace, refunds, CSV) · customers · reviews (moderation) · discount co
 pages (Markdown) · newsletter (CSV export, GDPR consent log) · contact messages · shipping (zones, postcodes, methods,
 free-shipping threshold, minimum order value, frozen/chilled) · settings · e-mail log · admin users.
 
+## Brand mascot ("Okan")
+
+The mascot is the original character from the Okan Mantı packaging, cut into layers (body, arms, legs, eyelid
+mask) on a shared canvas in `public/mascot/` (WebP, ±60 KB total, loaded lazily). The pixels are the original artwork;
+only the geometry is animated (transform and opacity only, no animation libraries).
+
+- `src/components/mascot/okan-mascot.tsx`: `<OkanMascot>`, the single reusable component. Props: `pose` (idle, sit, walk,
+  present, rest), `size`, `flip`, `product` (real pack image), `intro` / `ambient` actions, `bubble`, `interactive`.
+  Ref handle: `play(action)`, `sequence([...])`, `setPose()`, `say()`.
+- `actions.ts`: one-shot actions (wave, point, jump, land, look, celebrate, peekIn/out, ok, lift, turn, waveR, …).
+  Add a new action by adding one entry there.
+- `mascot.css`: looping base poses; loops pause off-screen; everything is static with `prefers-reduced-motion`.
+- `scenes.tsx`: choreographies (hero wave + jump onto the headline + pointing at the buttons, peek, sitting on an edge,
+  jumping onto headings, celebrations). `signature-promo.tsx`: the homepage signature moment.
+- Development playground: `/mascot-lab` (unavailable in production).
+
 ## Configuration before launch
 
 The dashboard's **launch checklist** shows live what is still missing. In short:

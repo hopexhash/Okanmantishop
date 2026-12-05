@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HeadingHop } from "@/components/mascot/scenes";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCategoryBySlug } from "@/lib/catalog";
@@ -28,7 +29,9 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           <div className="lg:col-span-7">
             <Breadcrumbs items={[{ name: "Winkel", path: "/winkel" }, { name: c.name, path: `/categorie/${c.slug}` }]} />
             <p className="eyebrow eyebrow-rule mt-8">Categorie</p>
-            <h1 className="display-xl mt-4">{c.name}</h1>
+            <HeadingHop reactToCards>
+              <h1 className="display-xl mt-4">{c.name}</h1>
+            </HeadingHop>
             {c.description && <p className="mt-5 max-w-xl text-lg text-ink-soft">{c.description}</p>}
           </div>
           {c.image && (

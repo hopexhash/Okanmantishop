@@ -13,6 +13,7 @@ import { findVerifiedPurchase } from "@/lib/reviews";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ProductGallery } from "@/components/store/product-gallery";
 import { ProductPurchase } from "@/components/store/product-purchase";
+import { ProductPresenter } from "@/components/mascot/product-presenter";
 import { ProductCard, formatWeight } from "@/components/store/product-card";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
 import { ReviewForm } from "@/components/store/review-form";
@@ -179,6 +180,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               }}
             />
           </div>
+
+          <ProductPresenter slug={p.slug} name={p.name} subtitle={p.subtitle} />
 
           <ul className="mt-8 space-y-4 border-t border-line pt-8 text-sm">
             <li className="flex gap-3">

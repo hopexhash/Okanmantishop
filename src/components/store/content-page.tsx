@@ -6,10 +6,12 @@ export function ContentPageView({
   page,
   children,
   aside,
+  wide,
 }: {
   page: { slug: string; title: string; intro: string | null; body: string; isDraft: boolean; updatedAt: Date };
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  wide?: boolean;
 }) {
   return (
     <article className="container-x pb-10 pt-8">
@@ -26,7 +28,7 @@ export function ContentPageView({
           <p><strong>Concept — wordt nog gecontroleerd.</strong> Deze tekst is een concept en moet door Okan Mantı worden geverifieerd voordat er rechten aan kunnen worden ontleend.</p>
         </div>
       )}
-      <div className={`mx-auto ${aside ? "grid max-w-6xl gap-14 lg:grid-cols-12" : "max-w-3xl"}`}>
+      <div className={`mx-auto ${aside ? "grid max-w-6xl gap-14 lg:grid-cols-12" : wide ? "max-w-5xl" : "max-w-3xl"}`}>
         <div className={aside ? "lg:col-span-7" : ""}>
           {page.body && <div className="prose-okan" dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body.replace(/^>\s*Concepttekst:.*$/m, "")) }} />}
           {children}
