@@ -12,7 +12,7 @@ import { RecentlyViewed } from "@/components/store/recently-viewed";
 import { SectionHeading } from "@/components/store/section-heading";
 import { Stamp } from "@/components/store/stamp";
 import { OkanMascot } from "@/components/mascot/okan-mascot";
-import { HeadingHop, HeroMascot, PeekMascot, SitOnEdge } from "@/components/mascot/scenes";
+import { HeadingHop, PeekMascot, SitOnEdge } from "@/components/mascot/scenes";
 import { SignaturePromo } from "@/components/mascot/signature-promo";
 import { PACKS, DEFAULT_PACK } from "@/components/mascot/rig";
 
@@ -33,19 +33,16 @@ export default async function HomePage() {
         </div>
         <div className="container-x relative grid items-center gap-12 pb-5 pt-[24svh] max-lg:min-h-[calc(100svh-7.5rem)] max-lg:content-end lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
           <div className="relative z-10 max-lg:rounded-sm max-lg:border max-lg:border-white/50 max-lg:bg-paper/72 max-lg:p-5 max-lg:shadow-[0_24px_60px_-20px_rgba(29,27,26,0.45)] max-lg:backdrop-blur-xl max-lg:backdrop-saturate-150 sm:max-lg:p-9 lg:col-span-6 xl:col-span-6">
-            <div className="lg:hidden">
-              <SitOnEdge size="5.25rem" className="right-4" bubble="Merhaba!" bubbleSide="left" />
-            </div>
             <p className="eyebrow eyebrow-rule hero-eyebrow animate-fade-up max-lg:text-[0.66rem] max-lg:tracking-[0.22em]">{h.eyebrow}</p>
             <h1 id="hero-title" className="display-xl mt-3 animate-fade-up text-balance [animation-delay:80ms] max-lg:text-[clamp(2.05rem,9.2vw,3.4rem)] lg:mt-6">
               {renderHeroTitle(h.title)}
             </h1>
             <p className="mt-3 max-w-xl animate-fade-up text-[1.02rem] leading-relaxed text-ink-soft [animation-delay:160ms] sm:text-xl lg:mt-7 lg:text-lg">{h.text}</p>
             <div className="mt-5 flex animate-fade-up flex-col gap-2.5 [animation-delay:240ms] sm:flex-row lg:mt-10 lg:gap-3">
-              <Link href={h.primaryHref} className="btn btn-primary group" data-mascot-cta>
+              <Link href={h.primaryHref} className="btn btn-primary group">
                 {h.primaryCta} <IconArrow size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href={h.secondaryHref} className="btn btn-outline" data-mascot-cta>{h.secondaryCta}</Link>
+              <Link href={h.secondaryHref} className="btn btn-outline">{h.secondaryCta}</Link>
             </div>
             <dl className="mt-12 hidden max-w-lg animate-fade-up grid-cols-3 gap-6 border-t border-line pt-6 [animation-delay:320ms] lg:grid">
               <div>
@@ -76,9 +73,6 @@ export default async function HomePage() {
                 </div>
               )}
               <Stamp className="absolute -right-2 top-6 h-24 w-24 sm:-right-8 sm:top-10 sm:h-32 sm:w-32" text={`${s.footer.slogan.toUpperCase()} • `} />
-              <div className="absolute bottom-[4%] right-0 sm:-right-6">
-                <HeroMascot headlineId="hero-title" />
-              </div>
             </div>
           </div>
         </div>
