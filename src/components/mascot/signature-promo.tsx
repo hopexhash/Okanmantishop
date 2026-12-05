@@ -126,13 +126,12 @@ export function SignaturePromo({ eyebrow, title, text, cta, href, image, pack, p
             <OkanMascot
               ref={m}
               pose={pose}
-              flip
               size="clamp(8.5rem, 30vw, 15rem)"
               product={pack}
               productAlt=""
               className={`om-on-dark ${phase === "present" || phase === "static" ? "" : "om-product-hidden"}`}
               bubble="Afiyet olsun!"
-              bubbleSide="left"
+              bubbleSide="right"
               ambient={phase === "present" ? ["lift", "ok", "waveR", "look"] : undefined}
               ambientEvery={[8000, 14000]}
               interactive

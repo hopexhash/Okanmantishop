@@ -18,14 +18,17 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 
 /* Eyelid: brand red, masked to the exact shape of the open eye (blink / sleep). */
 .om-lid { position: absolute; display: block; background: var(--color-red); transform: scaleY(0); transform-origin: 50% 8%;
-  -webkit-mask: url(/mascot/eyemask.webp) center / 100% 100% no-repeat; mask: url(/mascot/eyemask.webp) center / 100% 100% no-repeat; }
+  -webkit-mask: var(--om-mask) center / 100% 100% no-repeat; mask: var(--om-mask) center / 100% 100% no-repeat; }
 .om-lash { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.om-lash path { fill: none; stroke: #2b1d1d; stroke-width: 6; stroke-linecap: round; }
+.om-lash path { fill: none; stroke: #2b1d1d; stroke-width: calc(var(--om-size) * 0.012 + 0.6px); stroke-linecap: round; }
 
-/* Product pack held in the open (left) glove. */
-.om-product { position: absolute; left: -44%; top: 14%; width: 66%; max-width: none; height: auto; rotate: -9deg; transform-origin: 70% 92%;
-  filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
-
+/* Left hand (the OK / pinching hand): the pack hangs from the pinch between thumb and index,
+   behind the fingers, and swings around that point like a real bag held by its top edge. */
+.om-armR { display: block; }
+.om-hand { position: absolute; inset: 0; display: block; }
+.om-glove { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; pointer-events: none; }
+.om-product { position: absolute; width: calc(126% * var(--om-pack-scale, 1)); max-width: none; height: auto; translate: -30% -5%; rotate: -8deg;
+  transform-origin: 30% 5%; filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
 .om[data-flip] .om-product { scale: -1 1; } /* keep the pack artwork readable when mirrored */
 .om-product-hidden .om-product { opacity: 0; }
 .om-fx { position: absolute; inset: 0; pointer-events: none; }
@@ -65,18 +68,19 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 .om[data-pose="walk"] .om-armR { animation: om-arm-swing-r 0.72s ease-in-out infinite; }
 .om[data-pose="walk"] .om-shadow { animation: om-shadow-walk 0.36s ease-in-out infinite alternate; }
 
-.om[data-pose="present"] .om-armL { transform: rotate(-16deg); animation: om-hold 3.4s ease-in-out infinite; }
-.om[data-pose="present"] .om-product { animation: om-present 3.4s ease-in-out infinite; }
-.om[data-pose="present"] .om-upper { animation: om-lean 3.4s ease-in-out infinite; }
-.om[data-pose="present"] .om-armR { animation: om-sway-r 3.4s ease-in-out infinite; }
+.om[data-pose="present"] .om-product { animation: om-pack-sway 3.6s ease-in-out infinite; }
+.om[data-pose="present"] .om-hand { animation: om-hand-hold 3.6s ease-in-out infinite; }
+.om[data-pose="present"] .om-upper { animation: om-lean 3.6s ease-in-out infinite; }
+.om[data-pose="present"] .om-armL { animation: om-sway-l 4.6s ease-in-out infinite; }
 
 .om[data-pose="rest"] .om-lid { transform: scaleY(1); }
 .om[data-pose="rest"] .om-lash { opacity: 1; }
 .om[data-pose="rest"] .om-upper { transform: rotate(-4deg); animation: om-sleep 4.8s ease-in-out infinite; }
 .om[data-pose="rest"] .om-armL { transform: rotate(8deg); }
 .om[data-pose="rest"] .om-armR { transform: rotate(-5deg); }
+.om[data-pose="rest"] .om-product { transform: rotate(3deg); }
 
-.om:not([data-active]) :is(.om-upper, .om-part, .om-lid, .om-product, .om-shadow, .om-zzz span) { animation-play-state: paused; }
+.om:not([data-active]) :is(.om-upper, .om-part, .om-hand, .om-lid, .om-product, .om-shadow, .om-zzz span) { animation-play-state: paused; }
 
 @keyframes om-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.018); } }
 @keyframes om-sway-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4.5deg); } }
@@ -88,9 +92,9 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 @keyframes om-arm-swing { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(13deg); } }
 @keyframes om-arm-swing-r { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-9deg); } }
 @keyframes om-shadow-walk { from { transform: none; } to { transform: scale(0.92); } }
-@keyframes om-hold { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-19deg) translateY(-1.5%); } }
-@keyframes om-present { 0%, 100% { transform: none; } 50% { transform: translateY(-3%) rotate(1.5deg); } }
-@keyframes om-lean { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(-3.2deg) scale(1.01, 1.015); } }
+@keyframes om-pack-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes om-hand-hold { 0%, 100% { transform: none; } 50% { transform: rotate(-1.5deg) translateY(-1%); } }
+@keyframes om-lean { 0%, 100% { transform: rotate(1.2deg); } 50% { transform: rotate(2deg) scale(1.01, 1.015); } }
 @keyframes om-sleep { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-4deg) scale(1.02, 0.985); } }
 @keyframes om-zzz { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(60%, -160%) scale(1.15); } }
 

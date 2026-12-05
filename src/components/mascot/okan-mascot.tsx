@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { playAction, type ActionName, type RigParts } from "./actions";
-import { boxStyle, originOf, PARTS, UPPER_ORIGIN } from "./rig";
+import { boxStyle, originOf, PARTS, pinchInArm, UPPER_ORIGIN } from "./rig";
 
 export type MascotPose = "idle" | "sit" | "walk" | "present" | "rest";
 export type MascotHandle = {
@@ -36,6 +36,8 @@ export type OkanMascotProps = {
   ambientEvery?: [number, number];
   /** Clicking/tapping the mascot makes it react (rendered as a button). */
   interactive?: boolean;
+  /** Make the pinching gesture when the visitor scrolls (while visible). Default true. */
+  pinchOnScroll?: boolean;
   /** Short speech bubble shown during the intro. */
   bubble?: string;
   bubbleSide?: "left" | "right";
@@ -49,7 +51,7 @@ export type OkanMascotProps = {
   onIntroDone?: () => void;
 };
 
-const REACTIONS: ActionName[] = ["jump", "wave", "ok", "celebrate", "look"];
+const REACTIONS: ActionName[] = ["pinch", "jump", "wave", "celebrate", "look"];
 
 export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -71,6 +73,7 @@ export function OkanMascot({
   ambient,
   ambientEvery = [9000, 16000],
   interactive,
+  pinchOnScroll = true,
   bubble,
   bubbleSide = "right",
   eager,
@@ -86,8 +89,9 @@ export function OkanMascot({
   const [showBubble, setShowBubble] = useState(false);
   const busy = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const refs = useRef<Partial<Record<keyof RigParts, HTMLElement | null>>>({});
-  const set = (k: keyof RigParts) => (el: HTMLElement | null) => {
+  type RefKey = Exclude<keyof RigParts, "lids"> | "lidL" | "lidR";
+  const refs = useRef<Partial<Record<RefKey, HTMLElement | null>>>({});
+  const set = (k: RefKey) => (el: HTMLElement | null) => {
     refs.current[k] = el;
   };
 
@@ -98,7 +102,7 @@ export function OkanMascot({
     if (!p.rig || prefersReducedMotion()) return;
     busy.current = true;
     try {
-      await playAction(a, { ...(p as RigParts), root: rootRef.current!, product: p.product ?? null });
+      await playAction(a, { ...(p as RigParts), root: rootRef.current!, product: p.product ?? null, lids: [p.lidL, p.lidR].filter(Boolean) as HTMLElement[] });
     } finally {
       busy.current = false;
     }
@@ -171,6 +175,23 @@ export function OkanMascot({
     return () => clearTimeout(t);
   }, [active, ambient, ambientEvery, play]);
 
+  // Pinching gesture in response to scrolling (throttled; only while on screen).
+  useEffect(() => {
+    if (!active || !pinchOnScroll || prefersReducedMotion()) return;
+    let last = 0;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const now = Date.now();
+      if (Math.abs(window.scrollY - lastY) < 40) return;
+      lastY = window.scrollY;
+      if (now - last < 1700 || busy.current || pose === "walk") return;
+      last = now;
+      play("pinch");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [active, pinchOnScroll, pose, play]);
+
   const react = () => {
     if (busy.current) return;
     if (pose === "rest") {
@@ -182,7 +203,7 @@ export function OkanMascot({
     play(REACTIONS[Math.floor(Math.random() * REACTIONS.length)]);
   };
 
-  const img = (part: keyof typeof PARTS, k?: keyof RigParts) => {
+  const img = (part: keyof typeof PARTS, k?: RefKey) => {
     const p = PARTS[part];
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -221,16 +242,33 @@ export function OkanMascot({
           {img("legR", "legR")}
           <span ref={set("upper")} className="om-upper" style={{ transformOrigin: UPPER_ORIGIN }}>
             {img("body")}
-            <span ref={set("lid")} className="om-lid" style={boxStyle(PARTS.eye)}>
-              <svg viewBox="0 0 85 95" className="om-lash" aria-hidden>
-                <path d="M16 52 Q42 72 69 52" />
-              </svg>
+            {(["eyeL", "eyeR"] as const).map((e) => (
+              <span key={e} ref={set(e === "eyeL" ? "lidL" : "lidR")} className="om-lid" style={{ ...boxStyle(PARTS[e]), ["--om-mask" as string]: `url(${PARTS[e].src})` }}>
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="om-lash" aria-hidden>
+                  <path d="M18 55 Q50 76 82 55" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </span>
+            ))}
+            {/* Left (OK / pinching) hand: arm → hand (pivots at the pinch) → pack held between thumb and index */}
+            <span ref={set("armR")} className="om-part om-armR" style={{ ...boxStyle(PARTS.armR), transformOrigin: originOf(PARTS.armR) }}>
+              <span ref={set("hand")} className="om-hand" style={{ transformOrigin: `${pinchInArm().left} ${pinchInArm().top}` }}>
+                {product && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    ref={set("product")}
+                    src={product}
+                    alt={productAlt}
+                    loading={eager ? "eager" : "lazy"}
+                    decoding="async"
+                    className="om-product"
+                    draggable={false}
+                    style={{ left: pinchInArm().left, top: pinchInArm().top }}
+                  />
+                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={PARTS.armR.src} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
+              </span>
             </span>
-            {img("armR", "armR")}
-            {product && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img ref={set("product")} src={product} alt={productAlt} loading={eager ? "eager" : "lazy"} decoding="async" className="om-product" draggable={false} />
-            )}
             {img("armL", "armL")}
           </span>
           <span ref={set("fx")} className="om-fx" />

@@ -16,8 +16,18 @@ export const PARTS = {
   body: { src: "/mascot/body.webp", x: 80, y: 0, w: 477, h: 459 },
   armR: { src: "/mascot/armR.webp", x: 359, y: 215, w: 200, h: 185, pivot: [516, 300] },
   armL: { src: "/mascot/armL.webp", x: 3, y: 283, w: 171, h: 212, pivot: [168, 296] },
-  eye: { src: "/mascot/eyemask.webp", x: 287, y: 123, w: 85, h: 95 },
+  eyeL: { src: "/mascot/eyeL.webp", x: 248, y: 126, w: 61, h: 82 },
+  eyeR: { src: "/mascot/eyeR.webp", x: 297, y: 119, w: 74, h: 100 },
 } satisfies Record<string, Part>;
+
+/** Point between thumb and index finger of the OK ("pinching") hand, where packs are held. */
+export const PINCH: [number, number] = [384, 304];
+
+/** Pinch point relative to the right-arm box, as CSS percentages. */
+export function pinchInArm(): { left: string; top: string } {
+  const a = PARTS.armR;
+  return { left: `${(((PINCH[0] - a.x) / a.w) * 100).toFixed(2)}%`, top: `${(((PINCH[1] - a.y) / a.h) * 100).toFixed(2)}%` };
+}
 
 /** Hip line of the upper body; tilts and leans rotate around it so the feet stay planted. */
 export const UPPER_PIVOT: [number, number] = [346, 430];

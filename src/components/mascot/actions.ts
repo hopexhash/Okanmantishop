@@ -15,7 +15,8 @@ export type RigParts = {
   armR: HTMLElement;
   legL: HTMLElement;
   legR: HTMLElement;
-  lid: HTMLElement;
+  hand: HTMLElement;
+  lids: HTMLElement[];
   shadow: HTMLElement;
   fx: HTMLElement;
   product: HTMLElement | null;
@@ -41,7 +42,8 @@ export type ActionName =
   | "crouch"
   | "air"
   | "turn"
-  | "waveR";
+  | "waveR"
+  | "pinch";
 
 const BACK = "cubic-bezier(.34,1.56,.64,1)";
 const SOFT = "cubic-bezier(.22,1,.36,1)";
@@ -73,16 +75,18 @@ const ACTIONS: Record<ActionName, Def> = {
   exit: (p) => [
     { el: p.rig, frames: [{ transform: "none", opacity: 1 }, { transform: "translateY(-4%) scale(1.02,.98)", offset: 0.25 }, { transform: "translateY(16%) scale(.3)", opacity: 0 }], opts: { duration: 480, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" } },
   ],
+  /** Friendly, natural greeting: the open hand lifts a little and wiggles; the body tilts. */
   wave: (p) => [
     {
       el: p.armL,
-      frames: kf([[rot(0)], [rot(110), 0.17, SOFT], [rot(94), 0.31, INOUT], [rot(114), 0.45, INOUT], [rot(95), 0.59, INOUT], [rot(112), 0.73, INOUT], [rot(108), 0.82, INOUT], [rot(0), 1]]),
-      opts: { duration: 2200, easing: INOUT },
+      frames: kf([[rot(0)], [rot(24), 0.22, SOFT], [rot(15), 0.38, INOUT], [rot(25), 0.54, INOUT], [rot(16), 0.7, INOUT], [rot(22), 0.82, INOUT], [rot(0)]]),
+      opts: { duration: 1900, easing: INOUT },
     },
-    { el: p.upper, frames: kf([[rot(0)], [rot(-2.5), 0.2], [rot(-3), 0.75], [rot(0), 1]]), opts: { duration: 2200, easing: INOUT } },
+    { el: p.upper, frames: kf([[rot(0)], [rot(-2.5), 0.25], [rot(-2), 0.75], [rot(0)]]), opts: { duration: 1900, easing: INOUT } },
+    ...pinchFrames(p, 350),
   ],
   point: (p) => [
-    { el: p.armL, frames: kf([[rot(0)], [rot(66), 0.22, BACK], [rot(60), 0.5, INOUT], [rot(66), 0.78, INOUT], [rot(0), 1]]), opts: { duration: 1900, easing: INOUT } },
+    { el: p.armL, frames: kf([[rot(0)], [rot(44), 0.22, BACK], [rot(40), 0.5, INOUT], [rot(44), 0.78, INOUT], [rot(0), 1]]), opts: { duration: 1900, easing: INOUT } },
     { el: p.upper, frames: kf([[rot(0)], [rot(-4), 0.25], [rot(-4), 0.8], [rot(0), 1]]), opts: { duration: 1900, easing: INOUT } },
   ],
   jump: (p) => [
@@ -110,7 +114,7 @@ const ACTIONS: Record<ActionName, Def> = {
   ],
   look: (p) => [
     { el: p.upper, frames: kf([[rot(0)], [rot(-7), 0.22], [rot(-7), 0.42], [rot(6), 0.66], [rot(6), 0.84], [rot(0)]]), opts: { duration: 2300, easing: INOUT } },
-    { el: p.lid, frames: kf([["scaleY(0)"], ["scaleY(0)", 0.5], ["scaleY(1)", 0.54], ["scaleY(0)", 0.58], ["scaleY(0)"]]), opts: { duration: 2300 } },
+    ...p.lids.map((el) => ({ el, frames: kf([["scaleY(0)"], ["scaleY(0)", 0.5], ["scaleY(1)", 0.54], ["scaleY(0)", 0.58], ["scaleY(0)"]]), opts: { duration: 2300 } })),
   ],
   celebrate: (p) => {
     burst(p.fx);
@@ -128,8 +132,9 @@ const ACTIONS: Record<ActionName, Def> = {
         ]),
         opts: { duration: 1500 },
       },
-      { el: p.armL, frames: kf([[rot(0)], [rot(125), 0.22, BACK], [rot(105), 0.45], [rot(128), 0.68], [rot(112), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
-      { el: p.armR, frames: kf([[rot(0)], [rot(38), 0.22, BACK], [rot(24), 0.45], [rot(40), 0.68], [rot(28), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
+      { el: p.armL, frames: kf([[rot(0)], [rot(58), 0.22, BACK], [rot(44), 0.45], [rot(60), 0.68], [rot(48), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
+      { el: p.armR, frames: kf([[rot(0)], [rot(16), 0.22, BACK], [rot(8), 0.45], [rot(16), 0.68], [rot(10), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
+      ...swing(p, 1500, 9),
       { el: p.legL, frames: kf([[rot(0)], [rot(-14), 0.3], [rot(2), 0.5], [rot(-12), 0.7], [rot(0)]]), opts: { duration: 1500 } },
       { el: p.legR, frames: kf([[rot(0)], [rot(14), 0.3], [rot(-2), 0.5], [rot(12), 0.7], [rot(0)]]), opts: { duration: 1500 } },
       { el: p.shadow, frames: kf([["none"], ["scale(.55)", 0.3], ["scale(1.1)", 0.5], ["scale(.65)", 0.7], ["none"]]), opts: { duration: 1500 } },
@@ -147,11 +152,12 @@ const ACTIONS: Record<ActionName, Def> = {
     { el: p.armR, frames: kf([[rot(0)], [rot(14), 0.25, BACK], [rot(6), 0.45], [rot(12), 0.62], [rot(0)]]), opts: { duration: 1100, easing: INOUT } },
     { el: p.upper, frames: kf([[rot(0)], [rot(3), 0.3], [rot(0)]]), opts: { duration: 1100, easing: INOUT } },
   ],
-  blink: (p) => [{ el: p.lid, frames: kf([["scaleY(0)"], ["scaleY(1)", 0.5], ["scaleY(0)"]]), opts: { duration: 170 } }],
+  blink: (p) => p.lids.map((el) => ({ el, frames: kf([["scaleY(0)"], ["scaleY(1)", 0.5], ["scaleY(0)"]]), opts: { duration: 170 } })),
+  /** Raises the pinched pack towards the visitor, then lowers it; the pack swings naturally. */
   lift: (p) => [
-    { el: p.product, frames: kf([["none"], ["translateY(-9%) rotate(4deg) scale(1.05)", 0.35, BACK], ["translateY(-7%) rotate(3deg) scale(1.05)", 0.7], ["none"]]), opts: { duration: 1600, easing: INOUT } },
-    { el: p.armL, frames: kf([[rot(0)], [rot(-8), 0.35, BACK], [rot(-6), 0.7], [rot(0)]]), opts: { duration: 1600, easing: INOUT } },
-    { el: p.upper, frames: kf([[rot(0)], [rot(-3), 0.35], [rot(-2), 0.7], [rot(0)]]), opts: { duration: 1600, easing: INOUT } },
+    { el: p.armR, frames: kf([[rot(0)], [rot(14), 0.32, BACK], [rot(11), 0.7, INOUT], [rot(0)]]), opts: { duration: 1700, easing: INOUT } },
+    { el: p.upper, frames: kf([[rot(0)], [rot(2.5), 0.35], [rot(2), 0.7], [rot(0)]]), opts: { duration: 1700, easing: INOUT } },
+    ...swing(p, 1700, 7),
   ],
   /** Anticipation before a travelling jump (the scene moves the mascot through the air). */
   crouch: (p) => [
@@ -171,15 +177,45 @@ const ACTIONS: Record<ActionName, Def> = {
   turn: (p) => [
     { el: p.rig, frames: kf([["none"], ["scaleX(.86) translateY(-2%)", 0.45, INOUT], ["scaleX(1.03)", 0.75, SOFT], ["none"]]), opts: { duration: 620 } },
   ],
-  /** Wave with the OK hand (used while the other hand holds a pack). */
-  waveR: (p) => [
-    { el: p.armR, frames: kf([[rot(0)], [rot(48), 0.2, BACK], [rot(34), 0.36, INOUT], [rot(52), 0.52, INOUT], [rot(34), 0.68, INOUT], [rot(48), 0.82, INOUT], [rot(0)]]), opts: { duration: 2000, easing: INOUT } },
-    { el: p.upper, frames: kf([[rot(0)], [rot(2.5), 0.25], [rot(2.5), 0.8], [rot(0)]]), opts: { duration: 2000, easing: INOUT } },
-  ],
+  /** Kept for compatibility: now the pinch gesture. */
+  waveR: (p) => [...pinchFrames(p, 0), { el: p.upper, frames: kf([[rot(0)], [rot(2), 0.3], [rot(0)]]), opts: { duration: 1100, easing: INOUT } }],
+  /** The signature pinch: thumb and index squeeze (the OK hand flexes), the held pack jolts and swings. */
+  pinch: (p) => [...pinchFrames(p, 0), { el: p.upper, frames: kf([[rot(0)], [rot(1.6), 0.3, SOFT], [rot(0)]]), opts: { duration: 1000, easing: INOUT } }],
   wake: (p) => [
     { el: p.upper, frames: kf([["none"], ["translateY(-3%) rotate(4deg)", 0.4, BACK], ["none"]]), opts: { duration: 900, easing: INOUT } },
   ],
 };
+
+/** Hand squeeze around the pinch point (plus the pack's reaction). */
+function pinchFrames(p: RigParts, delay: number) {
+  return [
+    {
+      el: p.hand,
+      frames: kf([["none"], ["rotate(-9deg) scale(.94,1.05)", 0.28, "cubic-bezier(.3,0,.2,1)"], ["rotate(3deg) scale(1.02,.98)", 0.55, SOFT], ["rotate(-1deg)", 0.78], ["none"]]),
+      opts: { duration: 820, delay },
+    },
+    ...swing(p, 1400, 8, delay + 120),
+  ];
+}
+
+/** Damped pendulum swing of a held pack around the pinch point (natural, gravity-like). */
+function swing(p: RigParts, duration: number, amp: number, delay = 0) {
+  if (!p.product) return [];
+  return [
+    {
+      el: p.product,
+      frames: kf([
+        ["none"],
+        [`translateY(-2%) rotate(${-amp}deg)`, 0.18, "cubic-bezier(.3,0,.4,1)"],
+        [`rotate(${amp * 0.62}deg)`, 0.42, "cubic-bezier(.45,0,.55,1)"],
+        [`rotate(${-amp * 0.36}deg)`, 0.64, "cubic-bezier(.45,0,.55,1)"],
+        [`rotate(${amp * 0.18}deg)`, 0.82, "cubic-bezier(.45,0,.55,1)"],
+        ["none"],
+      ]),
+      opts: { duration, delay },
+    },
+  ];
+}
 
 /** Plays an action; resolves when every part animation has finished (or was cancelled). */
 export function playAction(name: ActionName, parts: RigParts): Promise<void> {

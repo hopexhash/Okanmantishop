@@ -12,7 +12,7 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
   const variant = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 2;
   return (
     <div className="relative mt-8 flex items-end gap-4 rounded-t-[3rem] rounded-b-sm bg-ivory px-5 pt-8 sm:gap-7 sm:px-8">
-      <div className="relative flex-none pb-3 pl-[clamp(3.6rem,13vw,5.6rem)]">
+      <div className="relative flex-none pb-3">
         {pack ? (
           <OkanMascot
             pose="present"
@@ -20,8 +20,8 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
             productAlt={`Verpakking ${name}`}
             size="clamp(7rem, 26vw, 9.5rem)"
             hiddenUntilIntro
-            intro={variant ? ["enter", "jump", "lift"] : ["enter", "lift", "ok"]}
-            ambient={variant ? ["ok", "look", "lift"] : ["lift", "waveR", "ok"]}
+            intro={variant ? ["enter", "jump", "pinch"] : ["enter", "lift", "pinch"]}
+            ambient={variant ? ["pinch", "look", "lift"] : ["lift", "pinch", "wave"]}
             ambientEvery={[8000, 14000]}
             interactive
           />
