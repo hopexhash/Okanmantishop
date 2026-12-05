@@ -26,20 +26,28 @@ export default async function HomePage() {
     <>
       {/* ───────── HERO ───────── */}
       <section className="relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="container-x grid items-center gap-12 pb-16 pt-8 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
-          <div className="relative z-10 lg:col-span-6 xl:col-span-6">
-            <p className="eyebrow eyebrow-rule animate-fade-up">{h.eyebrow}</p>
-            <h1 id="hero-title" className="display-xl mt-6 animate-fade-up text-balance [animation-delay:80ms]">
+        {/* Mobile/tablet: full-bleed photo behind the text */}
+        <div className="absolute inset-0 lg:hidden" aria-hidden>
+          <Image src={h.image} alt="" fill priority sizes="(min-width:1024px) 1px, 100vw" quality={80} className="object-cover object-[50%_75%]" />
+          <span className="absolute inset-0 bg-gradient-to-b from-ink/10 via-ink/5 to-ink/45" />
+        </div>
+        <div className="container-x relative grid items-center gap-12 pb-5 pt-[24svh] max-lg:min-h-[calc(100svh-7.5rem)] max-lg:content-end lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
+          <div className="relative z-10 max-lg:rounded-sm max-lg:border max-lg:border-white/50 max-lg:bg-paper/72 max-lg:p-5 max-lg:shadow-[0_24px_60px_-20px_rgba(29,27,26,0.45)] max-lg:backdrop-blur-xl max-lg:backdrop-saturate-150 sm:max-lg:p-9 lg:col-span-6 xl:col-span-6">
+            <div className="lg:hidden">
+              <SitOnEdge size="5.25rem" className="right-4" bubble="Merhaba!" bubbleSide="left" />
+            </div>
+            <p className="eyebrow eyebrow-rule hero-eyebrow animate-fade-up max-lg:text-[0.66rem] max-lg:tracking-[0.22em]">{h.eyebrow}</p>
+            <h1 id="hero-title" className="display-xl mt-3 animate-fade-up text-balance [animation-delay:80ms] max-lg:text-[clamp(2.05rem,9.2vw,3.4rem)] lg:mt-6">
               {renderHeroTitle(h.title)}
             </h1>
-            <p className="mt-7 max-w-xl animate-fade-up text-lg text-ink-soft [animation-delay:160ms] sm:text-xl">{h.text}</p>
-            <div className="mt-10 flex animate-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row">
+            <p className="mt-3 max-w-xl animate-fade-up text-[1.02rem] leading-relaxed text-ink-soft [animation-delay:160ms] sm:text-xl lg:mt-7 lg:text-lg">{h.text}</p>
+            <div className="mt-5 flex animate-fade-up flex-col gap-2.5 [animation-delay:240ms] sm:flex-row lg:mt-10 lg:gap-3">
               <Link href={h.primaryHref} className="btn btn-primary group" data-mascot-cta>
                 {h.primaryCta} <IconArrow size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <Link href={h.secondaryHref} className="btn btn-outline" data-mascot-cta>{h.secondaryCta}</Link>
             </div>
-            <dl className="mt-12 grid max-w-lg animate-fade-up grid-cols-3 gap-6 border-t border-line pt-6 [animation-delay:320ms]">
+            <dl className="mt-12 hidden max-w-lg animate-fade-up grid-cols-3 gap-6 border-t border-line pt-6 [animation-delay:320ms] lg:grid">
               <div>
                 <dt className="text-xs uppercase tracking-[0.16em] text-stone">Sinds</dt>
                 <dd className="font-display text-3xl">{s.business.foundedYear}</dd>
@@ -55,16 +63,16 @@ export default async function HomePage() {
             </dl>
           </div>
 
-          <div className="relative lg:col-span-6 xl:col-span-6">
+          <div className="relative hidden lg:col-span-6 lg:block xl:col-span-6">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-[34rem]">
               {/* offset red outline arch */}
               <span aria-hidden className="absolute inset-0 translate-x-4 -translate-y-4 rounded-t-full border-[1.5px] border-red sm:translate-x-6 sm:-translate-y-6" />
               <div className="arch absolute inset-0 animate-fade-in bg-ivory">
-                <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1024px) 34rem, 92vw" quality={85} className="object-cover" />
+                <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1024px) 34rem, 1px" quality={85} className="object-cover" />
               </div>
               {h.packshot && (
                 <div className="absolute -bottom-6 -left-4 w-[42%] max-w-[13rem] animate-fade-up drop-shadow-[0_24px_30px_rgba(29,27,26,0.28)] [animation-delay:350ms] sm:-left-12">
-                  <Image src={h.packshot} alt="Verpakking Okan Mantı" width={780} height={900} sizes="13rem" className="h-auto w-full -rotate-6" />
+                  <Image src={h.packshot} alt="Verpakking Okan Mantı" width={780} height={900} sizes="(min-width:1024px) 13rem, 1px" className="h-auto w-full -rotate-6" />
                 </div>
               )}
               <Stamp className="absolute -right-2 top-6 h-24 w-24 sm:-right-8 sm:top-10 sm:h-32 sm:w-32" text={`${s.footer.slogan.toUpperCase()} • `} />
