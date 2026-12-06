@@ -113,9 +113,6 @@ export default async function HomePage() {
                   {p.subtitle && <span className="mt-1 block text-white/90">{p.subtitle}</span>}
                   <span className="btn btn-primary btn-sm mt-5">Bekijken</span>
                 </span>
-                <span className="absolute bottom-3 right-3 z-10 sm:bottom-4 sm:right-5">
-                  <OkanMascot pose="present" product={PACKS[p.slug] ?? DEFAULT_PACK} size="clamp(6.5rem, 26vw, 9rem)" hiddenUntilIntro intro={["enter", "pinch"]} ambient={["lift", "pinch", "look"]} ambientEvery={[9000, 15000]} className="om-on-dark" />
-                </span>
               </Link>
             );
           })}
@@ -132,9 +129,6 @@ export default async function HomePage() {
               <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">Over ons</span>
               <span className="mt-1 block text-lg text-white/90">Sinds {s.business.foundedYear} maken wij mantı</span>
               <span className="btn btn-primary btn-sm mt-6">Lees ons verhaal</span>
-            </span>
-            <span className="absolute bottom-3 right-4 z-10 sm:bottom-5 sm:right-10">
-              <OkanMascot size="clamp(6.5rem, 24vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["wave", "look", "jump"]} ambientEvery={[10000, 16000]} className="om-on-dark" />
             </span>
           </Link>
         </section>
