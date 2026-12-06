@@ -9,33 +9,33 @@ import { CookieSettingsButton } from "./cookie-consent";
 export async function Footer() {
   const [s, cats] = await Promise.all([getSettings(), getNavCategories()]);
   const b = s.business;
-  const col = "space-y-3 text-[0.92rem] text-white/75";
+  const col = "space-y-3 text-[0.92rem] text-white/85";
   const head = "mb-5 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-white";
   const a = "link-underline hover:text-white";
   return (
-    <footer className="relative mt-24 overflow-hidden bg-ink text-white">
-      <LogoMark variant="white" className="pointer-events-none absolute -right-24 -top-10 h-[34rem] w-auto opacity-[0.035]" />
+    <footer className="relative mt-24 overflow-hidden bg-red text-white">
+      <LogoMark variant="white" className="pointer-events-none absolute -right-24 -top-10 h-[34rem] w-auto opacity-[0.07]" />
       <div className="container-x relative">
-        <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12">
+        <div className="grid gap-12 border-b border-white/20 py-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo variant="white" className="mb-6 h-12 w-auto" />
-            <p className="max-w-md text-white/75">{s.footer.description}</p>
+            <p className="max-w-md text-white/85">{s.footer.description}</p>
             <p className="mt-6 font-display text-2xl italic text-white">“{s.footer.slogan}”</p>
             <div className="mt-8 flex gap-2">
               {s.social.instagram && (
-                <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-ink">
+                <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconInstagram size={20} />
                 </a>
               )}
               {s.social.facebook && (
-                <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-ink">
+                <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconFacebook size={20} />
                 </a>
               )}
             </div>
           </div>
           <div className="lg:col-span-7">
-            <p className="eyebrow mb-3 text-white/60!">Nieuwsbrief</p>
+            <p className="eyebrow mb-3 text-white/80!">Nieuwsbrief</p>
             <p className="mb-6 max-w-xl font-display text-3xl leading-tight sm:text-4xl">Acties en nieuws als eerste in je inbox.</p>
             <div className="max-w-xl">
               <NewsletterForm consentText={s.newsletter.consentText} source="footer" tone="dark" />
@@ -88,7 +88,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-7 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/20 py-7 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {b.legalName || b.name}. Alle rechten voorbehouden.{b.kvk ? ` · KvK ${b.kvk}` : ""}{b.vatNumber ? ` · Btw ${b.vatNumber}` : ""}</p>
           <p>Prijzen in euro, inclusief btw.</p>
         </div>

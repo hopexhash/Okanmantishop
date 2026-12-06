@@ -23,7 +23,7 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
     <form action={action} noValidate className="w-full">
       <input type="hidden" name="source" value={source} />
       <div aria-hidden className="absolute -left-[9999px]"><label>Bedrijf<input name="company" tabIndex={-1} autoComplete="off" /></label></div>
-      <div className={`flex items-stretch border-b-2 ${dark ? "border-white/70" : "border-ink"} focus-within:border-red transition-colors`}>
+      <div className={`flex items-stretch border-b-2 ${dark ? "border-white/70 focus-within:border-white" : "border-ink focus-within:border-red"} transition-colors`}>
         <label htmlFor={`${id}-email`} className="sr-only">E-mailadres</label>
         <input
           id={`${id}-email`}
@@ -34,14 +34,14 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
           placeholder="Jouw e-mailadres"
           aria-invalid={!!state?.errors?.email}
           aria-describedby={state?.errors?.email ? `${id}-err` : undefined}
-          className={`min-w-0 flex-1 bg-transparent py-3 text-lg outline-none ${dark ? "placeholder:text-white/60" : "placeholder:text-stone"}`}
+          className={`min-w-0 flex-1 bg-transparent py-3 text-lg outline-none ${dark ? "placeholder:text-white/75" : "placeholder:text-stone"}`}
         />
         <button type="submit" disabled={pending} className={`inline-flex items-center gap-2 pl-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors ${dark ? "hover:text-white/70" : "text-red hover:text-ink"}`}>
           {pending ? "Bezig…" : "Aanmelden"} <IconArrow size={16} />
         </button>
       </div>
       <label className={`mt-4 flex items-start gap-3 text-[0.82rem] leading-relaxed ${dark ? "text-white/80" : "text-stone"}`}>
-        <input type="checkbox" name="consent" className="checkbox" required aria-invalid={!!state?.errors?.consent} />
+        <input type="checkbox" name="consent" className={`checkbox ${dark ? "accent-white" : ""}`} required aria-invalid={!!state?.errors?.consent} />
         <span>
           {consentText} Lees ons <Link href="/privacy" className="underline underline-offset-2">privacybeleid</Link>.
         </span>
