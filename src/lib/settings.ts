@@ -22,7 +22,7 @@ export type SiteSettings = {
     openingHours: { label: string; hours: string }[];
     foundedYear: string;
   };
-  social: { facebook: string; instagram: string; tiktok: string; youtube: string };
+  social: { facebook: string; instagram: string; tiktok: string; youtube: string; whatsapp: string };
   announcement: { enabled: boolean; messages: string[]; link: string };
   hero: {
     eyebrow: string;
@@ -95,6 +95,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     foundedYear: "2002",
   },
   social: {
+    // WhatsApp: the published mobile number; change or empty it in Admin → Instellingen → Social media.
+    whatsapp: "+31 6 41717461",
     facebook: "https://www.facebook.com/Okan-Mantı-108596708456324",
     instagram: "https://www.instagram.com/okanmanti/",
     tiktok: "",

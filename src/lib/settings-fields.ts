@@ -121,6 +121,7 @@ export const SETTINGS_SECTIONS: SectionSpec[] = [
       { key: "facebook", label: "Facebook", type: "url" },
       { key: "tiktok", label: "TikTok", type: "url" },
       { key: "youtube", label: "YouTube", type: "url" },
+      { key: "whatsapp", label: "WhatsApp-nummer", type: "text", hint: "Internationaal formaat, bijv. +31 6 12345678. Leeg = knop verbergen." },
     ],
   },
   {

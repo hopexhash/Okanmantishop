@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getNavCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
-import { IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } from "../icons";
+import { IconFacebook, IconWhatsApp, IconInstagram, IconMail, IconPhone, IconPin } from "../icons";
 import { Logo, LogoMark } from "../logo";
 import { NewsletterForm } from "./newsletter-form";
 import { CookieSettingsButton } from "./cookie-consent";
@@ -21,7 +21,7 @@ export async function Footer() {
             <Logo variant="white" className="mb-6 h-12 w-auto" />
             <p className="max-w-md text-white/85">{s.footer.description}</p>
             <p className="mt-6 font-display text-2xl italic text-white">“{s.footer.slogan}”</p>
-            <div className="mt-8 flex gap-2">
+            <div className="mt-8 flex flex-wrap items-center gap-2">
               {s.social.instagram && (
                 <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconInstagram size={20} />
@@ -30,6 +30,17 @@ export async function Footer() {
               {s.social.facebook && (
                 <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconFacebook size={20} />
+                </a>
+              )}
+              {s.social.whatsapp && s.social.whatsapp.replace(/\D/g, "").length >= 8 && (
+                <a
+                  href={`https://wa.me/${s.social.whatsapp.replace(/\D/g, "").replace(/^00/, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Stuur Okan Mantı een bericht via WhatsApp"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04] hover:bg-[#1ebe5b]"
+                >
+                  <IconWhatsApp size={20} /> WhatsApp ons
                 </a>
               )}
             </div>
