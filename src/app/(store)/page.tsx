@@ -7,6 +7,7 @@ import { splitSections } from "@/lib/sections";
 import { IconArrow } from "@/components/icons";
 import { ProductCard } from "@/components/store/product-card";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
+import { Logo } from "@/components/logo";
 import { OkanMascot } from "@/components/mascot/okan-mascot";
 import { HomeFaqMascot } from "@/components/mascot/home-faq-mascot";
 import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
@@ -38,15 +39,26 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-6 pb-6 pt-5 sm:space-y-8 sm:pt-6">
+      {/* Brand intro curtain: first visit per session only (enabled by an inline script in the root layout) */}
+      <div className="om-curtain" aria-hidden>
+        <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" />
+      </div>
       {/* ───────── HERO BANNER ───────── */}
       <section className="container-x" aria-labelledby="hero-title">
-        <div className="relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
-          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} className="object-cover object-[50%_68%]" />
-          <span className="absolute inset-0 bg-ink/45" aria-hidden />
+        <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
+          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} className="enter-zoom object-cover object-[50%_68%]" />
+          <span className="enter-fade absolute inset-0 bg-ink/45" aria-hidden />
           <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
-            <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance">{h.title}</h1>
-            <p className="mx-auto mt-4 max-w-xl text-base text-white/90 sm:text-lg">{h.text}</p>
-            <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
+            <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance" aria-label={h.title}>
+              {h.title.split(" ").map((w, i, all) => (
+                <span key={i} aria-hidden>
+                  <span className="enter-word" style={{ ["--d" as string]: `${250 + i * 70}ms` }}>{w}</span>
+                  {i < all.length - 1 ? " " : ""}
+                </span>
+              ))}
+            </h1>
+            <p className="enter-rise mx-auto mt-4 max-w-xl text-base text-white/90 sm:text-lg" style={{ ["--d" as string]: "650ms" }}>{h.text}</p>
+            <div className="enter-rise mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center" style={{ ["--d" as string]: "800ms" }}>
               <Link href={h.secondaryHref} className="btn btn-primary btn-sm">{h.secondaryCta}</Link>
               <Link href={h.primaryHref} className="btn btn-sm border-[1.5px] border-white text-white hover:bg-white hover:text-ink">{h.primaryCta}</Link>
             </div>
@@ -61,8 +73,8 @@ export default async function HomePage() {
             className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:gap-4 lg:overflow-visible lg:[grid-template-columns:repeat(var(--tiles),minmax(0,1fr))] [&::-webkit-scrollbar]:hidden"
             style={{ ["--tiles" as string]: Math.min(tiles.length, 5) }}
           >
-            {tiles.slice(0, 5).map((t) => (
-              <li key={t.href} className="w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto">
+            {tiles.slice(0, 5).map((t, i) => (
+              <li key={t.href} className="enter-rise w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto" style={{ ["--d" as string]: `${950 + i * 90}ms` }}>
                 <Link href={t.href} className="group relative block aspect-[16/11] overflow-hidden rounded-sm bg-ivory">
                   {t.image && <Image src={t.image} alt="" fill sizes="(min-width:1024px) 20vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
                   <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/40" aria-hidden />

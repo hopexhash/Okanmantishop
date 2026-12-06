@@ -245,3 +245,41 @@ html, body { overflow-x: clip; }
   .reveal-ready [data-reveal], .reveal-ready [data-reveal="image"] { opacity: 1; transform: none; clip-path: none; }
   .marquee-track { animation: none; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Opening animation (homepage). Pure CSS, plays once per load; on the first
+   visit of a session a short brand curtain lifts first (html.om-intro).
+   ───────────────────────────────────────────────────────────── */
+:root { --intro: 0ms; }
+html.om-intro { --intro: 950ms; }
+.enter-reveal { animation: om-reveal 1.1s var(--ease-out-soft) calc(var(--intro) + 50ms) both; }
+.enter-zoom { animation: om-zoom 2.4s var(--ease-out-soft) calc(var(--intro)) both; }
+.enter-fade { animation: om-fade 1.2s ease calc(var(--intro)) both; }
+.enter-word { display: inline-block; animation: om-word 0.9s var(--ease-out-soft) calc(var(--intro) + var(--d, 0ms)) both; }
+.enter-rise { animation: om-rise 0.9s var(--ease-out-soft) calc(var(--intro) + var(--d, 0ms)) both; }
+@keyframes om-reveal { from { clip-path: inset(6% 6% 6% 6% round 4px); opacity: 0.4; } to { clip-path: inset(0 0 0 0 round 2px); opacity: 1; } }
+@keyframes om-zoom { from { transform: scale(1.14); } to { transform: none; } }
+@keyframes om-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes om-word { from { opacity: 0; transform: translateY(0.55em) rotate(2deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes om-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Brand curtain */
+.om-curtain { display: none; }
+html.om-intro .om-curtain { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--color-red);
+  pointer-events: none; animation: om-curtain-up 0.75s cubic-bezier(0.76, 0, 0.24, 1) 0.6s forwards; }
+html.om-intro .om-curtain-logo { animation: om-logo-in 0.6s var(--ease-out-soft) both, om-logo-out 0.4s ease 0.62s forwards; }
+html.om-intro header.sticky { animation: om-header-in 0.7s var(--ease-out-soft) 0.95s both; }
+@keyframes om-curtain-up { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes om-logo-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes om-logo-out { to { opacity: 0; transform: translateY(-24px); } }
+@keyframes om-header-in { from { transform: translateY(-100%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-reveal, .enter-zoom, .enter-fade, .enter-word, .enter-rise { animation: none !important; }
+  .om-curtain { display: none !important; }
+}
+
+/* Touch screens keep :hover after a tap: keep the primary button red there. */
+@media (hover: none) {
+  .btn-primary:not(:disabled):hover { background: var(--color-red); }
+}

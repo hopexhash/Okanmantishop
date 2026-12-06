@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="nl" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables progressive scroll-reveal styles only when JS runs */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!sessionStorage.getItem('om_intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('om-intro');sessionStorage.setItem('om_intro','1')}}catch(e){}})()" }} />
       </head>
       <body>{children}</body>
     </html>
