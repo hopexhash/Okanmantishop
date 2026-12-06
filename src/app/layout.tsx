@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import { getSettings } from "@/lib/settings";
 import { appUrl } from "@/lib/url";
 import "./globals.css";
+import { Logo } from "@/components/logo";
 
 const fraunces = localFont({
   src: [
@@ -58,9 +59,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="nl" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables progressive scroll-reveal styles only when JS runs */}
-        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('om-intro')}}catch(e){}})()" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname!=='/'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('om-intro');var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){d.classList.add('om-go')},Math.max(0,700-(Date.now()-t0)))}setTimeout(go,4500);function fonts(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)}function check(){var img=document.querySelector('img[data-hero]');if(!img){if(document.readyState==='complete'){fonts();return}setTimeout(check,40);return}if(img.complete&&img.naturalWidth){fonts()}else{img.addEventListener('load',fonts,{once:true});img.addEventListener('error',go,{once:true})}}check()}catch(e){d.classList.add('om-go')}})()" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* Homepage brand curtain: doubles as loading screen until the hero is ready (see script above) */}
+        <div className="om-curtain" aria-hidden>
+          <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" priority />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

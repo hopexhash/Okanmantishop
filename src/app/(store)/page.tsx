@@ -7,7 +7,6 @@ import { splitSections } from "@/lib/sections";
 import { IconArrow } from "@/components/icons";
 import { ProductCard } from "@/components/store/product-card";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
-import { Logo } from "@/components/logo";
 import { OkanMascot } from "@/components/mascot/okan-mascot";
 import { HomeFaqMascot } from "@/components/mascot/home-faq-mascot";
 import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
@@ -39,14 +38,10 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-6 pb-6 pt-5 sm:space-y-8 sm:pt-6">
-      {/* Brand intro curtain: plays on every homepage load (enabled by an inline script in the root layout) */}
-      <div className="om-curtain" aria-hidden>
-        <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" />
-      </div>
       {/* ───────── HERO BANNER ───────── */}
       <section className="container-x" aria-labelledby="hero-title">
         <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
-          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} className="enter-zoom object-cover object-[50%_68%]" />
+          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
           <span className="enter-fade absolute inset-0 bg-ink/45" aria-hidden />
           <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
             <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance" aria-label={h.title}>
