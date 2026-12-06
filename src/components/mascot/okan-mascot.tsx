@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { playAction, type ActionName, type RigParts } from "./actions";
-import { boxStyle, originOf, PARTS, pinchInArm, THUMB_SRC, UPPER_ORIGIN } from "./rig";
+import { playAction, type ActionName, type Frame, type RigParts } from "./actions";
+import { FRAMES } from "./rig";
 
 export type MascotPose = "idle" | "sit" | "walk" | "present" | "rest";
 export type MascotHandle = {
@@ -20,23 +20,23 @@ export type OkanMascotProps = {
   pose?: MascotPose;
   /** CSS width of the mascot (it is square). */
   size?: string;
-  /** Mirror horizontally (open hand on the right). */
+  /** Mirror horizontally. Ignored while he holds a pack (keeps the artwork readable). */
   flip?: boolean;
-  /** Real pack image to present (pose "present"). */
+  /** Pack to present (pose "present"). Only the Kayseri pack exists as illustration; others fall back to the OK pose. */
   product?: string;
   productAlt?: string;
   /** Actions played the first time the mascot scrolls into view. */
   intro?: ActionName[];
   /** Play the intro immediately on mount instead of waiting for the viewport (drawers, success states). */
   autoplay?: boolean;
-  /** Start hidden until the intro reveals it ("enter" or "peekIn" first in intro). */
+  /** Start hidden until the intro reveals it. */
   hiddenUntilIntro?: boolean;
   /** Actions picked at random while visible, every [min, max] ms. */
   ambient?: ActionName[];
   ambientEvery?: [number, number];
   /** Clicking/tapping the mascot makes it react (rendered as a button). */
   interactive?: boolean;
-  /** Make the pinching gesture when the visitor scrolls (while visible). Default true. */
+  /** Make the pinch (wink + OK) gesture when the visitor scrolls (while visible). Default true. */
   pinchOnScroll?: boolean;
   /** Short speech bubble shown during the intro. */
   bubble?: string;
@@ -57,9 +57,16 @@ export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function baseFrame(pose: MascotPose, product?: string): Frame {
+  if (pose === "rest") return "sleep";
+  if (pose === "present") return product && /kayseri/.test(product) ? "pack" : "ok";
+  return "wave";
+}
+
 /**
- * OkanMascot: the single, reusable mascot component. Every page composes behaviour from
- * `pose` (looping state), `intro` / `ambient` (one-shot actions) or the imperative handle.
+ * OkanMascot: the single, reusable mascot component, drawn from a set of illustrated poses.
+ * Pages compose behaviour from `pose` (base state), `intro` / `ambient` (one-shot actions)
+ * or the imperative handle.
  */
 export function OkanMascot({
   pose: poseProp = "idle",
@@ -87,26 +94,32 @@ export function OkanMascot({
   const [active, setActive] = useState(false);
   const [revealed, setRevealed] = useState(!hiddenUntilIntro);
   const [showBubble, setShowBubble] = useState(false);
+  const [override, setOverride] = useState<Frame | null>(null);
   const busy = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  type RefKey = Exclude<keyof RigParts, "lids"> | "lidL" | "lidR";
-  const refs = useRef<Partial<Record<RefKey, HTMLElement | null>>>({});
-  const set = (k: RefKey) => (el: HTMLElement | null) => {
-    refs.current[k] = el;
-  };
+  const rigRef = useRef<HTMLSpanElement>(null);
+  const shadowRef = useRef<HTMLSpanElement>(null);
+  const fxRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => setPose(poseProp), [poseProp]);
+  const base = baseFrame(pose, product);
+  // Frames this mascot can show (only these are loaded); a gesture frame that isn't loaded is ignored.
+  const frames: Frame[] = base === "sleep" ? ["sleep", "wave", "wave2"] : base === "pack" ? ["pack", "wave", "wave2"] : ["wave", "wave2", "ok"];
+  const frame = override && frames.includes(override) ? override : base;
 
-  const play = useCallback(async (a: ActionName) => {
-    const p = refs.current;
-    if (!p.rig || prefersReducedMotion()) return;
-    busy.current = true;
-    try {
-      await playAction(a, { ...(p as RigParts), root: rootRef.current!, product: p.product ?? null, lids: [p.lidL, p.lidR].filter(Boolean) as HTMLElement[] });
-    } finally {
-      busy.current = false;
-    }
-  }, []);
+  const play = useCallback(
+    async (a: ActionName) => {
+      if (!rigRef.current || prefersReducedMotion()) return;
+      busy.current = true;
+      const parts: RigParts = { root: rootRef.current!, rig: rigRef.current, shadow: shadowRef.current!, fx: fxRef.current!, frame: setOverride, base };
+      try {
+        await playAction(a, parts);
+      } finally {
+        busy.current = false;
+      }
+    },
+    [base],
+  );
 
   const sequence = useCallback(
     async (list: ActionName[]) => {
@@ -122,7 +135,7 @@ export function OkanMascot({
 
   useImperativeHandle(ref, () => ({ play, sequence, setPose, say, root: rootRef.current }), [play, sequence, say]);
 
-  // Visibility: pause CSS loops off-screen; run the intro once on first view.
+  // Visibility: pause CSS loops off-screen; run the intro once (on first view, or on mount with autoplay).
   const introRan = useRef(false);
   useEffect(() => {
     const el = rootRef.current;
@@ -175,16 +188,16 @@ export function OkanMascot({
     return () => clearTimeout(t);
   }, [active, ambient, ambientEvery, play]);
 
-  // Pinching gesture in response to scrolling (throttled; only while on screen).
+  // Pinch (wink + OK) in response to scrolling (throttled; only while on screen; not while asleep).
   useEffect(() => {
-    if (!active || !pinchOnScroll || prefersReducedMotion()) return;
+    if (!active || !pinchOnScroll || pose === "rest" || prefersReducedMotion()) return;
     let last = 0;
     let lastY = window.scrollY;
     const onScroll = () => {
-      const now = Date.now();
       if (Math.abs(window.scrollY - lastY) < 40) return;
       lastY = window.scrollY;
-      if (now - last < 1700 || busy.current || pose === "walk") return;
+      const now = Date.now();
+      if (now - last < 1800 || busy.current) return;
       last = now;
       play("pinch");
     };
@@ -197,99 +210,47 @@ export function OkanMascot({
     if (pose === "rest") {
       // wake up, wave, and doze off again
       setPose("idle");
-      play("wake").then(() => play("wave")).then(() => setTimeout(() => setPose(poseProp), 2500));
+      play("wave").then(() => setTimeout(() => setPose(poseProp), 2500));
       return;
     }
     play(REACTIONS[Math.floor(Math.random() * REACTIONS.length)]);
   };
 
-  const img = (part: keyof typeof PARTS, k?: RefKey) => {
-    const p = PARTS[part];
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        ref={k ? set(k) : undefined}
-        src={p.src}
-        alt=""
-        draggable={false}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className={`om-part om-${part}`}
-        style={{ ...boxStyle(p), transformOrigin: originOf(p) }}
-      />
-    );
-  };
-
   const Tag = interactive ? "button" : "div";
+  const holding = frame === "pack";
   return (
     <div
       ref={rootRef}
       className={`om ${className}`}
       data-pose={pose}
       data-active={active || undefined}
-      data-flip={flip || undefined}
+      data-flip={(flip && !holding) || undefined}
       data-revealed={revealed || undefined}
       style={{ ["--om-size" as string]: size, ...style }}
       aria-hidden={interactive ? undefined : true}
     >
-      <Tag
-        {...(interactive ? { type: "button" as const, onClick: react, "aria-label": label, title: label } : {})}
-        className="om-hit"
-      >
-        <span ref={set("shadow")} className="om-shadow" />
-        <span ref={set("rig")} className="om-rig">
-          {img("legL", "legL")}
-          {img("legR", "legR")}
-          <span ref={set("upper")} className="om-upper" style={{ transformOrigin: UPPER_ORIGIN }}>
-            {img("body")}
-            {(["eyeL", "eyeR"] as const).map((e) => (
-              <span key={e} ref={set(e === "eyeL" ? "lidL" : "lidR")} className="om-lid" style={{ ...boxStyle(PARTS[e]), ["--om-mask" as string]: `url(${PARTS[e].src})` }}>
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="om-lash" aria-hidden>
-                  <path d="M18 55 Q50 76 82 55" vectorEffect="non-scaling-stroke" />
-                </svg>
-              </span>
-            ))}
-            {/* Left (OK / pinching) hand: arm → hand (pivots at the pinch) → pack held between thumb and index */}
-            <span ref={set("armR")} className="om-part om-armR" style={{ ...boxStyle(PARTS.armR), transformOrigin: originOf(PARTS.armR) }}>
-              <span ref={set("hand")} className="om-hand" style={{ transformOrigin: `${pinchInArm().left} ${pinchInArm().top}` }}>
-                {/* the hand itself (fingers above the pack's edge) */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={PARTS.armR.src} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
-                {product && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    ref={set("product")}
-                    src={product}
-                    alt={productAlt}
-                    loading={eager ? "eager" : "lazy"}
-                    decoding="async"
-                    className="om-product"
-                    draggable={false}
-                    style={{ left: pinchInArm().left, top: pinchInArm().top }}
-                  />
-                )}
-                {/* the thumb, in front of the pack: the edge is pinched between index and thumb */}
-                {product && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={THUMB_SRC} alt="" draggable={false} loading={eager ? "eager" : "lazy"} decoding="async" className="om-glove" />
-                )}
-              </span>
-            </span>
-            {img("armL", "armL")}
-          </span>
-          <span ref={set("fx")} className="om-fx" />
+      <Tag {...(interactive ? { type: "button" as const, onClick: react, "aria-label": label, title: label } : {})} className="om-hit">
+        <span ref={shadowRef} className="om-shadow" />
+        <span ref={rigRef} className="om-rig">
+          {frames.map((f) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={f}
+              src={FRAMES[f]}
+              alt={f === "pack" && productAlt ? productAlt : ""}
+              draggable={false}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+              className="om-frame"
+              data-on={f === frame || undefined}
+            />
+          ))}
+          <span ref={fxRef} className="om-fx" />
         </span>
       </Tag>
       {bubble && (
         <span className={`om-bubble om-bubble-${bubbleSide}`} data-show={showBubble || undefined} aria-hidden>
           {bubble}
-        </span>
-      )}
-      {pose === "rest" && (
-        <span className="om-zzz" aria-hidden>
-          <span>z</span>
-          <span>z</span>
-          <span>z</span>
         </span>
       )}
     </div>

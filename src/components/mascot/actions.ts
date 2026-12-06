@@ -1,25 +1,22 @@
 /**
- * One-shot mascot actions, played with the Web Animations API on individual rig parts.
+ * Mascot actions for the illustrated pose set (public/mascot/okan-*.webp).
  *
- * Looping "base poses" (idle, sit, walk, present, rest) live in mascot.css; actions temporarily
- * override a part's transform while they run and hand control back to the loop when they finish.
- * Only transform and opacity are animated, so everything stays on the compositor.
- *
- * Add a new action by adding an entry to ACTIONS: it receives the rig parts and returns animations.
+ * Movement comes from two things:
+ *  - frame swaps between the hand-drawn poses (wave ↔ open hand = waving, wink + OK = the pinch)
+ *  - motion of the whole figure (hops, squash & stretch, lean, peek), via the Web Animations API.
+ * Only transform and opacity are animated. Add an action by adding an entry to ACTIONS.
  */
+export type Frame = "wave" | "wave2" | "ok" | "pack" | "sleep";
+
 export type RigParts = {
   root: HTMLElement;
   rig: HTMLElement;
-  upper: HTMLElement;
-  armL: HTMLElement;
-  armR: HTMLElement;
-  legL: HTMLElement;
-  legR: HTMLElement;
-  hand: HTMLElement;
-  lids: HTMLElement[];
   shadow: HTMLElement;
   fx: HTMLElement;
-  product: HTMLElement | null;
+  /** Shows a pose frame; `null` returns to the pose's base frame. */
+  frame: (f: Frame | null) => void;
+  /** The base frame of the current pose (used to restore after gestures). */
+  base: Frame;
 };
 
 export type ActionName =
@@ -48,183 +45,142 @@ export type ActionName =
 const BACK = "cubic-bezier(.34,1.56,.64,1)";
 const SOFT = "cubic-bezier(.22,1,.36,1)";
 const INOUT = "cubic-bezier(.65,0,.35,1)";
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const rot = (deg: number) => `rotate(${deg}deg)`;
+type Step = { frames: Keyframe[]; opts: KeyframeAnimationOptions; el?: "rig" | "shadow" };
+type Def = { steps: Step[]; frames?: [number, Frame | null][] };
 
-/** Builds keyframes from [value, offset?, easing?] tuples. */
-function kf(values: [string, number?, string?][], prop: "transform" | "opacity" = "transform"): Keyframe[] {
-  return values.map(([v, offset, easing]) => ({ [prop]: v, ...(offset != null ? { offset } : {}), ...(easing ? { easing } : {}) }));
-}
+const kf = (vals: [string, number?, string?][]): Keyframe[] =>
+  vals.map(([transform, offset, easing]) => ({ transform, ...(offset != null ? { offset } : {}), ...(easing ? { easing } : {}) }));
 
-type Def = (p: RigParts) => { el: HTMLElement | null; frames: Keyframe[]; opts: KeyframeAnimationOptions }[];
-
-const ACTIONS: Record<ActionName, Def> = {
-  enter: (p) => [
-    {
-      el: p.rig,
-      frames: [
-        { transform: "translateY(18%) scale(.35)", opacity: 0 },
-        { transform: "translateY(-5%) scale(1.04,.97)", opacity: 1, offset: 0.62, easing: SOFT },
-        { transform: "translateY(0) scale(.99,1.01)", offset: 0.85 },
-        { transform: "none", opacity: 1 },
-      ],
-      opts: { duration: 760, easing: BACK, fill: "backwards" },
-    },
-    { el: p.shadow, frames: kf([["scale(.2)"], ["scale(1.05)", 0.62], ["none"]]), opts: { duration: 760, easing: SOFT } },
-  ],
-  exit: (p) => [
-    { el: p.rig, frames: [{ transform: "none", opacity: 1 }, { transform: "translateY(-4%) scale(1.02,.98)", offset: 0.25 }, { transform: "translateY(16%) scale(.3)", opacity: 0 }], opts: { duration: 480, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards" } },
-  ],
-  /** Friendly, natural greeting: the open hand lifts a little and wiggles; the body tilts. */
-  wave: (p) => [
-    {
-      el: p.armL,
-      frames: kf([[rot(0)], [rot(24), 0.22, SOFT], [rot(15), 0.38, INOUT], [rot(25), 0.54, INOUT], [rot(16), 0.7, INOUT], [rot(22), 0.82, INOUT], [rot(0)]]),
-      opts: { duration: 1900, easing: INOUT },
-    },
-    { el: p.upper, frames: kf([[rot(0)], [rot(-2.5), 0.25], [rot(-2), 0.75], [rot(0)]]), opts: { duration: 1900, easing: INOUT } },
-    ...pinchFrames(p, 350),
-  ],
-  point: (p) => [
-    { el: p.armL, frames: kf([[rot(0)], [rot(44), 0.22, BACK], [rot(40), 0.5, INOUT], [rot(44), 0.78, INOUT], [rot(0), 1]]), opts: { duration: 1900, easing: INOUT } },
-    { el: p.upper, frames: kf([[rot(0)], [rot(-4), 0.25], [rot(-4), 0.8], [rot(0), 1]]), opts: { duration: 1900, easing: INOUT } },
-  ],
-  jump: (p) => [
-    {
-      el: p.rig,
-      frames: kf([
-        ["none"],
-        ["translateY(0) scale(1.07,.9)", 0.2, "cubic-bezier(.3,0,.2,1)"],
-        ["translateY(-34%) scale(.95,1.05)", 0.5, "cubic-bezier(.4,0,.8,.6)"],
-        ["translateY(0) scale(1.09,.88)", 0.78, SOFT],
-        ["translateY(0) scale(.98,1.02)", 0.9],
-        ["none"],
-      ]),
-      opts: { duration: 980 },
-    },
-    { el: p.legL, frames: kf([[rot(0)], [rot(4), 0.2], [rot(-18), 0.5], [rot(5), 0.78], [rot(0)]]), opts: { duration: 980 } },
-    { el: p.legR, frames: kf([[rot(0)], [rot(-4), 0.2], [rot(16), 0.5], [rot(-5), 0.78], [rot(0)]]), opts: { duration: 980 } },
-    { el: p.armL, frames: kf([[rot(0)], [rot(-12), 0.2], [rot(42), 0.5], [rot(-6), 0.8], [rot(0)]]), opts: { duration: 980 } },
-    { el: p.armR, frames: kf([[rot(0)], [rot(6), 0.2], [rot(28), 0.5], [rot(-4), 0.8], [rot(0)]]), opts: { duration: 980 } },
-    { el: p.shadow, frames: kf([["none"], ["scale(1.1)", 0.2], ["scale(.5)", 0.5], ["scale(1.15)", 0.78], ["none"]]), opts: { duration: 980 } },
-  ],
-  land: (p) => [
-    { el: p.rig, frames: kf([["translateY(0) scale(1.12,.84)"], ["translateY(-3%) scale(.96,1.04)", 0.45, SOFT], ["none"]]), opts: { duration: 520 } },
-    { el: p.shadow, frames: kf([["scale(1.25)"], ["none"]]), opts: { duration: 520, easing: SOFT } },
-  ],
-  look: (p) => [
-    { el: p.upper, frames: kf([[rot(0)], [rot(-7), 0.22], [rot(-7), 0.42], [rot(6), 0.66], [rot(6), 0.84], [rot(0)]]), opts: { duration: 2300, easing: INOUT } },
-    ...p.lids.map((el) => ({ el, frames: kf([["scaleY(0)"], ["scaleY(0)", 0.5], ["scaleY(1)", 0.54], ["scaleY(0)", 0.58], ["scaleY(0)"]]), opts: { duration: 2300 } })),
-  ],
-  celebrate: (p) => {
-    burst(p.fx);
-    return [
-      {
-        el: p.rig,
-        frames: kf([
-          ["none"],
-          ["scale(1.07,.9)", 0.1],
-          ["translateY(-30%) scale(.96,1.05)", 0.3, "cubic-bezier(.4,0,.8,.6)"],
-          ["translateY(0) scale(1.08,.9)", 0.5, SOFT],
-          ["translateY(-22%) scale(.97,1.04)", 0.7, "cubic-bezier(.4,0,.8,.6)"],
-          ["translateY(0) scale(1.06,.92)", 0.88, SOFT],
-          ["none"],
-        ]),
-        opts: { duration: 1500 },
-      },
-      { el: p.armL, frames: kf([[rot(0)], [rot(58), 0.22, BACK], [rot(44), 0.45], [rot(60), 0.68], [rot(48), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
-      { el: p.armR, frames: kf([[rot(0)], [rot(16), 0.22, BACK], [rot(8), 0.45], [rot(16), 0.68], [rot(10), 0.85], [rot(0)]]), opts: { duration: 1500, easing: INOUT } },
-      ...swing(p, 1500, 9),
-      { el: p.legL, frames: kf([[rot(0)], [rot(-14), 0.3], [rot(2), 0.5], [rot(-12), 0.7], [rot(0)]]), opts: { duration: 1500 } },
-      { el: p.legR, frames: kf([[rot(0)], [rot(14), 0.3], [rot(-2), 0.5], [rot(12), 0.7], [rot(0)]]), opts: { duration: 1500 } },
-      { el: p.shadow, frames: kf([["none"], ["scale(.55)", 0.3], ["scale(1.1)", 0.5], ["scale(.65)", 0.7], ["none"]]), opts: { duration: 1500 } },
-    ];
+const hop = (h: string, d: number): Step[] => [
+  {
+    frames: kf([
+      ["none"],
+      ["translateY(0) scale(1.06,.92)", 0.18, "cubic-bezier(.3,0,.2,1)"],
+      [`translateY(-${h}) scale(.96,1.05)`, 0.5, "cubic-bezier(.4,0,.8,.6)"],
+      ["translateY(0) scale(1.08,.9)", 0.78, SOFT],
+      ["translateY(0) scale(.98,1.02)", 0.9],
+      ["none"],
+    ]),
+    opts: { duration: d },
   },
-  peekIn: (p) => [
-    { el: p.rig, frames: [{ transform: "translateY(82%)", opacity: 1 }, { transform: "translateY(-3%)", offset: 0.72, easing: SOFT }, { transform: "none", opacity: 1 }], opts: { duration: 900, easing: "cubic-bezier(.3,0,.2,1)", fill: "backwards" } },
-  ],
-  peekOut: (p) => [
-    { el: p.rig, frames: kf([["none"], ["translateY(-4%)", 0.25, SOFT], ["translateY(84%)"]]), opts: { duration: 650, easing: "cubic-bezier(.55,0,.75,.2)", fill: "forwards" } },
-  ],
-  glanceLeft: (p) => [{ el: p.upper, frames: kf([[rot(0)], [rot(-6), 0.3, SOFT], [rot(-6), 0.75], [rot(0)]]), opts: { duration: 1300, easing: INOUT } }],
-  glanceRight: (p) => [{ el: p.upper, frames: kf([[rot(0)], [rot(6), 0.3, SOFT], [rot(6), 0.75], [rot(0)]]), opts: { duration: 1300, easing: INOUT } }],
-  ok: (p) => [
-    { el: p.armR, frames: kf([[rot(0)], [rot(14), 0.25, BACK], [rot(6), 0.45], [rot(12), 0.62], [rot(0)]]), opts: { duration: 1100, easing: INOUT } },
-    { el: p.upper, frames: kf([[rot(0)], [rot(3), 0.3], [rot(0)]]), opts: { duration: 1100, easing: INOUT } },
-  ],
-  blink: (p) => p.lids.map((el) => ({ el, frames: kf([["scaleY(0)"], ["scaleY(1)", 0.5], ["scaleY(0)"]]), opts: { duration: 170 } })),
-  /** Raises the pinched pack towards the visitor, then lowers it; the pack swings naturally. */
-  lift: (p) => [
-    { el: p.armR, frames: kf([[rot(0)], [rot(14), 0.32, BACK], [rot(11), 0.7, INOUT], [rot(0)]]), opts: { duration: 1700, easing: INOUT } },
-    { el: p.upper, frames: kf([[rot(0)], [rot(2.5), 0.35], [rot(2), 0.7], [rot(0)]]), opts: { duration: 1700, easing: INOUT } },
-    ...swing(p, 1700, 7),
-  ],
-  /** Anticipation before a travelling jump (the scene moves the mascot through the air). */
-  crouch: (p) => [
-    { el: p.rig, frames: kf([["none"], ["scale(1.08,.88)", 0.7, SOFT], ["scale(1.08,.88)"]]), opts: { duration: 260, fill: "forwards" } },
-    { el: p.armL, frames: kf([[rot(0)], [rot(-14)]]), opts: { duration: 260, fill: "forwards", easing: SOFT } },
-  ],
-  /** Limbs while airborne during a travelling jump (duration matches HOP_MS in scenes). */
-  air: (p) => [
-    { el: p.rig, frames: kf([["scale(.95,1.06)"], ["scale(.98,1.02)", 0.5], ["scale(1.02,.98)"]]), opts: { duration: 820 } },
-    { el: p.legL, frames: kf([[rot(0)], [rot(-20), 0.4, SOFT], [rot(6)]]), opts: { duration: 820 } },
-    { el: p.legR, frames: kf([[rot(0)], [rot(18), 0.4, SOFT], [rot(-6)]]), opts: { duration: 820 } },
-    { el: p.armL, frames: kf([[rot(-14)], [rot(48), 0.4, SOFT], [rot(10)]]), opts: { duration: 820 } },
-    { el: p.armR, frames: kf([[rot(0)], [rot(30), 0.4, SOFT], [rot(0)]]), opts: { duration: 820 } },
-    { el: p.shadow, frames: kf([["scale(.3)"], ["scale(.3)"]], "transform").map((f) => ({ ...f, opacity: 0 })), opts: { duration: 820 } },
-  ],
-  /** Quick three-quarter turn towards the visitor. */
-  turn: (p) => [
-    { el: p.rig, frames: kf([["none"], ["scaleX(.86) translateY(-2%)", 0.45, INOUT], ["scaleX(1.03)", 0.75, SOFT], ["none"]]), opts: { duration: 620 } },
-  ],
-  /** Kept for compatibility: now the pinch gesture. */
-  waveR: (p) => [...pinchFrames(p, 0), { el: p.upper, frames: kf([[rot(0)], [rot(2), 0.3], [rot(0)]]), opts: { duration: 1100, easing: INOUT } }],
-  /** The signature pinch: thumb and index squeeze (the OK hand flexes), the held pack jolts and swings. */
-  pinch: (p) => [...pinchFrames(p, 0), { el: p.upper, frames: kf([[rot(0)], [rot(1.6), 0.3, SOFT], [rot(0)]]), opts: { duration: 1000, easing: INOUT } }],
-  wake: (p) => [
-    { el: p.upper, frames: kf([["none"], ["translateY(-3%) rotate(4deg)", 0.4, BACK], ["none"]]), opts: { duration: 900, easing: INOUT } },
-  ],
-};
+  { el: "shadow", frames: kf([["none"], ["scale(1.1)", 0.18], ["scale(.55)", 0.5], ["scale(1.15)", 0.78], ["none"]]), opts: { duration: d } },
+];
 
-/** Hand squeeze around the pinch point (plus the pack's reaction). */
-function pinchFrames(p: RigParts, delay: number) {
-  return [
-    {
-      el: p.hand,
-      frames: kf([["none"], ["rotate(-9deg) scale(.94,1.05)", 0.28, "cubic-bezier(.3,0,.2,1)"], ["rotate(3deg) scale(1.02,.98)", 0.55, SOFT], ["rotate(-1deg)", 0.78], ["none"]]),
-      opts: { duration: 820, delay },
+function defs(p: RigParts): Record<ActionName, Def> {
+  const gesture = p.base === "pack" ? "pack" : "ok";
+  // Holding the pack or asleep: keep that pose; gestures are expressed with motion only.
+  const fixed = p.base === "pack" || p.base === "sleep";
+  const fr = (list: [number, Frame | null][]) => (fixed ? [] : list);
+  return {
+    enter: {
+      steps: [
+        {
+          frames: [
+            { transform: "translateY(16%) scale(.4)", opacity: 0 },
+            { transform: "translateY(-5%) scale(1.04,.97)", opacity: 1, offset: 0.62, easing: SOFT },
+            { transform: "scale(.99,1.01)", offset: 0.85 },
+            { transform: "none", opacity: 1 },
+          ],
+          opts: { duration: 720, easing: BACK, fill: "backwards" },
+        },
+        { el: "shadow", frames: kf([["scale(.2)"], ["scale(1.05)", 0.62], ["none"]]), opts: { duration: 720, easing: SOFT } },
+      ],
     },
-    ...swing(p, 1400, 8, delay + 120),
-  ];
-}
-
-/** Damped pendulum swing of a held pack around the pinch point (natural, gravity-like). */
-function swing(p: RigParts, duration: number, amp: number, delay = 0) {
-  if (!p.product) return [];
-  return [
-    {
-      el: p.product,
-      frames: kf([
-        ["none"],
-        [`translateY(-2%) rotate(${-amp}deg)`, 0.18, "cubic-bezier(.3,0,.4,1)"],
-        [`rotate(${amp * 0.62}deg)`, 0.42, "cubic-bezier(.45,0,.55,1)"],
-        [`rotate(${-amp * 0.36}deg)`, 0.64, "cubic-bezier(.45,0,.55,1)"],
-        [`rotate(${amp * 0.18}deg)`, 0.82, "cubic-bezier(.45,0,.55,1)"],
-        ["none"],
-      ]),
-      opts: { duration, delay },
+    exit: {
+      steps: [{ frames: [{ transform: "none", opacity: 1 }, { transform: "translateY(-4%)", offset: 0.25 }, { transform: "translateY(14%) scale(.35)", opacity: 0 }], opts: { duration: 460, fill: "forwards" } }],
     },
-  ];
+    // Real wave: open hand ↔ waving hand, with a friendly sway.
+    wave: {
+      steps: [{ frames: kf([["none"], ["rotate(-3deg)", 0.2, SOFT], ["rotate(2deg)", 0.45, INOUT], ["rotate(-2.5deg)", 0.7, INOUT], ["none"]]), opts: { duration: 1700 } }],
+      frames: fr([[0, "wave2"], [260, "wave"], [520, "wave2"], [780, "wave"], [1040, "wave2"], [1360, null]]),
+    },
+    waveR: { steps: [], frames: fr([[0, "wave2"], [300, "wave"], [600, "wave2"], [900, null]]) },
+    // The pinch: wink + OK hand, with a small squeeze of the whole figure.
+    pinch: {
+      steps: [{ frames: kf([["none"], ["scale(1.03,.97) rotate(1.5deg)", 0.25, "cubic-bezier(.3,0,.2,1)"], ["scale(.99,1.01)", 0.55, SOFT], ["none"]]), opts: { duration: 760 } }],
+      frames: p.base === "sleep" ? [] : [[0, gesture], [1100, null]],
+    },
+    ok: {
+      steps: [{ frames: kf([["none"], ["rotate(2deg) translateY(-2%)", 0.3, BACK], ["none"]]), opts: { duration: 900, easing: INOUT } }],
+      frames: [[0, gesture], [1200, null]],
+    },
+    point: {
+      steps: [{ frames: kf([["none"], ["rotate(-4deg) translateX(-2%)", 0.3, SOFT], ["rotate(-4deg) translateX(-2%)", 0.75], ["none"]]), opts: { duration: 1500, easing: INOUT } }],
+      frames: fr([[0, "wave"], [1500, null]]),
+    },
+    jump: { steps: hop("30%", 940) },
+    land: {
+      steps: [
+        { frames: kf([["translateY(0) scale(1.12,.84)"], ["translateY(-3%) scale(.96,1.04)", 0.45, SOFT], ["none"]]), opts: { duration: 500 } },
+        { el: "shadow", frames: kf([["scale(1.25)"], ["none"]]), opts: { duration: 500, easing: SOFT } },
+      ],
+    },
+    look: { steps: [{ frames: kf([["none"], ["rotate(-6deg)", 0.25, SOFT], ["rotate(-6deg)", 0.42], ["rotate(5deg)", 0.66, INOUT], ["rotate(5deg)", 0.84], ["none"]]), opts: { duration: 2100, easing: INOUT } }] },
+    glanceLeft: { steps: [{ frames: kf([["none"], ["rotate(-5deg)", 0.3, SOFT], ["rotate(-5deg)", 0.75], ["none"]]), opts: { duration: 1200, easing: INOUT } }] },
+    glanceRight: { steps: [{ frames: kf([["none"], ["rotate(5deg)", 0.3, SOFT], ["rotate(5deg)", 0.75], ["none"]]), opts: { duration: 1200, easing: INOUT } }] },
+    celebrate: {
+      steps: [
+        {
+          frames: kf([
+            ["none"],
+            ["scale(1.07,.9)", 0.1],
+            ["translateY(-28%) scale(.96,1.05)", 0.3, "cubic-bezier(.4,0,.8,.6)"],
+            ["translateY(0) scale(1.08,.9)", 0.5, SOFT],
+            ["translateY(-20%) scale(.97,1.04)", 0.7, "cubic-bezier(.4,0,.8,.6)"],
+            ["translateY(0) scale(1.06,.92)", 0.88, SOFT],
+            ["none"],
+          ]),
+          opts: { duration: 1450 },
+        },
+        { el: "shadow", frames: kf([["none"], ["scale(.55)", 0.3], ["scale(1.1)", 0.5], ["scale(.65)", 0.7], ["none"]]), opts: { duration: 1450 } },
+      ],
+      frames: fr([[0, "wave2"], [450, "wave"], [800, "wave2"], [1350, null]]),
+    },
+    peekIn: { steps: [{ frames: [{ transform: "translateY(82%)", opacity: 1 }, { transform: "translateY(-3%)", offset: 0.72, easing: SOFT }, { transform: "none", opacity: 1 }], opts: { duration: 880, easing: "cubic-bezier(.3,0,.2,1)", fill: "backwards" } }] },
+    peekOut: { steps: [{ frames: kf([["none"], ["translateY(-4%)", 0.25, SOFT], ["translateY(84%)"]]), opts: { duration: 620, easing: "cubic-bezier(.55,0,.75,.2)", fill: "forwards" } }] },
+    blink: { steps: [] },
+    lift: {
+      steps: [{ frames: kf([["none"], ["translateY(-6%) rotate(-2deg)", 0.35, BACK], ["translateY(-5%) rotate(-1deg)", 0.7], ["none"]]), opts: { duration: 1400, easing: INOUT } }],
+      frames: p.base === "pack" ? [] : [[0, "ok"], [1300, null]],
+    },
+    wake: {
+      steps: [{ frames: kf([["none"], ["translateY(-5%) rotate(3deg)", 0.4, BACK], ["none"]]), opts: { duration: 800, easing: INOUT } }],
+      frames: [[0, "wave"], [900, "wave2"], [1200, "wave"], [1500, "wave2"], [1800, "wave"]],
+    },
+    crouch: {
+      steps: [{ frames: kf([["none"], ["scale(1.08,.88)", 0.7, SOFT], ["scale(1.08,.88)"]]), opts: { duration: 240, fill: "forwards" } }],
+    },
+    air: {
+      steps: [
+        { frames: kf([["scale(.95,1.06)"], ["scale(.98,1.02)", 0.5], ["scale(1.02,.98)"]]), opts: { duration: 820 } },
+        { el: "shadow", frames: [{ transform: "scale(.3)", opacity: 0.3 }, { transform: "scale(.3)", opacity: 0.3 }], opts: { duration: 820 } },
+      ],
+      frames: fr([[0, "wave2"], [700, null]]),
+    },
+    turn: { steps: [{ frames: kf([["none"], ["scaleX(.88) translateY(-2%)", 0.45, INOUT], ["scaleX(1.03)", 0.75, SOFT], ["none"]]), opts: { duration: 600 } }] },
+  };
 }
 
-/** Plays an action; resolves when every part animation has finished (or was cancelled). */
-export function playAction(name: ActionName, parts: RigParts): Promise<void> {
-  const defs = ACTIONS[name]?.(parts) ?? [];
-  const anims = defs.filter((d) => d.el).map((d) => d.el!.animate(d.frames, { fill: "none", ...d.opts }));
-  return Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => undefined);
+/** Plays an action; resolves when its motion and frame changes are done. */
+export function playAction(name: ActionName, p: RigParts): Promise<void> {
+  const d = defs(p)[name];
+  if (!d) return Promise.resolve();
+  const anims = d.steps.map((s) => (s.el === "shadow" ? p.shadow : p.rig).animate(s.frames, { fill: "none", ...s.opts }));
+  const frameDone = (async () => {
+    let t = 0;
+    for (const [at, f] of d.frames ?? []) {
+      await wait(at - t);
+      t = at;
+      p.frame(f);
+    }
+  })();
+  if (name === "celebrate") burst(p.fx);
+  return Promise.all([...anims.map((a) => a.finished.catch(() => undefined)), frameDone]).then(() => undefined);
 }
 
-/** Small celebratory burst of brand-coloured mantı confetti (red, sand, white), removed afterwards. */
+/** Small celebratory burst of brand-coloured confetti, removed afterwards. */
 function burst(layer: HTMLElement) {
   const colors = ["var(--color-red)", "var(--color-sand)", "#fff", "var(--color-red)"];
   const w = layer.clientWidth || 120;
@@ -239,7 +195,7 @@ function burst(layer: HTMLElement) {
     const dy = Math.round(Math.sin(angle) * dist);
     s.animate(
       [
-        { transform: "translate(-50%,-50%) scale(.2) rotate(0deg)", opacity: 0 },
+        { transform: "translate(-50%,-50%) scale(.2)", opacity: 0 },
         { transform: `translate(calc(-50% + ${Math.round(dx * 0.7)}px), calc(-50% + ${Math.round(dy * 0.7)}px)) scale(1) rotate(${120 + i * 20}deg)`, opacity: 1, offset: 0.35 },
         { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + Math.round(w * 0.25)}px)) scale(.6) rotate(${260 + i * 25}deg)`, opacity: 0 },
       ],

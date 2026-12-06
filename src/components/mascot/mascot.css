@@ -9,28 +9,11 @@ button.om-hit { cursor: pointer; }
 button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offset: 6px; border-radius: 40%; }
 .om[data-flip] .om-hit { transform: scaleX(-1); }
 .om:not([data-revealed]) .om-hit { opacity: 0; }
-.om-rig, .om-upper { position: absolute; inset: 0; display: block; will-change: transform; }
-.om-rig { transform-origin: 50% 98%; }
-.om-part { position: absolute; max-width: none; height: auto; user-select: none; pointer-events: none; display: block; }
-.om-shadow { position: absolute; left: 22%; right: 14%; bottom: -1.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(29, 27, 26, 0.26), rgba(29, 27, 26, 0)); transform-origin: 50% 50%; }
+.om-rig { position: absolute; inset: 0; display: block; transform-origin: 50% 98%; will-change: transform; }
+.om-frame { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; user-select: none; pointer-events: none; opacity: 0; }
+.om-frame[data-on] { opacity: 1; }
+.om-shadow { position: absolute; left: 22%; right: 18%; bottom: -1%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(29, 27, 26, 0.24), rgba(29, 27, 26, 0)); transform-origin: 50% 50%; }
 .om-on-dark .om-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
-.om[data-pose="sit"] .om-shadow { display: none; }
-
-/* Eyelid: brand red, masked to the exact shape of the open eye (blink / sleep). */
-.om-lid { position: absolute; display: block; background: var(--color-red); transform: scaleY(0); transform-origin: 50% 8%;
-  -webkit-mask: var(--om-mask) center / 100% 100% no-repeat; mask: var(--om-mask) center / 100% 100% no-repeat; }
-.om-lash { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.om-lash path { fill: none; stroke: #2b1d1d; stroke-width: calc(var(--om-size) * 0.012 + 0.6px); stroke-linecap: round; }
-
-/* Left hand (the OK / pinching hand): the pack hangs from the pinch between thumb and index,
-   behind the fingers, and swings around that point like a real bag held by its top edge. */
-.om-armR { display: block; }
-.om-hand { position: absolute; inset: 0; display: block; }
-.om-glove { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; pointer-events: none; }
-.om-product { position: absolute; width: calc(126% * var(--om-pack-scale, 1)); max-width: none; height: auto; translate: -43% -8.5%; rotate: 6deg;
-  transform-origin: 43% 8.5%; filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
-.om[data-flip] .om-product { scale: -1 1; } /* keep the pack artwork readable when mirrored */
-.om-product-hidden .om-product { opacity: 0; }
 .om-fx { position: absolute; inset: 0; pointer-events: none; }
 .om-confetti { position: absolute; left: 50%; top: 32%; width: 6.5%; aspect-ratio: 1.25; border-radius: 45% 45% 55% 55% / 60% 60% 40% 40%; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
 
@@ -45,58 +28,15 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 .om-bubble-left::after { right: 1.1em; }
 .om-bubble[data-show] { opacity: 1; transform: none; }
 
-.om-zzz { position: absolute; left: 66%; top: 0; pointer-events: none; font-family: var(--font-display); font-style: italic; color: var(--color-stone); font-size: calc(var(--om-size) * 0.14); }
-.om-zzz span { position: absolute; opacity: 0; animation: om-zzz 3.6s ease-out infinite; }
-.om-zzz span:nth-child(2) { animation-delay: 1.2s; font-size: 0.8em; }
-.om-zzz span:nth-child(3) { animation-delay: 2.4s; font-size: 0.65em; }
 
-/* ── Base poses ─────────────────────────────────────────────── */
-.om[data-pose="idle"] .om-upper { animation: om-breathe 3.8s ease-in-out infinite; }
-.om[data-pose="idle"] .om-armL { animation: om-sway-l 4.4s ease-in-out infinite; }
-.om[data-pose="idle"] .om-armR { animation: om-sway-r 5.1s ease-in-out infinite; }
-.om:is([data-pose="idle"], [data-pose="sit"], [data-pose="present"], [data-pose="walk"]) .om-lid { animation: om-blink 5.6s linear infinite; }
-
-.om[data-pose="sit"] .om-upper { animation: om-breathe 4s ease-in-out infinite; }
-.om[data-pose="sit"] .om-legL { animation: om-swing 2.6s ease-in-out infinite; }
-.om[data-pose="sit"] .om-legR { animation: om-swing 2.6s ease-in-out -1.3s infinite; }
-.om[data-pose="sit"] .om-armL { animation: om-sway-l 4.6s ease-in-out infinite; }
-
-.om[data-pose="walk"] .om-upper { animation: om-bob 0.36s ease-in-out infinite alternate; }
-.om[data-pose="walk"] .om-legL { animation: om-step 0.72s ease-in-out infinite; }
-.om[data-pose="walk"] .om-legR { animation: om-step 0.72s ease-in-out -0.36s infinite; }
-.om[data-pose="walk"] .om-armL { animation: om-arm-swing 0.72s ease-in-out -0.36s infinite; }
-.om[data-pose="walk"] .om-armR { animation: om-arm-swing-r 0.72s ease-in-out infinite; }
-.om[data-pose="walk"] .om-shadow { animation: om-shadow-walk 0.36s ease-in-out infinite alternate; }
-
-.om[data-pose="present"] .om-product { animation: om-pack-sway 3.6s ease-in-out infinite; }
-.om[data-pose="present"] .om-hand { animation: om-hand-hold 3.6s ease-in-out infinite; }
-.om[data-pose="present"] .om-upper { animation: om-lean 3.6s ease-in-out infinite; }
-.om[data-pose="present"] .om-armL { animation: om-sway-l 4.6s ease-in-out infinite; }
-
-.om[data-pose="rest"] .om-lid { transform: scaleY(1); }
-.om[data-pose="rest"] .om-lash { opacity: 1; }
-.om[data-pose="rest"] .om-upper { transform: rotate(-4deg); animation: om-sleep 4.8s ease-in-out infinite; }
-.om[data-pose="rest"] .om-armL { transform: rotate(8deg); }
-.om[data-pose="rest"] .om-armR { transform: rotate(-5deg); }
-.om[data-pose="rest"] .om-product { transform: rotate(3deg); }
-
-.om:not([data-active]) :is(.om-upper, .om-part, .om-hand, .om-lid, .om-product, .om-shadow, .om-zzz span) { animation-play-state: paused; }
-
-@keyframes om-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.018); } }
-@keyframes om-sway-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4.5deg); } }
-@keyframes om-sway-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
-@keyframes om-blink { 0%, 94%, 100% { transform: scaleY(0); } 96.5% { transform: scaleY(1); } }
-@keyframes om-swing { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(14deg); } }
-@keyframes om-step { 0%, 100% { transform: rotate(-21deg); } 50% { transform: rotate(19deg); } }
+/* ── Base poses (looping, subtle) ─────────────────────────── */
+.om:is([data-pose="idle"], [data-pose="sit"], [data-pose="present"]) .om-rig { animation: om-breathe 3.8s ease-in-out infinite; }
+.om[data-pose="walk"] .om-rig { animation: om-bob 0.36s ease-in-out infinite alternate; }
+.om[data-pose="rest"] .om-rig { animation: om-sleep 4.6s ease-in-out infinite; }
+.om:not([data-active]) :is(.om-rig, .om-shadow) { animation-play-state: paused; }
+@keyframes om-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.02); } }
 @keyframes om-bob { from { transform: translateY(0) rotate(-1.6deg); } to { transform: translateY(-2.4%) rotate(1.6deg); } }
-@keyframes om-arm-swing { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(13deg); } }
-@keyframes om-arm-swing-r { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-9deg); } }
-@keyframes om-shadow-walk { from { transform: none; } to { transform: scale(0.92); } }
-@keyframes om-pack-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.4deg); } }
-@keyframes om-hand-hold { 0%, 100% { transform: none; } 50% { transform: rotate(-1.5deg) translateY(-1%); } }
-@keyframes om-lean { 0%, 100% { transform: rotate(1.2deg); } 50% { transform: rotate(2deg) scale(1.01, 1.015); } }
-@keyframes om-sleep { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-4deg) scale(1.02, 0.985); } }
-@keyframes om-zzz { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(60%, -160%) scale(1.15); } }
+@keyframes om-sleep { 0%, 100% { transform: none; } 50% { transform: scale(1.02, 0.985); } }
 
 /* Signature promo headline reveal */
 .sig-word { display: inline-block; transition: opacity 0.7s ease, transform 0.9s var(--ease-out-soft), filter 0.7s ease; }
@@ -112,6 +52,5 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 @media (prefers-reduced-motion: reduce) {
   .om, .om * { animation: none !important; transition: none !important; }
   .om:not([data-revealed]) .om-hit { opacity: 1; }
-  .om-zzz { display: none; }
   .sig-word, .sig-fade { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
