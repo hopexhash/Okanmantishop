@@ -39,7 +39,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-6 pb-6 pt-5 sm:space-y-8 sm:pt-6">
-      {/* Brand intro curtain: first visit per session only (enabled by an inline script in the root layout) */}
+      {/* Brand intro curtain: plays on every homepage load (enabled by an inline script in the root layout) */}
       <div className="om-curtain" aria-hidden>
         <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" />
       </div>
