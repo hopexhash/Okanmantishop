@@ -138,7 +138,7 @@ export function PeekMascot({ size = "6rem", className = "", flip }: { size?: str
     setHidden(true);
   };
   return (
-    <div className={`om-clip pointer-events-none ${className}`} style={{ width: size, height: `calc(${size} * 0.78)` }}>
+    <div className={`pointer-events-none ${className}`} style={{ width: size, height: `calc(${size} * 0.78)`, clipPath: "inset(-60% -60% 0 -60%)" }}>
       <div className={`pointer-events-auto ${hidden ? "cursor-pointer" : ""}`} onClick={hidden ? run : undefined}>
         <OkanMascot ref={m} size={size} flip={flip} hiddenUntilIntro intro={["peekIn", "look", "wave"]} onIntroDone={() => sleep(700).then(() => m.current?.play("peekOut").then(() => setHidden(true)))} />
       </div>

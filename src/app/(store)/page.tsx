@@ -7,6 +7,9 @@ import { splitSections } from "@/lib/sections";
 import { IconArrow } from "@/components/icons";
 import { ProductCard } from "@/components/store/product-card";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
+import { OkanMascot } from "@/components/mascot/okan-mascot";
+import { HomeFaqMascot } from "@/components/mascot/home-faq-mascot";
+import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
 
 /**
  * Homepage: banner-led e-commerce layout (photo banners with overlaid text, scrolling shop tiles,
@@ -79,9 +82,12 @@ export default async function HomePage() {
               <h2 id="fav-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)]">Onze favorieten</h2>
               <p className="mt-1 text-sm text-stone">Het meest gekozen uit onze keuken</p>
             </div>
-            <Link href="/winkel" className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
-              Bekijk alles <IconArrow size={14} />
-            </Link>
+            <div className="flex items-end gap-5">
+              <Link href="/winkel" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
+                Bekijk alles <IconArrow size={14} />
+              </Link>
+              <OkanMascot size="clamp(4.25rem, 14vw, 5.5rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
+            </div>
           </div>
           <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
             {products.slice(0, 4).map((p, i) => (
@@ -107,6 +113,9 @@ export default async function HomePage() {
                   {p.subtitle && <span className="mt-1 block text-white/90">{p.subtitle}</span>}
                   <span className="btn btn-primary btn-sm mt-5">Bekijken</span>
                 </span>
+                <span className="absolute bottom-3 right-3 z-10 sm:bottom-4 sm:right-5">
+                  <OkanMascot pose="present" product={PACKS[p.slug] ?? DEFAULT_PACK} size="clamp(6.5rem, 26vw, 9rem)" hiddenUntilIntro intro={["enter", "pinch"]} ambient={["lift", "pinch", "look"]} ambientEvery={[9000, 15000]} className="om-on-dark" />
+                </span>
               </Link>
             );
           })}
@@ -124,6 +133,9 @@ export default async function HomePage() {
               <span className="mt-1 block text-lg text-white/90">Sinds {s.business.foundedYear} maken wij mantı</span>
               <span className="btn btn-primary btn-sm mt-6">Lees ons verhaal</span>
             </span>
+            <span className="absolute bottom-3 right-4 z-10 sm:bottom-5 sm:right-10">
+              <OkanMascot size="clamp(6.5rem, 24vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["wave", "look", "jump"]} ambientEvery={[10000, 16000]} className="om-on-dark" />
+            </span>
           </Link>
         </section>
       )}
@@ -137,6 +149,9 @@ export default async function HomePage() {
             <div className="container-x relative z-10 py-10 text-white sm:py-14">
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
               <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
+            </div>
+            <div className="absolute bottom-3 right-4 z-10 sm:right-[8%]">
+              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(6.5rem, 24vw, 10rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
             </div>
           </div>
         </section>
@@ -159,7 +174,8 @@ export default async function HomePage() {
             <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Mantı: Turkse mantı, zoals thuis</h2>
             <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
           </div>
-          <div className="mx-auto mt-8 max-w-3xl space-y-3">
+          <div id="home-faq" className="relative mx-auto mt-20 max-w-3xl space-y-3">
+            <HomeFaqMascot listId="home-faq" />
             {home.whyItems.map((w) => (
               <details key={w.title} className="group rounded-sm border border-line bg-paper px-5 open:bg-white">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
