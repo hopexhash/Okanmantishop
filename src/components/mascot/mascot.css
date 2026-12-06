@@ -27,8 +27,8 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 .om-armR { display: block; }
 .om-hand { position: absolute; inset: 0; display: block; }
 .om-glove { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; pointer-events: none; }
-.om-product { position: absolute; width: calc(126% * var(--om-pack-scale, 1)); max-width: none; height: auto; translate: -30% -1%; rotate: -8deg;
-  transform-origin: 30% 1%; filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
+.om-product { position: absolute; width: calc(126% * var(--om-pack-scale, 1)); max-width: none; height: auto; translate: -43% -8.5%; rotate: 6deg;
+  transform-origin: 43% 8.5%; filter: drop-shadow(0 10px 12px rgba(29, 27, 26, 0.25)); user-select: none; pointer-events: none; }
 .om[data-flip] .om-product { scale: -1 1; } /* keep the pack artwork readable when mirrored */
 .om-product-hidden .om-product { opacity: 0; }
 .om-fx { position: absolute; inset: 0; pointer-events: none; }
