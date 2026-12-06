@@ -6,7 +6,7 @@
  *  - motion of the whole figure (hops, squash & stretch, lean, peek), via the Web Animations API.
  * Only transform and opacity are animated. Add an action by adding an entry to ACTIONS.
  */
-export type Frame = "wave" | "wave2" | "ok" | "pack" | "sleep";
+export type Frame = "wave2" | "ok" | "pack" | "sleep";
 
 export type RigParts = {
   root: HTMLElement;
@@ -91,12 +91,12 @@ function defs(p: RigParts): Record<ActionName, Def> {
     exit: {
       steps: [{ frames: [{ transform: "none", opacity: 1 }, { transform: "translateY(-4%)", offset: 0.25 }, { transform: "translateY(14%) scale(.35)", opacity: 0 }], opts: { duration: 460, fill: "forwards" } }],
     },
-    // Real wave: open hand ↔ waving hand, with a friendly sway.
+    // Wave: the waving pose with a friendly side-to-side rock.
     wave: {
-      steps: [{ frames: kf([["none"], ["rotate(-3deg)", 0.2, SOFT], ["rotate(2deg)", 0.45, INOUT], ["rotate(-2.5deg)", 0.7, INOUT], ["none"]]), opts: { duration: 1700 } }],
-      frames: fr([[0, "wave2"], [260, "wave"], [520, "wave2"], [780, "wave"], [1040, "wave2"], [1360, null]]),
+      steps: [{ frames: kf([["none"], ["rotate(-5deg)", 0.15, SOFT], ["rotate(4deg)", 0.32, INOUT], ["rotate(-4deg)", 0.5, INOUT], ["rotate(3deg)", 0.68, INOUT], ["rotate(-2deg)", 0.84, INOUT], ["none"]]), opts: { duration: 1600 } }],
+      frames: fr([[0, "wave2"], [1600, null]]),
     },
-    waveR: { steps: [], frames: fr([[0, "wave2"], [300, "wave"], [600, "wave2"], [900, null]]) },
+    waveR: { steps: [{ frames: kf([["none"], ["rotate(-4deg)", 0.25, SOFT], ["rotate(3deg)", 0.6, INOUT], ["none"]]), opts: { duration: 1000 } }], frames: fr([[0, "wave2"], [1000, null]]) },
     // The pinch: wink + OK hand, with a small squeeze of the whole figure.
     pinch: {
       steps: [{ frames: kf([["none"], ["scale(1.03,.97) rotate(1.5deg)", 0.25, "cubic-bezier(.3,0,.2,1)"], ["scale(.99,1.01)", 0.55, SOFT], ["none"]]), opts: { duration: 760 } }],
@@ -108,7 +108,7 @@ function defs(p: RigParts): Record<ActionName, Def> {
     },
     point: {
       steps: [{ frames: kf([["none"], ["rotate(-4deg) translateX(-2%)", 0.3, SOFT], ["rotate(-4deg) translateX(-2%)", 0.75], ["none"]]), opts: { duration: 1500, easing: INOUT } }],
-      frames: fr([[0, "wave"], [1500, null]]),
+      frames: fr([[0, "wave2"], [1500, null]]),
     },
     jump: { steps: hop("30%", 940) },
     land: {
@@ -136,7 +136,7 @@ function defs(p: RigParts): Record<ActionName, Def> {
         },
         { el: "shadow", frames: kf([["none"], ["scale(.55)", 0.3], ["scale(1.1)", 0.5], ["scale(.65)", 0.7], ["none"]]), opts: { duration: 1450 } },
       ],
-      frames: fr([[0, "wave2"], [450, "wave"], [800, "wave2"], [1350, null]]),
+      frames: fr([[0, "wave2"], [1350, null]]),
     },
     peekIn: { steps: [{ frames: [{ transform: "translateY(82%)", opacity: 1 }, { transform: "translateY(-3%)", offset: 0.72, easing: SOFT }, { transform: "none", opacity: 1 }], opts: { duration: 880, easing: "cubic-bezier(.3,0,.2,1)", fill: "backwards" } }] },
     peekOut: { steps: [{ frames: kf([["none"], ["translateY(-4%)", 0.25, SOFT], ["translateY(84%)"]]), opts: { duration: 620, easing: "cubic-bezier(.55,0,.75,.2)", fill: "forwards" } }] },
@@ -147,7 +147,7 @@ function defs(p: RigParts): Record<ActionName, Def> {
     },
     wake: {
       steps: [{ frames: kf([["none"], ["translateY(-5%) rotate(3deg)", 0.4, BACK], ["none"]]), opts: { duration: 800, easing: INOUT } }],
-      frames: [[0, "wave"], [900, "wave2"], [1200, "wave"], [1500, "wave2"], [1800, "wave"]],
+      frames: [[0, "wave2"]],
     },
     crouch: {
       steps: [{ frames: kf([["none"], ["scale(1.08,.88)", 0.7, SOFT], ["scale(1.08,.88)"]]), opts: { duration: 240, fill: "forwards" } }],

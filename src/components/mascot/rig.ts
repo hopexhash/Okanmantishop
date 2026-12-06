@@ -5,8 +5,7 @@
 import type { Frame } from "./actions";
 
 export const FRAMES: Record<Frame, string> = {
-  wave: "/mascot/okan-wave.webp", // open hand raised: neutral / greeting (both eyes open)
-  wave2: "/mascot/okan-wave2.webp", // waving hand
+  wave2: "/mascot/okan-wave2.webp", // waving hand: neutral / greeting (both eyes open)
   ok: "/mascot/okan-ok.webp", // wink + OK hand: the "pinch"
   pack: "/mascot/okan-pack.webp", // holding the real Kayseri pack, thumbs up
   sleep: "/mascot/okan-sleep.webp", // sleeping

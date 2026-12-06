@@ -60,7 +60,7 @@ export function prefersReducedMotion() {
 function baseFrame(pose: MascotPose, product?: string): Frame {
   if (pose === "rest") return "sleep";
   if (pose === "present") return product && /kayseri/.test(product) ? "pack" : "ok";
-  return "wave";
+  return "wave2";
 }
 
 /**
@@ -104,7 +104,7 @@ export function OkanMascot({
   useEffect(() => setPose(poseProp), [poseProp]);
   const base = baseFrame(pose, product);
   // Frames this mascot can show (only these are loaded); a gesture frame that isn't loaded is ignored.
-  const frames: Frame[] = base === "sleep" ? ["sleep", "wave", "wave2"] : base === "pack" ? ["pack", "wave", "wave2"] : ["wave", "wave2", "ok"];
+  const frames: Frame[] = base === "sleep" ? ["sleep", "wave2"] : base === "pack" ? ["pack", "wave2"] : ["wave2", "ok"];
   const frame = override && frames.includes(override) ? override : base;
 
   const play = useCallback(
