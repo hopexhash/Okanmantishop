@@ -1,353 +1,189 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getBestsellers, getFeatured, getNavCategories } from "@/lib/catalog";
+import { getBestsellers, getContentPage, getFeatured, getNavCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
-import { formatPrice } from "@/lib/money";
-import { effectiveUnitPrice } from "@/lib/pricing";
-import { IconArrow, IconHand, IconLeaf, IconPot, IconShield, IconSnow } from "@/components/icons";
-import { LogoMark } from "@/components/logo";
+import { renderMarkdown } from "@/lib/markdown";
+import { splitSections } from "@/lib/sections";
+import { IconArrow } from "@/components/icons";
 import { ProductCard } from "@/components/store/product-card";
-import { NewsletterForm } from "@/components/store/newsletter-form";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
-import { SectionHeading } from "@/components/store/section-heading";
-import { Stamp } from "@/components/store/stamp";
-import { OkanMascot } from "@/components/mascot/okan-mascot";
-import { HeadingHop, PeekMascot, SitOnEdge } from "@/components/mascot/scenes";
-import { SignaturePromo } from "@/components/mascot/signature-promo";
-import { PACKS, DEFAULT_PACK } from "@/components/mascot/rig";
 
+/**
+ * Homepage: banner-led e-commerce layout (photo banners with overlaid text, scrolling shop tiles,
+ * product row, side-by-side promo banners, about banner, story block and FAQ accordions).
+ * All texts and images are Okan Mantı's own and admin-editable.
+ */
 export default async function HomePage() {
-  const [s, categories, bestsellers, featured] = await Promise.all([getSettings(), getNavCategories(), getBestsellers(8), getFeatured(3)]);
+  const [s, categories, bestsellers, featured, faq] = await Promise.all([
+    getSettings(),
+    getNavCategories(),
+    getBestsellers(8),
+    getFeatured(4),
+    getContentPage("veelgestelde-vragen"),
+  ]);
   const h = s.hero;
   const home = s.home;
-  const whyIcons = [IconPot, IconHand, IconShield, IconLeaf];
+  const products = bestsellers.length ? bestsellers : featured;
+
+  // Shop tiles: real categories first, then the products themselves (only what is actually sold).
+  const tiles = [
+    ...categories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name, image: c.image ?? products.find((p) => p.categorySlug === c.slug)?.hoverImage ?? null })),
+    ...products.slice(0, 3).map((p) => ({ href: `/product/${p.slug}`, label: p.name, image: p.hoverImage ?? p.image })),
+    { href: "/winkel", label: "Alle producten", image: home.storyImage },
+  ];
+  const faqItems = faq ? splitSections(faq.body).sections.slice(0, 6) : [];
 
   return (
-    <>
-      {/* ───────── HERO ───────── */}
-      <section className="relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="container-x grid items-center gap-12 pb-16 pt-8 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
-          <div className="relative z-10 lg:col-span-6 xl:col-span-6">
-            <p className="eyebrow eyebrow-rule animate-fade-up">{h.eyebrow}</p>
-            <h1 id="hero-title" className="display-xl mt-6 animate-fade-up text-balance [animation-delay:80ms]">
-              {renderHeroTitle(h.title)}
-            </h1>
-            <p className="mt-7 max-w-xl animate-fade-up text-lg text-ink-soft [animation-delay:160ms] sm:text-xl">{h.text}</p>
-            <div className="mt-10 flex animate-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row">
-              <Link href={h.primaryHref} className="btn btn-primary group">
-                {h.primaryCta} <IconArrow size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link href={h.secondaryHref} className="btn btn-outline">{h.secondaryCta}</Link>
-            </div>
-            <dl className="mt-12 grid max-w-lg animate-fade-up grid-cols-3 gap-6 border-t border-line pt-6 [animation-delay:320ms]">
-              <div>
-                <dt className="text-xs uppercase tracking-[0.16em] text-stone">Sinds</dt>
-                <dd className="font-display text-3xl">{s.business.foundedYear}</dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-[0.16em] text-stone">Ons vak</dt>
-                <dd className="font-display text-3xl">Mantı</dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-[0.16em] text-stone">Principe</dt>
-                <dd className="font-display text-3xl">Helal</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="relative lg:col-span-6 xl:col-span-6">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[34rem]">
-              {/* offset red outline arch */}
-              <span aria-hidden className="absolute inset-0 translate-x-4 -translate-y-4 rounded-t-full border-[1.5px] border-red sm:translate-x-6 sm:-translate-y-6" />
-              <div className="arch absolute inset-0 animate-fade-in bg-ivory">
-                <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1024px) 34rem, 92vw" quality={85} className="object-cover" />
-              </div>
-              {h.packshot && (
-                <div className="absolute -bottom-6 -left-4 w-[42%] max-w-[13rem] animate-fade-up drop-shadow-[0_24px_30px_rgba(29,27,26,0.28)] [animation-delay:350ms] sm:-left-12">
-                  <Image src={h.packshot} alt="Verpakking Okan Mantı" width={780} height={900} sizes="13rem" className="h-auto w-full -rotate-6" />
-                </div>
-              )}
-              <Stamp className="absolute -right-2 bottom-10 h-28 w-28 sm:-right-8 sm:h-36 sm:w-36" text={`${s.footer.slogan.toUpperCase()} • `} />
+    <div className="space-y-6 pb-6 pt-5 sm:space-y-8 sm:pt-6">
+      {/* ───────── HERO BANNER ───────── */}
+      <section className="container-x" aria-labelledby="hero-title">
+        <div className="relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
+          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} className="object-cover object-[50%_68%]" />
+          <span className="absolute inset-0 bg-ink/45" aria-hidden />
+          <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
+            <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance">{h.title}</h1>
+            <p className="mx-auto mt-4 max-w-xl text-base text-white/90 sm:text-lg">{h.text}</p>
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-2.5 sm:flex-row sm:items-center">
+              <Link href={h.secondaryHref} className="btn btn-primary btn-sm">{h.secondaryCta}</Link>
+              <Link href={h.primaryHref} className="btn btn-sm border-[1.5px] border-white text-white hover:bg-white hover:text-ink">{h.primaryCta}</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ───────── MARQUEE ───────── */}
-      <div className="overflow-hidden border-y border-line bg-paper py-4" aria-hidden>
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-2xl italic text-ink-soft">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <div key={k} className="flex gap-10">
-              {["Kayseri mantısı", "Patatesli hingel", `Sinds ${s.business.foundedYear}`, "Ek işimiz değil, tek işimiz mantı", "Recept van onze moeders", "Helal", "Diepvriesvers"].map((t) => (
-                <span key={t} className="flex items-center gap-10">
-                  {t}
-                  <LogoMark className="h-5 w-auto" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ───────── CATEGORIES ───────── */}
-      {home.showCategories && categories.length > 0 && (
-        <section className="container-x py-20 lg:py-28" aria-labelledby="cat-title">
-          <SectionHeading id="cat-title" index="01" eyebrow="Shop per categorie" title="Uit onze keuken" link={{ href: "/winkel", label: "Alle producten" }} />
-          {categories.length === 1 ? (
-            <SingleCategory c={categories[0]} products={bestsellers.filter((p) => p.categorySlug === categories[0].slug)} />
-          ) : (
-            <ul className={`grid gap-5 sm:grid-cols-2 ${categories.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-              {categories.map((c, i) => (
-                <li key={c.slug} data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-                  <Link href={`/categorie/${c.slug}`} className="group block">
-                    <span className="arch relative block aspect-[3/4] bg-ivory">
-                      {c.image && <Image src={c.image} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.06]" />}
-                      <span className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent opacity-80" />
-                      <span className="absolute inset-x-0 bottom-0 p-6 text-white">
-                        <span className="block font-display text-3xl">{c.name}</span>
-                        <span className="mt-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]">Ontdek <IconArrow size={14} className="transition-transform group-hover:translate-x-1" /></span>
-                      </span>
-                    </span>
-                    {c.description && <span className="mt-3 block text-sm text-stone">{c.description}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+      {/* ───────── SHOP TILES (scrolling row) ───────── */}
+      {home.showCategories && tiles.length > 1 && (
+        <section aria-label="Shop" className="container-x">
+          <ul
+            className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:gap-4 lg:overflow-visible lg:[grid-template-columns:repeat(var(--tiles),minmax(0,1fr))] [&::-webkit-scrollbar]:hidden"
+            style={{ ["--tiles" as string]: Math.min(tiles.length, 5) }}
+          >
+            {tiles.slice(0, 5).map((t) => (
+              <li key={t.href} className="w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto">
+                <Link href={t.href} className="group relative block aspect-[16/11] overflow-hidden rounded-sm bg-ivory">
+                  {t.image && <Image src={t.image} alt="" fill sizes="(min-width:1024px) 20vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/40" aria-hidden />
+                  <span className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-semibold uppercase tracking-[0.1em] text-white sm:text-base">{t.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      {/* ───────── BESTSELLERS ───────── */}
-      {home.showBestsellers && bestsellers.length > 0 && (
-        <section className="bg-ivory py-20 lg:py-28" aria-labelledby="best-title">
-          <div className="container-x">
-            <SectionHeading id="best-title" index="02" eyebrow="Favorieten" title="Onze bestsellers" link={{ href: "/winkel?sort=popular", label: "Bekijk alles" }} />
-            <div className={`grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 ${bestsellers.length >= 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-              {bestsellers.map((p, i) => (
-                <ProductCard key={p.id} p={p} index={i} />
-              ))}
-              {bestsellers.length % 4 !== 0 && bestsellers.length < 4 && (
-                <div className="relative col-span-2 sm:col-span-1">
-                  <PeekMascot className="absolute bottom-full left-1/2 -translate-x-1/2" size="clamp(5rem, 16vw, 7rem)" />
-                  <DiscoverTile index={bestsellers.length} />
-                </div>
-              )}
+      {/* ───────── FAVOURITES ───────── */}
+      {home.showBestsellers && products.length > 0 && (
+        <section className="container-x pt-6" aria-labelledby="fav-title">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 id="fav-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)]">Onze favorieten</h2>
+              <p className="mt-1 text-sm text-stone">Het meest gekozen uit onze keuken</p>
             </div>
+            <Link href="/winkel" className="hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
+              Bekijk alles <IconArrow size={14} />
+            </Link>
+          </div>
+          <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+            {products.slice(0, 4).map((p, i) => (
+              <div key={p.id} className="w-[46%] flex-none snap-start sm:w-auto">
+                <ProductCard p={p} index={i} />
+              </div>
+            ))}
           </div>
         </section>
       )}
 
-      {/* ───────── BRAND STORY ───────── */}
-      {home.showStory && (
-        <section className="container-x py-20 lg:py-32" aria-labelledby="story-title">
-          <div className="grid items-center gap-14 lg:grid-cols-12">
-            <div className="relative lg:col-span-5">
-              <div className="arch relative aspect-[4/5] bg-ivory" data-reveal="image">
-                <Image src={home.storyImage} alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
-              </div>
-              <div className="absolute -bottom-8 -right-4 hidden bg-red px-7 py-6 text-white shadow-[var(--shadow-lift)] sm:block lg:-right-10">
-                <SitOnEdge size="6.5rem" className="right-3" />
-                <p className="font-display text-5xl leading-none">{s.business.foundedYear}</p>
-                <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em]">Sindsdien maken wij mantı</p>
-              </div>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7" data-reveal>
-              <p className="eyebrow eyebrow-rule">{home.storyEyebrow}</p>
-              <h2 id="story-title" className="display-lg mt-5 text-balance">{home.storyTitle}</h2>
-              <p className="mt-7 text-lg leading-relaxed text-ink-soft">{home.storyText}</p>
-              <dl className="relative mt-10 grid grid-cols-2 gap-8 border-t border-line pt-8">
-                <SitOnEdge size="4.75rem" className="right-2 sm:hidden" intro={["enter", "wave"]} />
-                <div>
-                  <dt className="sr-only">Soorten mantı</dt>
-                  <dd className="font-display text-6xl text-red">100+</dd>
-                  <p className="mt-2 text-sm text-stone">soorten mantı langs de Zijderoute, van China tot Anatolië</p>
-                </div>
-                <div>
-                  <dt className="sr-only">Landen</dt>
-                  <dd className="font-display text-6xl text-red">12</dd>
-                  <p className="mt-2 text-sm text-stone">landen waar mantı op eigen wijze wordt gegeten</p>
-                </div>
-              </dl>
-              <Link href="/over-ons" className="btn btn-dark mt-10">Ons verhaal</Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ───────── FEATURED (editorial spotlight) ───────── */}
+      {/* ───────── TWO PROMO BANNERS ───────── */}
       {home.showFeatured && featured.length > 0 && (
-        <section className="border-t border-line py-20 lg:py-28" aria-labelledby="feat-title">
-          <div className="container-x">
-            <SectionHeading id="feat-title" index="03" eyebrow="Uitgelicht" title="Klaar om te koken" />
-            <div className="space-y-20 lg:space-y-28">
-              {featured.map((p, i) => {
-                const unit = effectiveUnitPrice(p);
-                return (
-                  <article key={p.id} className={`grid items-center gap-10 lg:grid-cols-12 ${i % 2 ? "" : ""}`}>
-                    <div className={`relative lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
-                    <Link href={`/product/${p.slug}`} className="group relative block aspect-[5/4] overflow-hidden rounded-sm bg-ivory" data-reveal="image">
-                      {p.hoverImage && <Image src={p.hoverImage} alt={p.imageAlt} fill sizes="(min-width:1024px) 58vw, 92vw" className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-soft)] group-hover:scale-105" />}
-                      {p.image && (
-                        <span className="absolute bottom-6 right-6 w-[34%] max-w-[12rem] drop-shadow-[0_20px_24px_rgba(0,0,0,0.3)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-2">
-                          <Image src={p.image} alt="" width={780} height={900} sizes="12rem" className="h-auto w-full" />
-                        </span>
-                      )}
-                    </Link>
-                    {i === 0 && p.image && (
-                      <div className="pointer-events-none absolute bottom-4 right-[calc(min(34%,12rem)+0.5rem)] sm:bottom-6">
-                        <div className="pointer-events-auto">
-                          <OkanMascot flip size="clamp(4.5rem, 15vw, 8.5rem)" hiddenUntilIntro intro={["enter", "point", "ok"]} ambient={["point", "look", "jump"]} ambientEvery={[10000, 16000]} interactive />
-                        </div>
-                      </div>
-                    )}
-                    </div>
-                    <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:pr-10" : "lg:pl-6"}`} data-reveal>
-                      <p className="font-display text-7xl text-sand">{String(i + 1).padStart(2, "0")}</p>
-                      <p className="eyebrow mt-2">{p.categoryName}</p>
-                      <h3 className="display-md mt-3">{p.name}</h3>
-                      {p.subtitle && <p className="mt-2 font-display text-xl italic text-ink-soft">{p.subtitle}</p>}
-                      {p.shortDescription && <p className="mt-5 text-lg text-ink-soft">{p.shortDescription}</p>}
-                      <ul className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-                        {p.temperature === "frozen" && (
-                          <li className="badge badge-outline"><IconSnow size={13} className="text-red" /> Diepvries</li>
-                        )}
-                        {p.packageSize && <li className="badge badge-outline">{p.packageSize}</li>}
-                      </ul>
-                      <div className="mt-8 flex items-center gap-6">
-                        <Link href={`/product/${p.slug}`} className="btn btn-primary">Bekijk product</Link>
-                        <span className="font-display text-2xl">{unit != null ? formatPrice(unit) : <span className="text-base text-stone">Prijs volgt</span>}</span>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
+        <section className="container-x grid gap-4 pt-4 sm:grid-cols-2" aria-label="Uitgelicht">
+          {featured.slice(0, 2).map((p) => {
+            const img = p.hoverImage ?? p.image;
+            return (
+              <Link key={p.id} href={`/product/${p.slug}`} className="group relative flex min-h-[15rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[18rem] lg:min-h-[20rem]">
+                {img && <Image src={img} alt={p.imageAlt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                <span className="absolute inset-0 bg-gradient-to-br from-ink/65 via-ink/25 to-transparent" aria-hidden />
+                <span className="relative z-10 p-7 text-white sm:p-9">
+                  <span className="block text-[clamp(1.8rem,3.4vw,2.7rem)] font-semibold leading-tight tracking-[-0.02em]">{p.name}</span>
+                  {p.subtitle && <span className="mt-1 block text-white/90">{p.subtitle}</span>}
+                  <span className="btn btn-primary btn-sm mt-5">Bekijken</span>
+                </span>
+              </Link>
+            );
+          })}
         </section>
       )}
 
-      {/* ───────── WHY OKAN MANTI ───────── */}
-      {home.showWhy && home.whyItems.length > 0 && (
-        <section className="bg-ivory py-20 lg:py-28" aria-labelledby="why-title">
-          <div className="container-x">
-            <div className="mb-14 max-w-2xl" data-reveal>
-              <p className="eyebrow eyebrow-rule">04 — Onze belofte</p>
-              <HeadingHop>
-                <h2 id="why-title" className="display-lg mt-5">{home.whyTitle}</h2>
-              </HeadingHop>
-            </div>
-            <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              {home.whyItems.map((w, i) => {
-                const Icon = whyIcons[i % whyIcons.length];
-                return (
-                  <li key={w.title} className="group bg-paper p-8 transition-colors duration-500 hover:bg-white lg:p-10" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-line text-red transition-colors duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white">
-                      <Icon size={26} />
-                    </span>
-                    <h3 className="mt-6 font-display text-2xl">{w.title}</h3>
-                    <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{w.text}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+      {/* ───────── ABOUT BANNER ───────── */}
+      {home.showStory && (
+        <section className="container-x pt-4" aria-labelledby="about-title">
+          <Link href="/over-ons" className="group relative flex min-h-[18rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[24rem] lg:min-h-[28rem]">
+            <Image src={home.storyImage} alt="" fill sizes="(min-width:1280px) 1240px, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+            <span className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
+            <span className="relative z-10 p-7 text-white sm:p-12">
+              <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">Over ons</span>
+              <span className="mt-1 block text-lg text-white/90">Sinds {s.business.foundedYear} maken wij mantı</span>
+              <span className="btn btn-primary btn-sm mt-6">Lees ons verhaal</span>
+            </span>
+          </Link>
         </section>
       )}
 
-      {/* ───────── PROMO ───────── */}
+      {/* ───────── PHOTO STRIP WITH CTA ───────── */}
       {home.showPromo && s.promo.enabled && (
-        <section className="container-x py-20 lg:py-28" aria-labelledby="promo-title">
-          <SignaturePromo
-            eyebrow={s.promo.eyebrow}
-            title={s.promo.title}
-            text={s.promo.text}
-            cta={s.promo.cta}
-            href={s.promo.href}
-            image={s.promo.image}
-            pack={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK}
-            packAlt="Verpakking Okan Mantı"
-          />
+        <section className="pt-4" aria-labelledby="promo-title">
+          <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem]">
+            <Image src={s.promo.image} alt="" fill sizes="100vw" className="object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-r from-ink/65 to-transparent" aria-hidden />
+            <div className="container-x relative z-10 py-10 text-white sm:py-14">
+              <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
+              <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ───────── STORY TEXT ───────── */}
+      {home.showStory && (
+        <section className="container-x py-10 text-center sm:py-14" aria-labelledby="story-title">
+          <p className="text-xs font-bold uppercase tracking-[0.14em]">Sinds {s.business.foundedYear} — Okan Mantı</p>
+          <h2 id="story-title" className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,3.4vw,2.6rem)] text-balance">{home.storyTitle}</h2>
+          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink-soft">{home.storyText}</p>
+          <Link href="/over-ons" className="btn btn-dark btn-sm mt-8">Lees meer</Link>
+        </section>
+      )}
+
+      {/* ───────── WHY + FAQ ACCORDIONS ───────── */}
+      {home.showWhy && (home.whyItems.length > 0 || faqItems.length > 0) && (
+        <section className="container-x pb-6" aria-labelledby="faq-title">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Mantı: Turkse mantı, zoals thuis</h2>
+            <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
+          </div>
+          <div className="mx-auto mt-8 max-w-3xl space-y-3">
+            {home.whyItems.map((w) => (
+              <details key={w.title} className="group rounded-sm border border-line bg-paper px-5 open:bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {w.title}
+                  <span aria-hidden className="text-xl leading-none text-red transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-5 text-[0.95rem] leading-relaxed text-stone">{w.text}</p>
+              </details>
+            ))}
+            {faqItems.map((f) => (
+              <details key={f.title} className="group rounded-sm border border-line bg-paper px-5 open:bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {f.title}
+                  <span aria-hidden className="text-xl leading-none text-red transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div className="prose-okan pb-5 text-[0.95rem]" dangerouslySetInnerHTML={{ __html: renderMarkdown(f.body) }} />
+              </details>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm italic text-stone">“{s.footer.slogan}”: mantı is niet ons bijbaantje, het is ons enige vak.</p>
         </section>
       )}
 
       <RecentlyViewed />
-
-      {/* ───────── NEWSLETTER ───────── */}
-      {home.showNewsletter && (
-        <section className="container-x pb-8 pt-8" aria-labelledby="nl-title">
-          <div className="grid items-center gap-10 border-y border-line py-16 lg:grid-cols-2 lg:py-20">
-            <div data-reveal>
-              <p className="eyebrow eyebrow-rule">Bizi takip edin · Volg ons</p>
-              <h2 id="nl-title" className="display-md mt-5 text-balance">{s.newsletter.title}</h2>
-              <p className="mt-4 max-w-lg text-lg text-stone">{s.newsletter.text}</p>
-            </div>
-            <div data-reveal>
-              <NewsletterForm consentText={s.newsletter.consentText} source="home" />
-            </div>
-          </div>
-        </section>
-      )}
-    </>
-  );
-}
-
-function renderHeroTitle(title: string) {
-  // Emphasise the final word in italic red, e.g. "…van <em>Turkije.</em>"
-  const words = title.trim().split(" ");
-  if (words.length < 3) return title;
-  const last = words.pop();
-  return (
-    <>
-      {words.join(" ")} <em className="font-display italic text-red">{last}</em>
-    </>
-  );
-}
-
-function SingleCategory({
-  c,
-  products,
-}: {
-  c: { slug: string; name: string; description: string | null; image: string | null; productCount: number };
-  products: { slug: string; name: string; subtitle: string | null; image: string | null; imageAlt: string }[];
-}) {
-  return (
-    <div className="grid items-stretch gap-6 lg:grid-cols-12">
-      <Link href={`/categorie/${c.slug}`} className="group relative block min-h-[26rem] overflow-hidden rounded-sm bg-ink text-white lg:col-span-7" data-reveal>
-        {c.image && <Image src={c.image} alt="" fill sizes="(min-width:1024px) 58vw, 92vw" className="object-cover opacity-85 transition-transform duration-[1200ms] ease-[var(--ease-out-soft)] group-hover:scale-105" />}
-        <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-        <span className="absolute inset-x-0 bottom-0 p-8 sm:p-10">
-          <span className="block text-xs font-bold uppercase tracking-[0.2em] text-white/80">{c.productCount} {c.productCount === 1 ? "product" : "producten"}</span>
-          <span className="mt-2 block font-display text-5xl sm:text-6xl">{c.name}</span>
-          {c.description && <span className="mt-3 block max-w-md text-white/85">{c.description}</span>}
-          <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em]">Ontdek {c.name} <IconArrow size={16} className="transition-transform group-hover:translate-x-1" /></span>
-        </span>
-      </Link>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-        {products.slice(0, 2).map((p, i) => (
-          <li key={p.slug} data-reveal style={{ ["--reveal-delay" as string]: `${(i + 1) * 100}ms` }}>
-            <Link href={`/product/${p.slug}`} className="group flex h-full items-center gap-6 rounded-sm bg-ivory p-6 transition-colors hover:bg-sand">
-              <span className="relative block aspect-[4/5] w-28 flex-none sm:w-32">
-                {p.image && <Image src={p.image} alt={p.imageAlt} fill sizes="128px" className="object-contain transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />}
-              </span>
-              <span>
-                <span className="block font-display text-2xl leading-tight group-hover:text-red">{p.name}</span>
-                {p.subtitle && <span className="mt-1 block text-sm text-stone">{p.subtitle}</span>}
-                <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-red">Bekijk <IconArrow size={14} /></span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </div>
-  );
-}
-
-function DiscoverTile({ index }: { index: number }) {
-  return (
-    <Link href="/winkel" className="group relative flex h-full min-h-[18rem] flex-col items-center justify-center overflow-hidden rounded-t-full border border-line bg-paper p-10 text-center transition-colors hover:border-red sm:col-span-1" data-reveal style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}>
-      <LogoMark className="h-16 w-auto transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
-      <span className="mt-6 font-display text-3xl leading-tight">Ontdek ons hele assortiment</span>
-      <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-red">Naar de winkel <IconArrow size={14} className="transition-transform group-hover:translate-x-1" /></span>
-    </Link>
   );
 }

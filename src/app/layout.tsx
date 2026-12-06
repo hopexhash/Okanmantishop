@@ -14,7 +14,7 @@ const fraunces = localFont({
   ],
   variable: "--font-fraunces",
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 const manrope = localFont({

@@ -74,35 +74,25 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
     closeTimer.current = setTimeout(() => setMega(false), 140);
   };
 
-  const navLink = "relative py-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:text-red";
+  const navLink = "relative py-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-75";
   const activeBar = (on: boolean) => (
-    <span aria-hidden className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-red transition-all duration-300 ${on ? "w-full" : "w-0"}`} />
+    <span aria-hidden className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-white transition-all duration-300 ${on ? "w-full" : "w-0"}`} />
   );
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
-          scrolled || mega ? "border-line bg-paper/95 shadow-[0_1px_0_rgb(0_0_0/0.02)] backdrop-blur-md" : "border-transparent bg-paper"
-        }`}
+        className={`sticky top-0 z-40 bg-red text-white transition-shadow duration-300 ${scrolled || mega ? "shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]" : ""}`}
         onMouseLeave={scheduleClose}
       >
-        <div className="container-x grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center lg:h-[5.25rem]">
-          {/* Left: mobile menu / desktop nav */}
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              className="-ml-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
-              aria-label="Menu openen"
-              aria-expanded={mobile}
-              aria-controls="mobile-nav"
-              onClick={() => setMobile(true)}
-            >
-              <IconMenu />
-            </button>
-            <button type="button" className="inline-flex h-11 w-11 items-center justify-center lg:hidden" aria-label="Zoeken" onClick={() => setSearch(true)}>
-              <IconSearch />
-            </button>
+        <div className="container-x flex h-[4.25rem] items-center justify-between gap-6 lg:h-[5rem]">
+          {/* Logo (left) */}
+          <Link href="/" aria-label="Okan Mantı — naar de homepage" className="block flex-none">
+            <Logo variant="white" className="h-8 w-auto sm:h-9 lg:h-11" priority />
+          </Link>
+
+          {/* Desktop navigation (centre) */}
+          <div className="hidden flex-1 items-center justify-center lg:flex">
             <nav aria-label="Hoofdmenu" className="hidden items-center gap-7 lg:flex">
               <Link href="/" className={navLink} aria-current={isActive("/") ? "page" : undefined}>
                 Home{activeBar(pathname === "/")}
@@ -135,31 +125,37 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             </nav>
           </div>
 
-          {/* Center: logo */}
-          <Link href="/" aria-label="Okan Mantı — naar de homepage" className="block">
-            <Logo className="h-9 w-auto sm:h-10 lg:h-12" priority />
-          </Link>
 
           {/* Right: actions */}
-          <div className="flex items-center justify-end gap-0.5 sm:gap-1.5">
-            <button type="button" className="hidden h-11 w-11 items-center justify-center transition-colors hover:text-red lg:inline-flex" aria-label="Zoeken (Ctrl+K)" onClick={() => setSearch(true)}>
+          <div className="flex flex-none items-center justify-end gap-0.5 sm:gap-1.5">
+            <button type="button" className="inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75" aria-label="Zoeken (Ctrl+K)" onClick={() => setSearch(true)}>
               <IconSearch />
             </button>
-            <Link href={isLoggedIn ? "/account" : "/account/inloggen"} className="hidden h-11 w-11 items-center justify-center transition-colors hover:text-red sm:inline-flex" aria-label={isLoggedIn ? "Mijn account" : "Inloggen"}>
+            <Link href={isLoggedIn ? "/account" : "/account/inloggen"} className="hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={isLoggedIn ? "Mijn account" : "Inloggen"}>
               <IconUser />
             </Link>
-            <Link href="/verlanglijst" className="relative hidden h-11 w-11 items-center justify-center transition-colors hover:text-red sm:inline-flex" aria-label={`Verlanglijst (${wishlist.length})`}>
+            <Link href="/verlanglijst" className="relative hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={`Verlanglijst (${wishlist.length})`}>
               <IconHeart />
               {ready && wishlist.length > 0 && <Count n={wishlist.length} />}
             </Link>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative -mr-2 inline-flex h-11 w-11 items-center justify-center transition-colors hover:text-red"
+              className="relative inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 lg:-mr-2"
               aria-label={`Winkelwagen openen (${cartCount} artikelen)`}
             >
               <IconBag />
               {ready && cartCount > 0 && <Count n={cartCount} bump={bump} />}
+            </button>
+            <button
+              type="button"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+              aria-label="Menu openen"
+              aria-expanded={mobile}
+              aria-controls="mobile-nav"
+              onClick={() => setMobile(true)}
+            >
+              <IconMenu />
             </button>
           </div>
         </div>
@@ -168,7 +164,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
         <div
           id="mega-menu"
           onMouseEnter={openMega}
-          className={`absolute inset-x-0 top-full hidden origin-top border-b border-line bg-paper shadow-[var(--shadow-lift)] transition-[opacity,transform,visibility] duration-300 lg:block ${
+          className={`absolute inset-x-0 top-full hidden origin-top border-b border-line bg-paper text-ink shadow-[var(--shadow-lift)] transition-[opacity,transform,visibility] duration-300 lg:block ${
             mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
           }`}
         >
@@ -299,7 +295,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
 function Count({ n, bump }: { n: number; bump?: boolean }) {
   return (
     <span
-      className={`absolute right-0.5 top-1 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-red px-1 text-[0.65rem] font-bold leading-none text-white ${bump ? "animate-pop" : ""}`}
+      className={`absolute right-0.5 top-1 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full bg-white px-1 text-[0.65rem] font-bold leading-none text-red ${bump ? "animate-pop" : ""}`}
       aria-hidden
     >
       {n > 99 ? "99+" : n}
