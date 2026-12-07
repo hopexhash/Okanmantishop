@@ -151,7 +151,7 @@ export default async function HomePage() {
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
               <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
             </div>
-            <div className="absolute bottom-3 right-1 z-10 sm:right-[8%]">
+            <div className="absolute bottom-3 right-4 z-10 sm:right-[8%]">
               <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 26vw, 21rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
             </div>
           </div>
