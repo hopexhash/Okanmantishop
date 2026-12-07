@@ -60,7 +60,9 @@ export async function proxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = "/binnenkort";
     url.search = "";
-    const res = NextResponse.rewrite(url, { request: { headers: withLocale(req, locale ?? "nl", pathname) } });
+    const gateHeaders = withLocale(req, locale ?? "nl", pathname);
+    gateHeaders.set("x-om-gate", "1");
+    const res = NextResponse.rewrite(url, { request: { headers: gateHeaders } });
     res.headers.set("X-Robots-Tag", "noindex");
     return res;
   }

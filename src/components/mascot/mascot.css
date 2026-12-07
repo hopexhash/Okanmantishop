@@ -52,6 +52,15 @@ button.om-hit:focus-visible { outline: 2px solid var(--color-red); outline-offse
 .om[data-pose="walk"] .om-rig { animation: om-bob 0.36s ease-in-out infinite alternate; }
 .om[data-pose="rest"] .om-rig { animation: om-sleep 4.6s ease-in-out infinite; }
 .om:not([data-active]) :is(.om-rig, .om-shadow) { animation-play-state: paused; }
+/* Entrance without JavaScript (pages where the mascot is the main visual): starts with the first paint. */
+.om.om-css-enter .om-rig { animation: om-enter 0.95s var(--ease-out-soft) both, om-breathe 3.8s ease-in-out 0.95s infinite; }
+.om.om-css-enter:not([data-active]) .om-rig { animation-play-state: running; }
+@keyframes om-enter {
+  0% { transform: translateY(16%) scale(0.4); opacity: 0.02; }
+  62% { transform: translateY(-5%) scale(1.04, 0.97); opacity: 1; }
+  85% { transform: scale(0.99, 1.01); }
+  100% { transform: none; opacity: 1; }
+}
 @keyframes om-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.02); } }
 @keyframes om-bob { from { transform: translateY(0) rotate(-1.6deg); } to { transform: translateY(-2.4%) rotate(1.6deg); } }
 @keyframes om-sleep { 0%, 100% { transform: none; } 50% { transform: scale(1.02, 0.985); } }

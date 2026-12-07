@@ -44,6 +44,10 @@ export type OkanMascotProps = {
   bubbleSide?: "left" | "right";
   /** Load images eagerly (above the fold). */
   eager?: boolean;
+  /** The page's main (LCP) image: request the base pose at high priority. */
+  priority?: boolean;
+  /** Play the entrance as a CSS animation from the first paint (no wait for JavaScript); the intro then follows it. */
+  cssEnter?: boolean;
   /** Accessible label (only used when interactive). */
   label?: string;
   className?: string;
@@ -85,6 +89,8 @@ export function OkanMascot({
   bubble,
   bubbleSide = "right",
   eager,
+  priority,
+  cssEnter,
   label: labelProp,
   className = "",
   style,
@@ -181,6 +187,12 @@ export function OkanMascot({
       if (introRan.current) return;
       introRan.current = true;
       setRevealed(true);
+      if (cssEnter && intro?.length && !prefersReducedMotion() && performance.now() < 1100) {
+        // Let the CSS entrance finish first, then continue with the scripted intro.
+        introRan.current = false;
+        setTimeout(runIntro, 1100 - performance.now());
+        return;
+      }
       if (intro?.length && !prefersReducedMotion()) {
         if (bubble) setTimeout(() => setShowBubble(true), 500);
         sequence(intro).then(() => {
@@ -258,7 +270,7 @@ export function OkanMascot({
   return (
     <div
       ref={rootRef}
-      className={`om ${className}`}
+      className={`om ${cssEnter ? "om-css-enter" : ""} ${className}`}
       data-pose={pose}
       data-waking={(poseProp === "rest" && pose !== "rest") || undefined}
       data-active={active || undefined}
@@ -278,6 +290,7 @@ export function OkanMascot({
               alt={f === "pack" && productAlt ? productAlt : ""}
               draggable={false}
               loading={eager ? "eager" : "lazy"}
+              fetchPriority={priority && f === base ? "high" : undefined}
               decoding="async"
               className="om-frame"
               data-on={f === frame || undefined}

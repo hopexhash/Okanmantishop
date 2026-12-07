@@ -18,9 +18,10 @@ export function ComingSoon({ consentText, email }: { consentText: string; email:
         <OkanMascot
           size="clamp(15rem, 62vw, 30rem)"
           eager
-          hiddenUntilIntro
+          priority
+          cssEnter
           autoplay
-          intro={["enter", "wave", "pinch"]}
+          intro={["wave", "pinch"]}
           ambient={["wave", "pinch", "jump", "look", "celebrate"]}
           ambientEvery={[3200, 5600]}
           bubble="Merhaba!"

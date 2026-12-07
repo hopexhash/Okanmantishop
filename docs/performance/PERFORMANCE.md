@@ -75,3 +75,26 @@ See the table at the end of this file (filled in after the database move).
 - **Volume**: the web service has a volume (uploads), so Railway stops the old deployment before starting the new
   one → ~5 s of downtime per deploy. Moving uploads to object storage (S3/R2) would allow zero-downtime deploys.
 - **Backups**: Railway backups require the Pro plan. Recommended before launch.
+
+### Live server response after moving the database to the EU (12:41 UTC)
+
+Warm TTFB of the deployed site (measured from outside the EU, so it includes ~0.17 s of network round trip):
+
+| | Before (DB in USA) | After (DB in NL) |
+|---|---|---|
+| Pages | 0.72–1.00 s | 0.24–0.50 s |
+
+### Coming-soon page (what the public and tools like GTmetrix currently see)
+
+GTmetrix reported LCP 4.5 s because the large mascot stayed invisible until JavaScript had loaded and played its
+entrance, and the homepage logo curtain also played over the gate page at `/`. Fixed: the entrance is now a CSS
+animation that starts with the first paint (same motion, the scripted wave/pinch follow), the mascot image is
+requested at high priority, and the curtain is skipped on the gate page (the real homepage keeps it).
+
+| Lighthouse (median of 3) | Performance | LCP |
+|---|---|---|
+| Desktop | 100 | 0.8 s |
+| Mobile (simulated slow 4G) | 93 | 3.1 s |
+
+Note for GTmetrix: its default test location is Vancouver (Canada); choose London or Amsterdam for numbers
+representative of Dutch/Belgian visitors.
