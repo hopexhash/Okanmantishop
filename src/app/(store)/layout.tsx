@@ -4,6 +4,7 @@ import { ShopStateProvider } from "@/components/store/shop-state";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { CookieConsent } from "@/components/store/cookie-consent";
 import { RevealObserver } from "@/components/store/reveal";
+import { ScrollToTop } from "@/components/store/scroll-top";
 import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
@@ -25,6 +26,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <CartDrawer />
       <CookieConsent gaId={settings.analytics.gaMeasurementId || undefined} />
       <RevealObserver />
+      <ScrollToTop />
       <JsonLd data={organizationJsonLd(settings)} />
     </ShopStateProvider>
   );
