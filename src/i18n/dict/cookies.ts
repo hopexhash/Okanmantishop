@@ -1,5 +1,54 @@
 import type { Namespace } from "../config";
 
 /** Namespace "cookies". Keys are used as t("cookies.<key>"). Dutch is the source text. */
-const ns: Namespace = { nl: {}, en: {}, tr: {} };
+const ns: Namespace = {
+  nl: {
+    title: "Cookies & privacy",
+    intro: "We gebruiken noodzakelijke cookies om de webshop te laten werken. Met jouw toestemming gebruiken we ook analytische cookies om de site te verbeteren.",
+    moreInfo: "Meer informatie",
+    necessary: "Noodzakelijk",
+    necessaryDesc: "Inloggen, winkelwagen en je cookievoorkeur. Altijd actief.",
+    analytics: "Analytisch",
+    analyticsDesc: "Anonieme statistieken over het gebruik van de website.",
+    marketing: "Marketing",
+    marketingDesc: "Gepersonaliseerde aanbiedingen (momenteel niet in gebruik).",
+    acceptAll: "Alles accepteren",
+    saveChoice: "Keuze opslaan",
+    onlyNecessary: "Alleen noodzakelijk",
+    preferences: "Voorkeuren instellen",
+    settings: "Cookie-instellingen",
+  },
+  en: {
+    title: "Cookies & privacy",
+    intro: "We use essential cookies to keep the shop running. With your permission, we also use analytics cookies to help us improve the site.",
+    moreInfo: "More information",
+    necessary: "Essential",
+    necessaryDesc: "Logging in, your basket and your cookie preferences. Always on.",
+    analytics: "Analytics",
+    analyticsDesc: "Anonymous statistics about how the website is used.",
+    marketing: "Marketing",
+    marketingDesc: "Personalised offers (not currently in use).",
+    acceptAll: "Accept all",
+    saveChoice: "Save choices",
+    onlyNecessary: "Essential only",
+    preferences: "Manage preferences",
+    settings: "Cookie settings",
+  },
+  tr: {
+    title: "Çerezler ve gizlilik",
+    intro: "Online mağazamızın çalışması için zorunlu çerezler kullanıyoruz. İzin vermeniz hâlinde, sitemizi geliştirmek için analitik çerezler de kullanırız.",
+    moreInfo: "Daha fazla bilgi",
+    necessary: "Zorunlu",
+    necessaryDesc: "Giriş, sepet ve çerez tercihleriniz. Her zaman etkin.",
+    analytics: "Analitik",
+    analyticsDesc: "Web sitesinin kullanımına ilişkin anonim istatistikler.",
+    marketing: "Pazarlama",
+    marketingDesc: "Kişiselleştirilmiş teklifler (şu anda kullanılmıyor).",
+    acceptAll: "Tümünü kabul et",
+    saveChoice: "Tercihleri kaydet",
+    onlyNecessary: "Yalnızca zorunlu",
+    preferences: "Tercihleri ayarla",
+    settings: "Çerez ayarları",
+  },
+};
 export default ns;

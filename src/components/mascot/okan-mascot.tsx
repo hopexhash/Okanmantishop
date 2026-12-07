@@ -226,6 +226,7 @@ export function OkanMascot({
       ref={rootRef}
       className={`om ${className}`}
       data-pose={pose}
+      data-waking={(poseProp === "rest" && pose !== "rest") || undefined}
       data-active={active || undefined}
       data-flip={(flip && !holding) || undefined}
       data-revealed={revealed || undefined}
@@ -248,6 +249,11 @@ export function OkanMascot({
               data-on={f === frame || undefined}
             />
           ))}
+          {frames.includes("sleep") && (
+            <span className="om-zzz" data-on={frame === "sleep" || undefined}>
+              <i>z</i><i>z</i><i>Z</i>
+            </span>
+          )}
           <span ref={fxRef} className="om-fx" />
         </span>
       </Tag>

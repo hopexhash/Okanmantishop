@@ -208,7 +208,7 @@ export function CheckoutForm({
             <div className="flex items-start gap-4 rounded-sm bg-ivory p-5 text-sm">
               <IconShield size={22} className="mt-0.5 flex-none text-red" />
               <p>
-                {t("checkout.payViaBefore")}<strong>Mollie</strong>{t("checkout.payViaAfter")}
+                {t("checkout.payViaBefore")}<strong>Mollie</strong>{t("checkout.payViaAfter")}{" "}
                 {t("checkout.confirmedAfterPayment")}
               </p>
             </div>

@@ -11,6 +11,8 @@ import { randomToken } from "@/lib/password";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSettings } from "@/lib/settings";
 import { appUrl } from "@/lib/url";
+import { getT } from "@/i18n/server";
+import type { TFn } from "@/i18n/config";
 
 const POSTAL: Record<string, RegExp> = {
   NL: /^[1-9][0-9]{3}\s?[A-Za-z]{2}$/,
@@ -20,69 +22,73 @@ const POSTAL: Record<string, RegExp> = {
   FR: /^[0-9]{5}$/,
 };
 
-const address = z.object({
-  firstName: z.string().trim().min(1, "Vul je voornaam in.").max(120),
-  lastName: z.string().trim().min(1, "Vul je achternaam in.").max(120),
-  street: z.string().trim().min(2, "Vul je straat in.").max(200),
-  houseNumber: z.string().trim().min(1, "Vul je huisnummer in.").max(20),
-  postalCode: z.string().trim().min(3, "Vul je postcode in.").max(20),
-  city: z.string().trim().min(2, "Vul je woonplaats in.").max(120),
-  country: z.string().trim().length(2).toUpperCase(),
-  company: z.string().trim().max(160).optional(),
-});
+/** Built per request so validation messages follow the visitor's language. */
+function makeCheckoutSchema(t: TFn) {
+  const address = z.object({
+    firstName: z.string().trim().min(1, t("errors.enterFirstName")).max(120),
+    lastName: z.string().trim().min(1, t("errors.enterLastName")).max(120),
+    street: z.string().trim().min(2, t("errors.enterStreet")).max(200),
+    houseNumber: z.string().trim().min(1, t("errors.enterHouseNumber")).max(20),
+    postalCode: z.string().trim().min(3, t("errors.enterPostalCode")).max(20),
+    city: z.string().trim().min(2, t("errors.enterCity")).max(120),
+    country: z.string().trim().length(2).toUpperCase(),
+    company: z.string().trim().max(160).optional(),
+  });
 
-const checkoutSchema = z.object({
-  email: z.string().trim().toLowerCase().max(320).email("Vul een geldig e-mailadres in."),
-  phone: z
-    .string()
-    .trim()
-    .min(8, "Vul een geldig telefoonnummer in.")
-    .max(40)
-    .regex(/^[+0-9 ()-]+$/, "Vul een geldig telefoonnummer in."),
-  shipping: address,
-  billingSame: z.boolean(),
-  billing: address.optional(),
-  shippingMethodId: z.number().int().positive({ message: "Kies een verzendmethode." }),
-  discountCode: z.string().trim().max(60).optional().nullable(),
-  note: z.string().trim().max(1000).optional(),
-  acceptTerms: z.literal(true, { error: "Ga akkoord met de algemene voorwaarden." }),
-  saveAddress: z.boolean().optional(),
-  items: z
-    .array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().nullish(), quantity: z.number().int().min(1).max(99) }))
-    .min(1, "Je winkelwagen is leeg.")
-    .max(50),
-});
+  return z.object({
+    email: z.string().trim().toLowerCase().max(320).email(t("errors.invalidEmail")),
+    phone: z
+      .string()
+      .trim()
+      .min(8, t("errors.invalidPhone"))
+      .max(40)
+      .regex(/^[+0-9 ()-]+$/, t("errors.invalidPhone")),
+    shipping: address,
+    billingSame: z.boolean(),
+    billing: address.optional(),
+    shippingMethodId: z.number().int().positive({ message: t("checkout.chooseShippingMethodError") }),
+    discountCode: z.string().trim().max(60).optional().nullable(),
+    note: z.string().trim().max(1000).optional(),
+    acceptTerms: z.literal(true, { error: t("checkout.acceptTerms") }),
+    saveAddress: z.boolean().optional(),
+    items: z
+      .array(z.object({ productId: z.number().int().positive(), variantId: z.number().int().positive().nullish(), quantity: z.number().int().min(1).max(99) }))
+      .min(1, t("checkout.blockerEmpty"))
+      .max(50),
+  });
+}
 
-export type CheckoutInput = z.input<typeof checkoutSchema>;
+export type CheckoutInput = z.input<ReturnType<typeof makeCheckoutSchema>>;
 export type CheckoutResult = { ok: true; redirectUrl: string } | { ok: false; message: string; errors?: Record<string, string> };
 
 export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> {
   const ip = await clientIp();
-  if (!rateLimit(`checkout:${ip}`, 10, 10 * 60_000).ok) return { ok: false, message: "Te veel pogingen. Probeer het over enkele minuten opnieuw." };
+  const t = await getT();
+  if (!rateLimit(`checkout:${ip}`, 10, 10 * 60_000).ok) return { ok: false, message: t("errors.tooManyAttemptsMinutes") };
 
-  const parsed = checkoutSchema.safeParse(input);
+  const parsed = makeCheckoutSchema(t).safeParse(input);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const i of parsed.error.issues) errors[i.path.join(".")] ??= i.message;
-    return { ok: false, message: "Controleer de gemarkeerde velden.", errors };
+    return { ok: false, message: t("errors.checkFields"), errors };
   }
   const d = parsed.data;
   const settings = await getSettings();
   const billing = d.billingSame ? d.shipping : d.billing;
-  if (!billing) return { ok: false, message: "Vul je factuuradres in.", errors: { "billing.street": "Vul je factuuradres in." } };
+  if (!billing) return { ok: false, message: t("checkout.enterBillingAddress"), errors: { "billing.street": t("checkout.enterBillingAddress") } };
 
   const errors: Record<string, string> = {};
   for (const [prefix, a] of [["shipping", d.shipping], ["billing", billing]] as const) {
     if (prefix === "billing" && d.billingSame) continue;
     const re = POSTAL[a.country];
-    if (re && !re.test(a.postalCode)) errors[`${prefix}.postalCode`] = "Vul een geldige postcode in.";
+    if (re && !re.test(a.postalCode)) errors[`${prefix}.postalCode`] = t("errors.invalidPostalCode");
   }
-  if (!settings.commerce.allowedCountries.includes(d.shipping.country)) errors["shipping.country"] = "We bezorgen niet in dit land.";
-  if (Object.keys(errors).length) return { ok: false, message: "Controleer de gemarkeerde velden.", errors };
+  if (!settings.commerce.allowedCountries.includes(d.shipping.country)) errors["shipping.country"] = t("checkout.noDeliveryCountry");
+  if (Object.keys(errors).length) return { ok: false, message: t("errors.checkFields"), errors };
 
   // Never create an order that cannot be paid.
   if (!isMollieConfigured()) {
-    return { ok: false, message: "Online betalen is op dit moment nog niet beschikbaar. Neem contact met ons op om te bestellen." };
+    return { ok: false, message: t("checkout.paymentsUnavailable") };
   }
 
   // Authoritative recalculation from the database.
@@ -92,12 +98,12 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     discountCode: d.discountCode,
     shippingMethodId: d.shippingMethodId,
   });
-  if (quote.removed.length) return { ok: false, message: quote.removed.map((r) => r.reason).join(" ") + " Je winkelwagen is bijgewerkt." };
-  if (quote.lines.some((l) => l.issue)) return { ok: false, message: "De beschikbare voorraad is gewijzigd. Controleer je winkelwagen." };
+  if (quote.removed.length) return { ok: false, message: quote.removed.map((r) => r.reason).join(" ") + " " + t("checkout.cartUpdated") };
+  if (quote.lines.some((l) => l.issue)) return { ok: false, message: t("checkout.stockChanged") };
   if (!quote.canCheckout) return { ok: false, message: quote.blockers.join(" ") };
-  if (quote.selectedShippingId !== d.shippingMethodId) return { ok: false, message: "De gekozen verzendmethode is niet beschikbaar voor je bestelling.", errors: { shippingMethodId: "Kies een andere verzendmethode." } };
+  if (quote.selectedShippingId !== d.shippingMethodId) return { ok: false, message: t("checkout.methodNotAvailableForOrder"), errors: { shippingMethodId: t("checkout.chooseOtherMethod") } };
   if (d.discountCode && quote.discountError) return { ok: false, message: quote.discountError, errors: { discountCode: quote.discountError } };
-  if (quote.totals.total <= 0) return { ok: false, message: "Het totaalbedrag moet hoger zijn dan € 0." };
+  if (quote.totals.total <= 0) return { ok: false, message: t("checkout.totalMustBePositive") };
   // Per-customer usage limit for discount codes (counted on paid orders by email address).
   if (quote.discount) {
     const [dc] = await db.select().from(schema.discountCodes).where(sql`upper(${schema.discountCodes.code}) = ${quote.discount.code.toUpperCase()}`);
@@ -106,7 +112,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
         .select({ n: sql<number>`count(*)::int` })
         .from(schema.orders)
         .where(sql`${schema.orders.discountCodeId} = ${dc.id} and lower(${schema.orders.email}) = ${d.email} and ${schema.orders.status} in ('paid','processing','shipped','delivered')`);
-      if (n >= dc.perCustomerLimit) return { ok: false, message: "Je hebt deze kortingscode al het maximale aantal keren gebruikt.", errors: { discountCode: "Al gebruikt." } };
+      if (n >= dc.perCustomerLimit) return { ok: false, message: t("checkout.discountMaxUsed"), errors: { discountCode: t("checkout.alreadyUsed") } };
     }
   }
 
@@ -165,7 +171,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
 
   if (user && d.saveAddress) {
     const [existing] = await db.select({ id: schema.addresses.id }).from(schema.addresses).where(eq(schema.addresses.userId, user.id)).limit(1);
-    await db.insert(schema.addresses).values({ userId: user.id, ...d.shipping, phone: d.phone, isDefault: !existing, label: existing ? null : "Thuis" });
+    await db.insert(schema.addresses).values({ userId: user.id, ...d.shipping, phone: d.phone, isDefault: !existing, label: existing ? null : t("checkout.homeLabel") });
   }
 
   const base = appUrl();
@@ -190,13 +196,13 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
       raw: payment as unknown as object,
     });
     await addOrderEvent(order.id, "payment", `Mollie-betaling ${payment.id} aangemaakt.`);
-    if (!checkoutUrl) return { ok: false, message: "De betaalpagina kon niet worden geopend. Probeer het opnieuw." };
+    if (!checkoutUrl) return { ok: false, message: t("checkout.paymentPageFailed") };
     return { ok: true, redirectUrl: checkoutUrl };
   } catch (e) {
     const msg = e instanceof MollieError ? e.message : (e as Error).message;
     console.error("[checkout] payment creation failed:", msg);
     await db.update(schema.orders).set({ status: "cancelled" }).where(eq(schema.orders.id, order.id));
     await addOrderEvent(order.id, "payment", `Betaling aanmaken mislukt: ${msg}. Bestelling geannuleerd.`);
-    return { ok: false, message: "Het starten van de betaling is mislukt. Probeer het opnieuw of neem contact met ons op." };
+    return { ok: false, message: t("checkout.paymentStartFailed") };
   }
 }
