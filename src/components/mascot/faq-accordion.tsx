@@ -25,7 +25,7 @@ export function FaqAccordion({ items }: { items: { title: string; html: string }
   }, []);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_11rem] lg:gap-14">
+    <div className="grid gap-10 lg:grid-cols-[1fr_15rem] lg:gap-14">
       <div id="faq-list" className="divide-y divide-line border-y border-line">
         {items.map((it, i) => (
           <details key={i} className="group py-1" open={i === 0}>
@@ -38,7 +38,7 @@ export function FaqAccordion({ items }: { items: { title: string; html: string }
         ))}
       </div>
       <aside className="order-first flex items-end justify-center lg:order-none lg:sticky lg:top-32 lg:block lg:self-start">
-        <OkanMascot ref={m} size="clamp(8rem, 30vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
+        <OkanMascot ref={m} size="clamp(8rem, 14vw, 14rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
       </aside>
       <div className="flex items-center gap-4 lg:col-span-2">
         <OkanMascot ref={bye} size="6rem" hiddenUntilIntro intro={["enter", "wave"]} interactive />

@@ -168,7 +168,7 @@ export function SitOnEdge({ size = "6rem", className = "", style, ...rest }: Omi
  */
 export function HeadingHop({
   children,
-  size = "clamp(4.25rem, 11vw, 6rem)",
+  size = "clamp(4.25rem, 9vw, 8rem)",
   className = "",
   from = "right",
   reactToCards,

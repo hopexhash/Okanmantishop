@@ -93,7 +93,7 @@ export default async function HomePage() {
               <Link href="/winkel" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
                 Bekijk alles <IconArrow size={14} />
               </Link>
-              <OkanMascot size="clamp(6rem, 24vw, 6.5rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
+              <OkanMascot size="clamp(6rem, 8vw, 9rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
             </div>
           </div>
           <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
@@ -175,7 +175,7 @@ export default async function HomePage() {
             <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Foods: Turkse smaken, zoals thuis</h2>
             <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
           </div>
-          <div id="home-faq" className="relative mx-auto mt-28 max-w-3xl space-y-3">
+          <div id="home-faq" className="relative mx-auto mt-28 max-w-3xl space-y-3 lg:mt-36">
             <HomeFaqMascot listId="home-faq" />
             {home.whyItems.map((w) => (
               <details key={w.title} className="group rounded-sm border border-line bg-paper px-5 open:bg-white">

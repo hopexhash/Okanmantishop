@@ -5,7 +5,7 @@ import { OkanMascot, type MascotHandle } from "./okan-mascot";
 import { SEAT_LINE } from "./rig";
 
 /** Sits on the top edge of the homepage FAQ list and reacts when a question is opened. */
-export function HomeFaqMascot({ listId, size = "clamp(6.5rem, 26vw, 7rem)" }: { listId: string; size?: string }) {
+export function HomeFaqMascot({ listId, size = "clamp(6.5rem, 9vw, 10rem)" }: { listId: string; size?: string }) {
   const m = useRef<MascotHandle>(null);
   useEffect(() => {
     const reacts = ["pinch", "jump", "look", "wave"] as const;
