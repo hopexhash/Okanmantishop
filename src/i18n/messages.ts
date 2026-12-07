@@ -16,8 +16,11 @@ import checkout from "./dict/checkout";
 import order from "./dict/order";
 import account from "./dict/account";
 import errors from "./dict/errors";
+import blog from "./dict/blog";
+import seo from "./dict/seo";
+import business from "./dict/business";
 
-const NAMESPACES: Record<string, Namespace> = { common, nav, footer, search, cookies, newsletter, pages, contact, home, shop, product, mascot, cart, checkout, order, account, errors };
+const NAMESPACES: Record<string, Namespace> = { common, nav, footer, search, cookies, newsletter, pages, contact, home, shop, product, mascot, cart, checkout, order, account, errors, blog, seo, business };
 
 /** Flat dictionaries per language: { "ns.key": "text" }. */
 export const messages = Object.fromEntries(
