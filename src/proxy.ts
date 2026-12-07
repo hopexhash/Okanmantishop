@@ -14,12 +14,22 @@ import { LOCALE_HEADER, PATH_HEADER, localizePath, parsePath } from "@/i18n/rout
 const OPEN = [/^\/binnenkort/, /^\/admin/, /^\/api\/webhooks\//, /^\/api\/cron\//, /^\/media\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/feeds\//];
 const UNLOCALIZED = /^\/(api|admin|media|_next|binnenkort|robots\.txt|sitemap\.xml|feeds|mascot-lab)(\/|$)/;
 
+const PUBLIC_HOST = (() => {
+  try {
+    const u = new URL(process.env.APP_URL ?? "");
+    return u.protocol === "https:" ? u.host : null;
+  } catch {
+    return null;
+  }
+})();
+
 export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
-  // HTTPS only on real domains (the hosting edge reports the original scheme).
+  // HTTPS only, and only for the public domain (APP_URL): health checks and internal requests
+  // arrive over plain http on other host names and must get a normal response.
   const host = req.headers.get("host") ?? "";
-  if (req.headers.get("x-forwarded-proto") === "http" && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) {
+  if (req.headers.get("x-forwarded-proto") === "http" && host && host === PUBLIC_HOST) {
     return NextResponse.redirect(`https://${host}${pathname}${search}`, 308);
   }
 
