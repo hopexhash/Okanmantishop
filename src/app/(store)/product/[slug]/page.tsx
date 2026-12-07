@@ -139,7 +139,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="lg:col-span-5">
-          {p.category && <Link href={`/categorie/${p.category.slug}`} className="eyebrow hover:underline">{p.category.name}</Link>}
+          {p.category && <Link href={`/categorie/${p.category.slug}`} className="eyebrow hover:underline">Okan {p.category.name}</Link>}
           <h1 className="display-lg mt-3">{p.name}</h1>
           {p.subtitle && <p className="mt-2 font-display text-xl italic text-ink-soft">{p.subtitle}</p>}
           {p.rating && (
