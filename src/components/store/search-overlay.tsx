@@ -159,7 +159,7 @@ export function SearchOverlay({
                         className={`group flex items-center gap-4 rounded-sm p-2 transition-colors hover:bg-ivory ${i === active ? "bg-ivory" : ""}`}
                       >
                         <span className="relative h-20 w-16 flex-none overflow-hidden rounded-sm bg-ivory">
-                          {r.image && <Image src={r.image} alt="" fill sizes="64px" className="object-contain p-1" />}
+                          {r.image && <Image src={r.image} alt="" aria-hidden fill sizes="64px" className="object-contain p-1" />}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs uppercase tracking-[0.14em] text-stone">{r.category}</span>

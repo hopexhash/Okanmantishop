@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/i18n/link";
-import { pageAlternates } from "@/lib/seo-meta";
+import { canonicalUrl, pageMetadata } from "@/lib/seo-meta";
+import { trimDescription } from "@/lib/seo-text";
+import { getPublicShippingOptions } from "@/lib/shipping-public";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -23,15 +25,15 @@ import { IconClock, IconInfo, IconPot, IconShield, IconSnow, IconStar, IconTruck
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = await getProductBySlug(slug);
-  if (!p) return { title: (await getT())("product.notFound") };
-  const desc = p.seoDescription || truncate(p.shortDescription || p.description || "", 160);
-  return {
-    title: p.seoTitle || p.name,
-    description: desc,
-    alternates: await pageAlternates(`/product/${p.slug}`),
-    openGraph: { title: p.name, description: desc, images: p.images.slice(0, 3).map((i) => ({ url: i.url, alt: i.alt })), type: "website" },
-  };
+  const [p, t] = await Promise.all([getProductBySlug(slug), getT()]);
+  if (!p) return { title: t("product.notFound") };
+  return pageMetadata({
+    path: `/product/${p.slug}`,
+    title: p.seoTitle || t("seo.productTitle", { name: p.name }),
+    description: p.seoDescription || trimDescription(p.shortDescription || p.description) || t("seo.productDescription", { name: p.name }),
+    // Photos of the dish first (better previews than the pack shot), then the rest.
+    images: [...p.images.filter((i) => !/\.png$/i.test(i.url)), ...p.images.filter((i) => /\.png$/i.test(i.url))].map((i) => ({ url: i.url, alt: i.alt || p.name })),
+  });
 }
 
 function extractMinutes(prep: string | null) {
@@ -44,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = await getProductBySlug(slug);
   if (!p) notFound();
 
-  const [user, settings, related, together, reviews, t, intl] = await Promise.all([
+  const [user, settings, related, together, reviews, t, intl, url, shipping] = await Promise.all([
     getCurrentUser(),
     getSettings(),
     getRelatedProducts(p.id, p.categoryId, 4),
@@ -52,6 +54,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     getApprovedReviews(p.id),
     getT(),
     getIntlLocale(),
+    canonicalUrl(`/product/${p.slug}`),
+    getPublicShippingOptions(p.temperature, p.id),
   ]);
   let canReview = false;
   let alreadyReviewed = false;
@@ -168,6 +172,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 id: p.id,
                 slug: p.slug,
                 name: p.name,
+                sku: p.sku,
+                category: p.category?.name ?? null,
                 image: p.images[0]?.url ?? null,
                 unitPrice: unit,
                 regularPrice: p.price,
@@ -184,6 +190,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               }}
             />
           </div>
+
+          <p className="mt-4 text-sm">
+            <Link href="/zakelijk" className="font-semibold text-stone transition-colors hover:text-red">{t("business.productCta")}</Link>
+          </p>
 
           <ProductPresenter slug={p.slug} name={p.name} subtitle={p.subtitle} />
 
@@ -303,7 +313,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         data={productJsonLd({
           name: p.name,
           slug: p.slug,
-          description: p.shortDescription || p.description,
+          url,
+          description: trimDescription(p.shortDescription || p.description, 5000) || null,
           sku: p.sku,
           barcode: p.barcode,
           images: p.images.map((i) => i.url),
@@ -313,6 +324,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           category: p.category?.name,
           rating: p.rating,
           weightGrams: p.weightGrams,
+          variants: p.variants.map((v) => ({
+            name: v.name,
+            sku: v.sku,
+            price: effectiveUnitPrice({ price: v.price ?? p.price, salePrice: v.salePrice ?? (v.price == null ? p.salePrice : null) }),
+            inStock: !p.trackStock || v.stockQuantity > 0,
+            weightGrams: v.weightGrams,
+          })),
+          // Only real, configured shipping methods (none configured → no shippingDetails). No return
+          // policy is configured in the settings, so hasMerchantReturnPolicy is deliberately omitted.
+          shipping,
         })}
       />
     </>

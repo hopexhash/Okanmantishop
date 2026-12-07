@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { getBaseSettings, getSettingsFor, saveSetting, saveSettingTranslation, type SettingsKey } from "@/lib/settings";
-import { CONTENT_SECTIONS, SETTINGS_SECTIONS } from "@/lib/settings-fields";
+import { CONTENT_SECTIONS, SETTINGS_SECTIONS, normalizeSettingField, validateSettingField } from "@/lib/settings-fields";
 import { saveImage } from "@/lib/uploads";
 import { bool, fail, opt, str, translationsFrom, type AdminState } from "./util";
 
@@ -67,9 +67,13 @@ export async function saveSettingsSection(_prev: AdminState, fd: FormData): Prom
         else value[f.key] = raw;
         break;
       }
-      default:
-        if (f.key === "email" && raw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) errors[f.key] = "Ongeldig e-mailadres.";
-        else value[f.key] = raw;
+      default: {
+        const v = normalizeSettingField(key, f.key, raw);
+        const formatError = validateSettingField(key, f.key, v);
+        if (f.key === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) errors[f.key] = "Ongeldig e-mailadres.";
+        else if (formatError) errors[f.key] = formatError;
+        else value[f.key] = v;
+      }
     }
   }
   if (Object.keys(errors).length) return fail("Controleer de gemarkeerde velden.", errors);

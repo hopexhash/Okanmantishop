@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { euros, toItem, track } from "@/lib/track";
 
 /**
  * Client shopping state: cart, wishlist and recently-viewed, persisted in localStorage.
@@ -22,7 +23,7 @@ type ShopState = {
   ready: boolean;
   cart: CartItem[];
   cartCount: number;
-  addToCart: (item: Omit<CartItem, "quantity">, quantity?: number, opts?: { openDrawer?: boolean }) => void;
+  addToCart: (item: Omit<CartItem, "quantity">, quantity?: number, opts?: { openDrawer?: boolean; category?: string | null }) => void;
   setQuantity: (productId: number, variantId: number | null | undefined, quantity: number) => void;
   removeFromCart: (productId: number, variantId?: number | null) => void;
   replaceCart: (items: CartItem[]) => void;
@@ -52,6 +53,13 @@ function read<T>(key: string, fallback: T): T {
 const sameLine = (a: { productId: number; variantId?: number | null }, pid: number, vid?: number | null) =>
   a.productId === pid && (a.variantId ?? null) === (vid ?? null);
 
+/** GA4 add_to_cart / remove_from_cart for a cart line (only user actions; never server reconciliation). */
+function trackCartChange(event: "add_to_cart" | "remove_from_cart", line: Omit<CartItem, "quantity">, quantity: number, category?: string | null) {
+  if (quantity <= 0) return;
+  const item = toItem({ slug: line.slug, id: line.productId, name: line.name, variant: line.packageSize, category, priceCents: line.unitPrice, quantity });
+  track(event, { currency: "EUR", value: euros(line.unitPrice * quantity), items: [item] });
+}
+
 export function ShopStateProvider({ children, isLoggedIn }: { children: ReactNode; isLoggedIn: boolean }) {
   const [ready, setReady] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -60,6 +68,10 @@ export function ShopStateProvider({ children, isLoggedIn }: { children: ReactNod
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState<ShopState["lastAdded"]>(null);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cartRef = useRef<CartItem[]>([]);
+  useEffect(() => {
+    cartRef.current = cart;
+  }, [cart]);
 
   useEffect(() => {
     setCart(read<CartItem[]>(K.cart, []).filter((i) => i && i.productId && i.quantity > 0));
@@ -118,15 +130,25 @@ export function ShopStateProvider({ children, isLoggedIn }: { children: ReactNod
       return [...prev, { ...item, quantity: Math.min(99, quantity) }];
     });
     setLastAdded({ name: item.name, at: Date.now() });
+    trackCartChange("add_to_cart", item, Math.min(99, quantity), opts.category);
     if (opts.openDrawer !== false) setDrawerOpen(true);
   }, []);
 
   const setQuantity = useCallback<ShopState["setQuantity"]>((pid, vid, q) => {
+    const line = cartRef.current.find((l) => sameLine(l, pid, vid));
+    if (line) {
+      const delta = Math.min(99, Math.max(0, q)) - line.quantity;
+      if (delta) trackCartChange(delta > 0 ? "add_to_cart" : "remove_from_cart", line, Math.abs(delta));
+    }
     setCart((prev) =>
       q <= 0 ? prev.filter((l) => !sameLine(l, pid, vid)) : prev.map((l) => (sameLine(l, pid, vid) ? { ...l, quantity: Math.min(99, q) } : l)),
     );
   }, []);
-  const removeFromCart = useCallback((pid: number, vid?: number | null) => setCart((prev) => prev.filter((l) => !sameLine(l, pid, vid))), []);
+  const removeFromCart = useCallback((pid: number, vid?: number | null) => {
+    const line = cartRef.current.find((l) => sameLine(l, pid, vid));
+    if (line) trackCartChange("remove_from_cart", line, line.quantity);
+    setCart((prev) => prev.filter((l) => !sameLine(l, pid, vid)));
+  }, []);
   const replaceCart = useCallback((items: CartItem[]) => setCart(items), []);
   const clearCart = useCallback(() => setCart([]), []);
 

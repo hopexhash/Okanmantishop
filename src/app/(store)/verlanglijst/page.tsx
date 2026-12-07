@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { WishlistView } from "@/components/store/wishlist-view";
 import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("pages.wishlistTitle"), robots: { index: false } };
+  return { title: t("pages.wishlistTitle"), robots: await noindexRobots() };
 }
 
 export default async function WishlistPage() {

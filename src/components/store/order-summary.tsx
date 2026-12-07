@@ -41,7 +41,7 @@ export function SummaryLines({ quote }: { quote: Quote | null }) {
       {quote.lines.map((l) => (
         <li key={`${l.productId}-${l.variantId ?? 0}`} className="flex items-center gap-4 py-4">
           <span className="relative h-16 w-14 flex-none rounded-sm bg-ivory">
-            {l.image && <Image src={l.image} alt="" fill sizes="56px" className="object-contain p-1" />}
+            {l.image && <Image src={l.image} alt="" aria-hidden fill sizes="56px" className="object-contain p-1" />}
             <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[0.65rem] font-bold text-white">{l.quantity}</span>
           </span>
           <span className="min-w-0 flex-1">

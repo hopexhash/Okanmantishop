@@ -11,14 +11,17 @@ export const categoriesSeed = [
   {
     slug: "manti",
     name: "Mantı",
-    description:
-      "Traditionele Turkse mantı: kleine, met de hand gevouwen deegpakketjes, diepvriesvers en klaar om te koken.",
+    description: `Mantı zijn kleine Turkse deegpakketjes met een hartige vulling, ook wel Turkse dumplings genoemd. Het is een van de meest geliefde gerechten uit de traditionele Turkse keuken: langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten mantı gemaakt.
+
+Bij Okan Foods vind je twee soorten: [Kayseri mantısı](/product/kayseri-mantisi), gevuld met gekruid rundergehakt en ui, en [patatesli hingel](/product/patatesli-hingel), gevuld met aardappel en ui. Beide zijn diepgevroren en klaar om te koken.
+
+Mantı bereiden is eenvoudig: doe de mantı rechtstreeks uit de vriezer in kokend gezouten water en kook ongeveer 10 minuten (Kayseri mantısı) of 8 minuten (hingel). Serveer warm met yoghurt en paprikasaus; hingel ook met gesmolten boter. Meer tips vind je bij de [veelgestelde vragen](/veelgestelde-vragen).`,
     image: "/images/products/kayseri-mantisi-1.jpg",
     sortOrder: 1,
     isActive: true,
-    seoTitle: "Turkse mantı bestellen — Kayseri mantısı & hingel",
+    seoTitle: "Turkse mantı kopen – Kayseri mantı & hingel",
     seoDescription:
-      "Bestel Turkse mantı online: Kayseri mantısı met rundergehakt en patatesli hingel met aardappelvulling. Diepvriesvers van Okan Foods.",
+      "Turkse mantı online kopen bij Okan Foods: Kayseri mantısı met gekruid rundergehakt en patatesli hingel met aardappel. Diepgevroren, in 8–10 minuten klaar.",
   },
   // Prepared for the future but NOT published: inactive until real products exist.
   {
@@ -54,10 +57,13 @@ export const productsSeed = [
     slug: "kayseri-mantisi",
     name: "Kayseri Mantısı",
     subtitle: "Mantı met gekruid rundergehakt en ui",
-    shortDescription: "Diepgevroren verse mantı, gevuld met gekruid rundergehakt en ui.",
-    description: `Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken. Het deeg wordt gevuld met gehakt en op een bijzondere manier dichtgevouwen. De gekookte mantı wordt geserveerd met yoghurt en een saus van tomatenpuree; zo kent heel Turkije de mantı uit de provincie Kayseri, al verschilt de bereiding per streek.
+    shortDescription:
+      "Kleine Turkse mantı, gevuld met gekruid rundergehakt en ui. Diepgevroren en recht uit de vriezer in ongeveer 10 minuten gekookt. Lekker met yoghurt en paprikasaus.",
+    description: `Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken: kleine deegpakketjes, gevuld met gehakt en op een bijzondere manier dichtgevouwen. Heel Turkije kent de mantı uit de provincie Kayseri, al verschilt de bereiding per streek.
 
-Mantı is veel werk om te maken, maar minstens zo lekker. Afhankelijk van de soort wordt mantı gekookt of in de oven bereid. Onze Kayseri mantısı is diepvriesvers en klaar om te koken.`,
+Onze Kayseri mantısı is gevuld met gekruid rundergehakt en ui, diepvriesvers en klaar om te koken. Je doet de mantı diepgevroren in kokend gezouten water en kookt ze in ongeveer 10 minuten gaar. Traditioneel serveer je mantı warm met yoghurt en een paprikasaus of een saus van tomatenpuree.
+
+Mantı zelf maken is veel werk; met deze diepvriesmantı zet je dit klassieke Turkse gerecht zonder moeite op tafel. Voor wie mantı kent van thuis, en voor wie de Turkse keuken wil ontdekken. Okan Foods maakt mantı sinds 2019, volgens de recepten van onze moeders. Bewaar de mantı in de vriezer; zie de verpakking voor het bewaaradvies.`,
     categorySlug: "manti",
     status: "active" as const,
     price: null,
@@ -75,9 +81,9 @@ Mantı is veel werk om te maken, maar minstens zo lekker. Afhankelijk van de soo
     isBestseller: true,
     sortOrder: 1,
     tags: ["mantı", "manti", "kayseri", "rundvlees", "gehakt", "diepvries", "turkse mantı"],
-    seoTitle: "Kayseri mantısı bestellen — Turkse mantı met rundergehakt",
+    seoTitle: "Kayseri mantı kopen – Turkse manti (diepvries)",
     seoDescription:
-      "Bestel authentieke Kayseri mantısı van Okan Foods: diepvriesverse Turkse mantı met gekruid rundergehakt en ui. Klaar in ongeveer 10 minuten.",
+      "Kayseri mantısı van Okan Foods: Turkse mantı met gekruid rundergehakt en ui, diepgevroren. In ± 10 minuten gekookt, lekker met yoghurt en paprikasaus.",
     adminNotes: `TE CONTROLEREN DOOR BEHEERDER:
 - Prijs ontbreekt (product is niet bestelbaar tot er een prijs is ingevuld).
 - Gewicht/verpakkingsgrootte: de verpakkingsafbeelding toont "Inhoud 750 g", terwijl de bereidingswijze op de oude website over 800 g spreekt. Vul het juiste gewicht in.
@@ -88,22 +94,25 @@ Mantı is veel werk om te maken, maar minstens zo lekker. Afhankelijk van de soo
 
 ${KAYSERI_SOURCE_TR}`,
     images: [
-      { url: "/images/products/kayseri-mantisi-verpakking.png", alt: "Verpakking Okan Mantı Kayseri mantısı" },
-      { url: "/images/products/kayseri-mantisi-1.jpg", alt: "Kayseri mantısı met tomatensaus, paprikaboter en verse basilicum" },
-      { url: "/images/products/kayseri-mantisi-2.jpg", alt: "Kayseri mantısı met yoghurt, paprikasaus en kruiden" },
-      { url: "/images/products/kayseri-mantisi-3.jpg", alt: "Bord Kayseri mantısı met yoghurt, cherrytomaten en paprikasaus" },
-      { url: "/images/products/kayseri-mantisi-4.jpg", alt: "Mantı met yoghurt, munt en paprikaboter in een pan" },
-      { url: "/images/products/kayseri-mantisi-los.png", alt: "Ongekookte Kayseri mantısı" },
+      { url: "/images/products/kayseri-mantisi-verpakking.png", alt: "Verpakking Okan Mantı Kayseri mantısı", translations: { en: { alt: "Okan Mantı Kayseri mantısı packaging" }, tr: { alt: "Okan Mantı Kayseri mantısı ambalajı" } } },
+      { url: "/images/products/kayseri-mantisi-1.jpg", alt: "Kayseri mantısı met tomatensaus, paprikaboter en verse basilicum", translations: { en: { alt: "Kayseri mantısı with tomato sauce, paprika butter and fresh basil" }, tr: { alt: "Domates sosu, kırmızı biberli tereyağı ve taze fesleğenli Kayseri mantısı" } } },
+      { url: "/images/products/kayseri-mantisi-2.jpg", alt: "Bord mantı met paprikaboter, chilivlokken en tomatensaus", translations: { en: { alt: "Plate of mantı with paprika butter, chilli flakes and tomato sauce" }, tr: { alt: "Kırmızı biberli tereyağı, pul biber ve domates soslu bir tabak mantı" } } },
+      { url: "/images/products/kayseri-mantisi-3.jpg", alt: "Bord Kayseri mantısı met yoghurt, cherrytomaten en paprikasaus", translations: { en: { alt: "Plate of Kayseri mantısı with yoghurt, cherry tomatoes and paprika sauce" }, tr: { alt: "Yoğurt, çeri domates ve kırmızı biber soslu bir tabak Kayseri mantısı" } } },
+      { url: "/images/products/kayseri-mantisi-4.jpg", alt: "Mantı met yoghurt, gedroogde munt en paprika in een donkere kom", translations: { en: { alt: "Mantı with yoghurt, dried mint and paprika in a dark bowl" }, tr: { alt: "Koyu renkli bir kâsede yoğurtlu, kuru naneli ve kırmızı biberli mantı" } } },
+      { url: "/images/products/kayseri-mantisi-los.png", alt: "Twee borden mantı met yoghurt en paprikasaus", translations: { en: { alt: "Two plates of mantı with yoghurt and paprika sauce" }, tr: { alt: "Yoğurt ve kırmızı biber soslu iki tabak mantı" } } },
     ],
   },
   {
     slug: "patatesli-hingel",
     name: "Patatesli Hingel",
     subtitle: "Hingel gevuld met aardappel",
-    shortDescription: "Diepgevroren hingel, gevuld met aardappel en ui.",
+    shortDescription:
+      "Hingel, een mantı-soort met een vulling van aardappel en ui. Diepgevroren en in ongeveer 8 minuten gekookt. Serveer met gesmolten boter en yoghurt- en paprikasaus.",
     description: `Een traditionele smaak voor wie verschillende soorten mantı wil proberen: hingel. Oorspronkelijk komt hingel uit de Georgische keuken, maar je vindt het in veel streken onder verschillende namen. In Sivas heet het Hambal; elders kent men het als Hingel, Çerkez of Metez. Hingel wordt met vlees of aardappel bereid en onderscheidt zich door zijn vorm van andere mantı.
 
-De gekookte hingel wordt geserveerd met hete boter en tomatensaus. Vooral met een beetje knoflook is hingel onweerstaanbaar.`,
+Onze patatesli hingel is gevuld met aardappel en ui, diepvriesvers en klaar om te koken. Je doet de hingel diepgevroren in kokend gezouten water en kookt hem in ongeveer 8 minuten gaar.
+
+Serveer hingel warm met hete boter en tomatensaus, of met gesmolten boter en yoghurt- en paprikasaus. Vooral met een beetje knoflook is hingel onweerstaanbaar. Bewaar de hingel in de vriezer; zie de verpakking voor het bewaaradvies.`,
     categorySlug: "manti",
     status: "active" as const,
     price: null,
@@ -121,9 +130,9 @@ De gekookte hingel wordt geserveerd met hete boter en tomatensaus. Vooral met ee
     isBestseller: true,
     sortOrder: 2,
     tags: ["hingel", "patatesli hingel", "aardappel", "mantı", "manti", "diepvries", "vleesloos"],
-    seoTitle: "Patatesli hingel bestellen — Turkse hingel met aardappel",
+    seoTitle: "Patatesli hingel kopen – mantı met aardappel",
     seoDescription:
-      "Bestel patatesli hingel van Okan Foods: diepvriesverse hingel gevuld met aardappel en ui. Klaar in ongeveer 8 minuten.",
+      "Patatesli hingel van Okan Foods: Turkse hingel (mantı) gevuld met aardappel en ui, diepgevroren. In ± 8 minuten klaar; serveer met boter en yoghurt.",
     adminNotes: `TE CONTROLEREN DOOR BEHEERDER:
 - Prijs ontbreekt (product is niet bestelbaar tot er een prijs is ingevuld).
 - Gewicht/verpakkingsgrootte: de verpakkingsafbeelding toont "Inhoud 700 g", terwijl de bereidingswijze op de oude website over 1000 g spreekt. Vul het juiste gewicht in.
@@ -134,10 +143,10 @@ De gekookte hingel wordt geserveerd met hete boter en tomatensaus. Vooral met ee
 
 ${HINGEL_SOURCE_TR}`,
     images: [
-      { url: "/images/products/patatesli-hingel-verpakking.png", alt: "Verpakking Okan Mantı patatesli hingel" },
-      { url: "/images/products/patatesli-hingel-1.jpg", alt: "Hingel met yoghurt, paprikaboter en gedroogde munt" },
-      { url: "/images/products/patatesli-hingel-2.jpg", alt: "Schaal hingel met yoghurt en verse kruiden" },
-      { url: "/images/products/patatesli-hingel-los.png", alt: "Ongekookte patatesli hingel" },
+      { url: "/images/products/patatesli-hingel-verpakking.png", alt: "Verpakking Okan Mantı patatesli hingel", translations: { en: { alt: "Okan Mantı patatesli hingel packaging" }, tr: { alt: "Okan Mantı patatesli hingel ambalajı" } } },
+      { url: "/images/products/patatesli-hingel-1.jpg", alt: "Kom gekookte hingel met yoghurt, zwarte peper en tijm", translations: { en: { alt: "Bowl of boiled hingel with yoghurt, black pepper and thyme" }, tr: { alt: "Yoğurtlu, karabiberli ve kekikli bir kâse haşlanmış hingel" } } },
+      { url: "/images/products/patatesli-hingel-2.jpg", alt: "Bord hingel met tomatensaus en verse dille", translations: { en: { alt: "Plate of hingel with tomato sauce and fresh dill" }, tr: { alt: "Domates soslu ve taze dereotlu bir tabak hingel" } } },
+      { url: "/images/products/patatesli-hingel-los.png", alt: "Twee borden hingel met yoghurt en paprikaboter", translations: { en: { alt: "Two plates of hingel with yoghurt and paprika butter" }, tr: { alt: "Yoğurtlu ve kırmızı biberli tereyağlı iki tabak hingel" } } },
     ],
   },
 ];
@@ -153,11 +162,11 @@ export const pagesSeed = [
     isDraft: false,
     body: `## Sinds 2019
 
-Mantı is het oudste en meest traditionele gerecht uit de Anatolische keuken. Om mantı te maken met de smaak van onze moeders, zetten we al ons vakmanschap in.
+Okan Foods maakt sinds 2019 Turkse specialiteiten; je kent ons misschien nog als Okan Mantı. Mantı is het oudste en meest traditionele gerecht uit de Anatolische keuken. Om mantı te maken met de smaak van onze moeders, zetten we al ons vakmanschap in.
 
 ## Geïnspireerd door onze moeders
 
-Om mantı, het onmisbare gerecht uit de traditionele Turkse keuken, te produceren, hebben we alle investeringen gedaan die onze sector vraagt. In elk stukje brengen we je de perfecte smaak, met de hoogste aandacht voor gezondheid en hygiëne.
+We maken onze mantı volgens de recepten van onze moeders. Om mantı, het onmisbare gerecht uit de traditionele Turkse keuken, te produceren, hebben we alle investeringen gedaan die onze sector vraagt. In elk stukje brengen we je de perfecte smaak, met de hoogste aandacht voor gezondheid en hygiëne.
 
 ## De smaak die je kent
 
@@ -165,13 +174,14 @@ De smaken waarmee we zijn opgegroeid, proef je aan iedere tafel. "Dit is 'm prec
 
 ## Helal
 
-Ons vlees betrekken we van dieren die we zelf laten slachten. Sinds onze oprichting hebben we nooit afgezien van ons helal-principe. Want jij verdient het beste, en wij doen ons uiterste om dat te leveren.
+Ons vlees betrekken we van dieren die we zelf laten slachten. Sinds onze oprichting hebben we nooit afgezien van ons helal-principe. Want jij verdient het beste, en wij doen ons uiterste om dat te leveren. Heb je vragen over onze werkwijze? [Neem gerust contact met ons op](/contact).
 
 ## Mantı: een universele smaak
 
-Op het uitgestrekte gebied waar de Zijderoute van China naar Anatolië loopt, worden meer dan 100 soorten mantı gemaakt. Mantı wordt in 12 landen op verschillende manieren gegeten en is uitgegroeid tot een universele smaak.`,
-    seoTitle: "Over ons — Okan Foods, Turkse specialiteiten sinds 2019",
-    seoDescription: "Okan Foods maakt sinds 2019 traditionele Turkse mantı, geïnspireerd door het recept van onze moeders. Helal en met aandacht voor hygiëne.",
+Op het uitgestrekte gebied waar de Zijderoute van China naar Anatolië loopt, worden meer dan 100 soorten mantı gemaakt. Mantı wordt in 12 landen op verschillende manieren gegeten en is uitgegroeid tot een universele smaak. Proef het zelf met onze [Kayseri mantısı](/product/kayseri-mantisi) of [patatesli hingel](/product/patatesli-hingel), of bekijk [al onze Turkse producten](/producten).`,
+    seoTitle: "Over ons – Turkse specialiteiten sinds 2019",
+    seoDescription:
+      "Okan Foods (voorheen Okan Mantı) maakt sinds 2019 Turkse mantı volgens de recepten van onze moeders. Lees ons verhaal en meer over ons helal-principe.",
   },
   {
     slug: "veelgestelde-vragen",

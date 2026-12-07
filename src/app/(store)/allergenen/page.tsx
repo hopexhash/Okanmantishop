@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import Link from "@/i18n/link";
-import { pageAlternates } from "@/lib/seo-meta";
+import { canonicalUrl, pageMetadata } from "@/lib/seo-meta";
+import { JsonLd, webPageJsonLd } from "@/lib/seo";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { getContentPage } from "@/lib/catalog";
 import { ContentPageView } from "@/components/store/content-page";
-import { getT } from "@/i18n/server";
+import { getLocale, getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return {
-    title: t("pages.allergensTitle"),
-    description: t("pages.allergensDescription"),
-    alternates: await pageAlternates("/allergenen"),
-  };
+  return pageMetadata({ path: "/allergenen", title: t("seo.allergensTitle"), description: t("seo.allergensDescription") });
 }
 
 export default async function AllergensPage() {
@@ -26,8 +23,11 @@ export default async function AllergensPage() {
       .orderBy(asc(schema.products.sortOrder), asc(schema.products.name)),
     getT(),
   ]);
+  const [locale, url] = await Promise.all([getLocale(), canonicalUrl("/allergenen")]);
   const p = page ?? { slug: "allergenen", title: t("pages.allergensTitle"), intro: null, body: "", isDraft: false, updatedAt: new Date() };
   return (
+    <>
+    <JsonLd data={webPageJsonLd("WebPage", { url, name: t("seo.allergensTitle"), description: t("seo.allergensDescription"), locale, dateModified: page?.updatedAt })} />
     <ContentPageView page={p}>
       <div className="mt-6 overflow-x-auto rounded-sm border border-line bg-white">
         <table className="w-full min-w-[40rem] text-left text-sm">
@@ -55,5 +55,6 @@ export default async function AllergensPage() {
         </table>
       </div>
     </ContentPageView>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import Link from "@/i18n/link";
 import { ForgotForm } from "@/components/store/account-forms";
 import { AuthShell } from "../auth-shell";
@@ -6,7 +7,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("account.forgotTitle"), robots: { index: false } };
+  return { title: t("account.forgotTitle"), robots: await noindexRobots() };
 }
 
 export default async function ForgotPage() {

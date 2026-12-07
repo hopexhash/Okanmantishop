@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "@/i18n/link";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { placeOrder } from "@/app/actions/checkout";
 import { formatPrice } from "@/lib/money";
 import { IconShield } from "../icons";
@@ -9,6 +9,7 @@ import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
 import { SummaryLines, TotalsTable } from "./order-summary";
 import { useT } from "@/i18n/client";
+import { euros, toItem, track } from "@/lib/track";
 
 type Addr = { firstName: string; lastName: string; company: string; street: string; houseNumber: string; postalCode: string; city: string; country: string };
 const emptyAddr = (country: string): Addr => ({ firstName: "", lastName: "", company: "", street: "", houseNumber: "", postalCode: "", city: "", country });
@@ -65,6 +66,21 @@ export function CheckoutForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quote?.selectedShippingId]);
 
+  // GA4 checkout funnel (cart prices are display hints; the server recalculates the real order).
+  const ga = () => ({
+    currency: "EUR",
+    value: euros(cart.reduce((s, l) => s + l.unitPrice * l.quantity, 0)),
+    ...(appliedCode ? { coupon: appliedCode } : {}),
+    items: cart.map((l) => toItem({ slug: l.slug, id: l.productId, name: l.name, variant: l.packageSize, priceCents: l.unitPrice, quantity: l.quantity })),
+  });
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (!ready || checkoutTracked.current || cart.length === 0) return;
+    checkoutTracked.current = true;
+    track("begin_checkout", ga());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, cart.length]);
+
   if (!ready) return <div className="skeleton h-96 rounded-sm" />;
   if (cart.length === 0)
     return (
@@ -94,6 +110,7 @@ export function CheckoutForm({
         items: cart.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? null, quantity })),
       });
       if (res.ok) {
+        track("add_payment_info", { ...ga(), payment_type: "Mollie" });
         window.location.href = res.redirectUrl;
         return;
       }
@@ -185,7 +202,10 @@ export function CheckoutForm({
                   key={o.id}
                   className={`flex cursor-pointer items-start gap-4 rounded-sm border p-4 transition-colors ${methodId === o.id ? "border-ink bg-ivory" : "border-line"} ${!o.eligible ? "cursor-not-allowed opacity-55" : "hover:border-ink/50"}`}
                 >
-                  <input type="radio" name="shippingMethod" className="mt-1 h-4 w-4 accent-red" checked={methodId === o.id} disabled={!o.eligible} onChange={() => setMethodId(o.id)} />
+                  <input type="radio" name="shippingMethod" className="mt-1 h-4 w-4 accent-red" checked={methodId === o.id} disabled={!o.eligible} onChange={() => {
+                      setMethodId(o.id);
+                      track("add_shipping_info", { ...ga(), shipping_tier: o.name });
+                    }} />
                   <span className="flex-1">
                     <span className="block font-semibold">{o.name}</span>
                     {o.description && <span className="block text-sm text-stone">{o.description}</span>}

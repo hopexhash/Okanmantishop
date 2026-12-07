@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
-import { pageAlternates } from "@/lib/seo-meta";
+import { canonicalUrl, pageMetadata } from "@/lib/seo-meta";
+import { JsonLd, webPageJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ContactForm } from "@/components/store/contact-form";
 import { SitOnEdge } from "@/components/mascot/scenes";
 import { IconClock, IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } from "@/components/icons";
-import { getT } from "@/i18n/server";
+import { getLocale, getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return {
-    title: t("contact.metaTitle"),
-    description: t("contact.metaDescription"),
-    alternates: await pageAlternates("/contact"),
-  };
+  return pageMetadata({ path: "/contact", title: t("seo.contactTitle"), description: t("seo.contactDescription") });
 }
 
 export default async function ContactPage() {
-  const [s, t] = await Promise.all([getSettings(), getT()]);
+  const [s, t, locale, url] = await Promise.all([getSettings(), getT(), getLocale(), canonicalUrl("/contact")]);
   const b = s.business;
   return (
     <div className="container-x pb-10 pt-8">
+      <JsonLd data={webPageJsonLd("ContactPage", { url, name: t("seo.contactTitle"), description: t("seo.contactDescription"), locale })} />
       <Breadcrumbs items={[{ name: t("contact.breadcrumb"), path: "/contact" }]} />
       <div className="mt-10 grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">

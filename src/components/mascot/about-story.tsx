@@ -71,7 +71,7 @@ export async function AboutStory({ page, foundedYear }: { page: Page; foundedYea
             <p className="mt-2 text-white/70">{t("mascot.aboutTagline", { year: foundedYear })}</p>
             <Link href="/producten" className="btn btn-primary mt-6">{t("mascot.discoverProducts")}</Link>
           </div>
-          <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
+          <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" aria-hidden width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
         </div>
         <p className="mt-10 text-center text-xs text-stone">{t("mascot.lastUpdated")} {page.updatedAt.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric" })}</p>
       </div>

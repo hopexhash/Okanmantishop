@@ -73,7 +73,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                 aria-current={n === i}
                 className={`relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-ivory ring-offset-2 ring-offset-paper transition ${n === i ? "ring-[1.5px] ring-red" : "opacity-70 hover:opacity-100"}`}
               >
-                {img.url && <Image src={img.url} alt="" fill sizes="80px" className={isPack(img.url) ? "object-contain p-1" : "object-cover"} />}
+                {img.url && <Image src={img.url} alt="" aria-hidden fill sizes="80px" className={isPack(img.url) ? "object-contain p-1" : "object-cover"} />}
               </button>
             </li>
           ))}

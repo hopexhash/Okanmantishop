@@ -3,11 +3,13 @@ import { shouldNoindex } from "@/lib/indexing";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { getSettings } from "@/lib/settings";
-import { appUrl } from "@/lib/url";
+import { absoluteUrl, appUrl } from "@/lib/url";
+import { DEFAULT_OG_IMAGE, OG_LOCALE } from "@/lib/seo-meta";
+import { LOCALES } from "@/i18n/config";
 import "./globals.css";
 import { Logo } from "@/components/logo";
 import { I18nProvider } from "@/i18n/client";
-import { getLocale } from "@/i18n/server";
+import { getLocale, getPublicPath } from "@/i18n/server";
 import { messages } from "@/i18n/messages";
 
 const fraunces = localFont({
@@ -32,21 +34,30 @@ const manrope = localFont({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [s, h, locale] = await Promise.all([getSettings(), headers(), getLocale()]);
+  const [s, h, locale, publicPath] = await Promise.all([getSettings(), headers(), getLocale(), getPublicPath()]);
   const noindex = shouldNoindex(h.get("x-forwarded-host") ?? h.get("host"));
+  // Fallback canonical (the request's own public URL without query) so no page renders without
+  // one; indexable pages override it with canonical + hreflang via pageMetadata()/pageAlternates().
+  const canonical = publicPath ? absoluteUrl(publicPath) : undefined;
+  const ogImage = absoluteUrl(s.seo.ogImage || DEFAULT_OG_IMAGE);
   return {
     ...(noindex ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
     metadataBase: new URL(appUrl()),
     title: { default: s.seo.defaultTitle, template: s.seo.titleTemplate },
     description: s.seo.defaultDescription,
     applicationName: s.business.name,
+    ...(canonical ? { alternates: { canonical } } : {}),
     openGraph: {
       type: "website",
-      locale: ({ nl: "nl_NL", en: "en_GB", tr: "tr_TR" } as const)[locale],
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       siteName: s.business.name,
-      images: s.seo.ogImage ? [{ url: s.seo.ogImage }] : undefined,
+      url: canonical,
+      title: s.seo.defaultTitle,
+      description: s.seo.defaultDescription,
+      images: [{ url: ogImage, alt: s.business.name }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", title: s.seo.defaultTitle, description: s.seo.defaultDescription, images: [ogImage] },
     formatDetection: { telephone: false },
   };
 }

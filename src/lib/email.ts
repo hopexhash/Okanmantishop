@@ -165,3 +165,24 @@ export async function sendContactNotification(m: { name: string; email: string; 
   const html = await layout(`Nieuw contactbericht: ${m.subject || "(geen onderwerp)"}`, `<p><strong>${esc(m.name)}</strong> &lt;${esc(m.email)}&gt; ${m.phone ? esc(m.phone) : ""}</p><p style="white-space:pre-wrap">${esc(m.message)}</p>`);
   return sendEmail({ to, subject: `Contactformulier: ${m.subject || m.name}`, html, text: m.message, template: "contact" });
 }
+
+export async function sendBusinessEnquiryNotification(m: {
+  companyName: string;
+  contactName: string;
+  email: string;
+  phone?: string | null;
+  businessType: string;
+  country: string;
+  city?: string | null;
+  message: string;
+}) {
+  const s = await getBaseSettings();
+  const to = process.env.CONTACT_FORM_TO || s.business.email;
+  const row = (l: string, v?: string | null) => (v ? `<tr><td style="padding:4px 16px 4px 0;color:#6F6962">${l}</td><td style="padding:4px 0">${esc(v)}</td></tr>` : "");
+  const html = await layout(
+    `Nieuwe zakelijke aanvraag: ${m.companyName}`,
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">${row("Bedrijf", m.companyName)}${row("Contactpersoon", m.contactName)}${row("E-mail", m.email)}${row("Telefoon", m.phone)}${row("Type bedrijf", m.businessType)}${row("Land", m.country)}${row("Plaats", m.city)}</table><p style="white-space:pre-wrap">${esc(m.message)}</p>`,
+  );
+  const text = `Zakelijke aanvraag\nBedrijf: ${m.companyName}\nContactpersoon: ${m.contactName}\nE-mail: ${m.email}\nTelefoon: ${m.phone ?? ""}\nType: ${m.businessType}\nLand: ${m.country}\nPlaats: ${m.city ?? ""}\n\n${m.message}`;
+  return sendEmail({ to, subject: `Zakelijke aanvraag: ${m.companyName}`, html, text, template: "business_enquiry" });
+}

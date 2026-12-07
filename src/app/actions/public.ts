@@ -6,8 +6,9 @@ import { db, schema } from "@/db";
 import { getSettings } from "@/lib/settings";
 import { randomToken } from "@/lib/password";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { sendContactNotification } from "@/lib/email";
-import { getT } from "@/i18n/server";
+import { sendBusinessEnquiryNotification, sendContactNotification } from "@/lib/email";
+import { BUSINESS_COUNTRY_LABELS, BUSINESS_TYPE_LABELS, makeBusinessEnquirySchema } from "@/lib/business-enquiry";
+import { getLocale, getT } from "@/i18n/server";
 import type { TFn } from "@/i18n/config";
 
 export type FormState = { ok: boolean; message: string; errors?: Record<string, string>; values?: Record<string, string> } | null;
@@ -72,6 +73,48 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
   await db.insert(schema.contactMessages).values({ ...parsed.data, phone: parsed.data.phone || null, subject: parsed.data.subject || null });
   await sendContactNotification(parsed.data);
   return { ok: true, message: t("contact.thanks") };
+}
+
+/** Business / wholesale enquiry from /zakelijk. Stored in contact_messages with kind "business". */
+export async function submitBusinessEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
+  const t = await getT();
+  const ip = await clientIp();
+  if (!rateLimit(`business:${ip}`, 5, 15 * 60_000).ok) return { ok: false, message: t("business.tooMany") };
+  if (formData.get("website")) return { ok: true, message: t("business.thanks") }; // honeypot
+  const raw = Object.fromEntries([...formData.entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
+  const values = Object.fromEntries(Object.entries(raw).filter(([k]) => k !== "privacy" && k !== "website").map(([k, v]) => [k, v.slice(0, 5000)]));
+  const parsed = makeBusinessEnquirySchema(t).safeParse(raw);
+  if (!parsed.success) {
+    const errors: Record<string, string> = {};
+    for (const i of parsed.error.issues) errors[String(i.path[0])] ??= i.message;
+    return { ok: false, message: t("business.checkFields"), errors, values };
+  }
+  const d = parsed.data;
+  try {
+    await db.insert(schema.contactMessages).values({
+      kind: "business",
+      name: d.contactName,
+      email: d.email,
+      phone: d.phone || null,
+      subject: `Zakelijke aanvraag: ${d.companyName}`.slice(0, 200),
+      message: d.message,
+      details: { companyName: d.companyName, businessType: d.businessType, country: d.country, city: d.city || "", locale: await getLocale() },
+    });
+  } catch (e) {
+    console.error("[business enquiry] insert failed", (e as Error).message);
+    return { ok: false, message: t("business.errServer"), values };
+  }
+  await sendBusinessEnquiryNotification({
+    companyName: d.companyName,
+    contactName: d.contactName,
+    email: d.email,
+    phone: d.phone || null,
+    businessType: BUSINESS_TYPE_LABELS[d.businessType],
+    country: BUSINESS_COUNTRY_LABELS[d.country],
+    city: d.city || null,
+    message: d.message,
+  }).catch((e) => console.error("[business enquiry] email failed", (e as Error).message));
+  return { ok: true, message: t("business.thanks") };
 }
 
 export async function unsubscribeNewsletter(token: string) {

@@ -1,5 +1,11 @@
 import type { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/routing";
+import watIsManti from "./wat-is-manti";
+import mantiBereiden from "./manti-bereiden";
+import watIsHingel from "./wat-is-hingel";
+import mantiVsDumplings from "./manti-vs-dumplings";
+import populaireTurkseGerechten from "./populaire-turkse-gerechten";
+import diepvriesproductenBewaren from "./diepvriesproducten-bewaren";
 
 /** One language version of an article. `body` is Markdown (rendered with the site's sanitizing renderer). */
 export type ArticleLocale = {
@@ -24,7 +30,14 @@ export type Article = {
 };
 
 /** Filled by the article files in this folder. */
-export const ARTICLES: Article[] = [];
+export const ARTICLES: Article[] = [
+  watIsManti,
+  mantiBereiden,
+  watIsHingel,
+  mantiVsDumplings,
+  populaireTurkseGerechten,
+  diepvriesproductenBewaren,
+];
 
 export function getArticle(slug: string, locale: Locale) {
   const a = ARTICLES.find((x) => x.locales[locale]?.slug === slug);

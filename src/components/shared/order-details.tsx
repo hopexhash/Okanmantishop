@@ -49,7 +49,7 @@ export async function OrderDetails({ view }: { view: OrderView }) {
           {items.map((i) => (
             <li key={i.id} className="flex items-center gap-4 py-4">
               <span className="relative h-16 w-14 flex-none rounded-sm bg-ivory">
-                {i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-contain p-1" />}
+                {i.image && <Image src={i.image} alt="" aria-hidden fill sizes="56px" className="object-contain p-1" />}
               </span>
               <span className="flex-1">
                 <span className="block font-semibold">{i.name}</span>

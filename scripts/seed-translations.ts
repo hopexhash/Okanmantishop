@@ -12,72 +12,84 @@ export const productTranslations: Record<string, Translations> = {
     en: {
       name: "Kayseri Mantısı",
       subtitle: "Mantı with spiced minced beef and onion",
-      shortDescription: "Frozen fresh mantı, filled with spiced minced beef and onion.",
-      description: `Mantı is one of the best-loved dishes of traditional Turkish cuisine. The dough is filled with minced meat and folded closed in a distinctive way. The cooked mantı is served with yoghurt and a tomato purée sauce; this is how all of Türkiye knows the mantı of Kayseri province, although the way it is prepared varies from region to region.
+      shortDescription:
+        "Small Turkish mantı dumplings filled with spiced minced beef and onion. Frozen, and cooked straight from the freezer in about 10 minutes. Delicious with yoghurt and paprika sauce.",
+      description: `Mantı is one of the best-loved dishes of traditional Turkish cuisine: small parcels of dough, filled with minced meat and folded closed in a distinctive way. All of Türkiye knows the mantı of Kayseri province, although the way it is prepared varies from region to region.
 
-Mantı takes a lot of work to make, but it is every bit as delicious. Depending on the variety, mantı is boiled or baked in the oven. Our Kayseri mantısı is frozen fresh and ready to cook.`,
+Our Kayseri mantısı is filled with spiced minced beef and onion, frozen fresh and ready to cook. Put the mantı straight from frozen into boiling salted water and cook for about 10 minutes. Traditionally, mantı is served hot with yoghurt and a paprika or tomato purée sauce.
+
+Making mantı by hand takes a lot of work; with these frozen Turkish dumplings you can put this classic dish on the table with no effort at all. For everyone who knows mantı from home, and for anyone who wants to discover Turkish cuisine. Okan Foods has been making mantı since 2019, to our mothers' recipes. Keep the mantı in the freezer; see the packaging for storage advice.`,
       ingredients:
         "Dough 34% (pasteurised egg 5.8%, wheat flour, water, salt), filling (beef 80%, onion 20%, breadcrumbs (wheat flour, salt), salt, spices).",
       allergens: "Wheat (gluten), egg.",
       preparation:
         "Place 800 g of mantı (about 4 portions) straight from frozen into boiling salted water and cook over a medium heat for about 10 minutes. Serve hot with yoghurt and paprika sauce.",
       servings: "800 g is about 4 portions (according to the preparation instructions)",
-      seoTitle: "Order Kayseri mantısı — Turkish mantı with minced beef",
+      seoTitle: "Buy Kayseri manti – frozen Turkish dumplings",
       seoDescription:
-        "Order authentic Kayseri mantısı from Okan Foods: frozen fresh Turkish mantı with spiced minced beef and onion. Ready in about 10 minutes.",
+        "Kayseri mantısı from Okan Foods: Turkish manti dumplings with spiced minced beef and onion, frozen. Cooked in about 10 minutes; serve with yoghurt.",
     },
     tr: {
       name: "Kayseri Mantısı",
       subtitle: "Baharatlı dana kıyma ve soğanlı mantı",
-      shortDescription: "Baharatlı dana kıyma ve soğanla doldurulmuş, dondurulmuş taze mantı.",
-      description: `Mantı, geleneksel Türk mutfağının en sevilen yemeklerinden biridir. Hamurun içine kıyma konur ve kendine özgü bir şekilde kapatılır. Haşlanan mantı, yoğurt ve salçalı sosla servis edilir; Kayseri ilinin mantısı tüm Türkiye'de böyle bilinir, ancak hazırlanışı yöreden yöreye farklılık gösterir.
+      shortDescription:
+        "Baharatlı dana kıyma ve soğanla doldurulmuş küçük Türk mantısı. Dondurulmuş; dondurucudan çıkarıp yaklaşık 10 dakikada pişirin. Yoğurt ve kırmızı biber sosuyla servis edin.",
+      description: `Mantı, geleneksel Türk mutfağının en sevilen yemeklerinden biridir: içine kıyma konan ve kendine özgü bir şekilde kapatılan küçük hamur bohçaları. Kayseri ilinin mantısını tüm Türkiye bilir, ancak hazırlanışı yöreden yöreye farklılık gösterir.
 
-Mantının yapımı zahmetlidir ama bir o kadar da lezzetlidir. Çeşidine göre mantı haşlanır ya da fırında pişirilir. Kayseri mantımız dondurulmuş taze olup pişirmeye hazırdır.`,
+Kayseri mantımız baharatlı dana kıyma ve soğanla doldurulmuştur; dondurulmuş taze olup pişirmeye hazırdır. Mantıyı donmuş halde kaynayan tuzlu suya koyun ve yaklaşık 10 dakika pişirin. Mantı geleneksel olarak yoğurt ve kırmızı biber ya da salçalı sosla sıcak servis edilir.
+
+Evde mantı yapmak zahmetlidir; bu dondurulmuş mantıyla bu klasik Türk yemeğini zahmetsizce sofranıza getirirsiniz. Mantıyı evden bilenler ve Türk mutfağını keşfetmek isteyenler için. Okan Foods 2019'dan beri annelerimizin tarifleriyle mantı yapıyor. Mantıyı dondurucuda saklayın; saklama koşulları için ambalaja bakın.`,
       ingredients:
         "Hamur %34 (pastörize yumurta %5,8, buğday unu, su, tuz), iç harcı (dana eti %80, soğan %20, galeta unu (buğday unu, tuz), tuz, baharatlar).",
       allergens: "Buğday (gluten), yumurta.",
       preparation:
         "800 g mantıyı (yaklaşık 4 porsiyon) donmuş halde kaynayan tuzlu suya koyun ve orta ateşte yaklaşık 10 dakika pişirin. Yoğurt ve kırmızı biber sosuyla sıcak servis edin.",
       servings: "800 g yaklaşık 4 porsiyondur (hazırlanış talimatına göre)",
-      seoTitle: "Kayseri mantısı sipariş edin — Dana kıymalı Türk mantısı",
+      seoTitle: "Kayseri mantısı satın al – dondurulmuş mantı",
       seoDescription:
-        "Okan Foods'tan otantik Kayseri mantısı sipariş edin: baharatlı dana kıyma ve soğanlı, dondurulmuş taze Türk mantısı. Yaklaşık 10 dakikada hazır.",
+        "Okan Foods Kayseri mantısı: baharatlı dana kıyma ve soğanlı, dondurulmuş Türk mantısı. Hollanda'da online sipariş; yaklaşık 10 dakikada pişer.",
     },
   },
   "patatesli-hingel": {
     en: {
       name: "Patatesli Hingel",
       subtitle: "Hingel filled with potato",
-      shortDescription: "Frozen hingel, filled with potato and onion.",
+      shortDescription:
+        "Hingel, a kind of mantı with a filling of potato and onion. Frozen, and cooked in about 8 minutes. Serve with melted butter and yoghurt and paprika sauce.",
       description: `A traditional taste for anyone who wants to try different kinds of mantı: hingel. Hingel originally comes from Georgian cuisine, but you will find it in many regions under different names. In Sivas it is called Hambal; elsewhere it is known as Hingel, Çerkez or Metez. Hingel is made with meat or potato, and its shape sets it apart from other mantı.
 
-The cooked hingel is served with hot butter and tomato sauce. With a little garlic in particular, hingel is irresistible.`,
+Our patatesli hingel is filled with potato and onion, frozen fresh and ready to cook. Put the hingel straight from frozen into boiling salted water and cook for about 8 minutes.
+
+Serve hingel hot with hot butter and tomato sauce, or with melted butter and yoghurt and paprika sauce. With a little garlic in particular, hingel is irresistible. Keep the hingel in the freezer; see the packaging for storage advice.`,
       ingredients:
         "Dough 80% (hen's egg 5.8%, wheat flour, water, salt). Filling: potato filling (potato 90%, onion 10%), (wheat flour, salt), salt, spices.",
       allergens: "Wheat (gluten), egg.",
       preparation:
         "Place 1000 g of frozen mantı (about 5 portions) into boiling salted water and cook over a medium heat for about 8 minutes. Serve hot with melted butter and yoghurt and paprika sauce.",
       servings: "1000 g is about 5 portions (according to the preparation instructions)",
-      seoTitle: "Order patatesli hingel — Turkish hingel with potato",
+      seoTitle: "Patatesli hingel – Turkish potato dumplings",
       seoDescription:
-        "Order patatesli hingel from Okan Foods: frozen fresh hingel filled with potato and onion. Ready in about 8 minutes.",
+        "Patatesli hingel from Okan Foods: Turkish dumplings (a kind of manti) filled with potato and onion, frozen. Ready in about 8 minutes; serve with butter.",
     },
     tr: {
       name: "Patatesli Hingel",
       subtitle: "Patatesle doldurulmuş hingel",
-      shortDescription: "Patates ve soğanla doldurulmuş, dondurulmuş hingel.",
+      shortDescription:
+        "Patates ve soğan dolgulu bir mantı çeşidi olan hingel. Dondurulmuş; yaklaşık 8 dakikada pişer. Eritilmiş tereyağı ile yoğurt ve kırmızı biber sosuyla servis edin.",
       description: `Farklı mantı çeşitlerini denemek isteyenler için geleneksel bir lezzet: hingel. Hingel aslen Gürcü mutfağından gelir, ancak birçok yörede farklı adlarla karşınıza çıkar. Sivas'ta Hambal denir; başka yerlerde Hingel, Çerkez ya da Metez olarak bilinir. Hingel etle veya patatesle hazırlanır ve şekliyle diğer mantılardan ayrılır.
 
-Haşlanan hingel, kızgın tereyağı ve domates sosuyla servis edilir. Özellikle biraz sarımsakla hingele karşı koymak imkânsızdır.`,
+Patatesli hingelimiz patates ve soğanla doldurulmuştur; dondurulmuş taze olup pişirmeye hazırdır. Hingeli donmuş halde kaynayan tuzlu suya koyun ve yaklaşık 8 dakika pişirin.
+
+Hingeli kızgın tereyağı ve domates sosuyla ya da eritilmiş tereyağı ile yoğurt ve kırmızı biber sosuyla sıcak servis edin. Özellikle biraz sarımsakla hingele karşı koymak imkânsızdır. Hingeli dondurucuda saklayın; saklama koşulları için ambalaja bakın.`,
       ingredients:
         "Hamur %80 (tavuk yumurtası %5,8, buğday unu, su, tuz). İç harcı: patates dolgusu (patates %90, soğan %10), (buğday unu, tuz), tuz, baharatlar.",
       allergens: "Buğday (gluten), yumurta.",
       preparation:
         "1000 g dondurulmuş mantıyı (yaklaşık 5 porsiyon) kaynayan tuzlu suya koyun ve orta ateşte yaklaşık 8 dakika pişirin. Eritilmiş tereyağı ile yoğurt ve kırmızı biber sosuyla sıcak servis edin.",
       servings: "1000 g yaklaşık 5 porsiyondur (hazırlanış talimatına göre)",
-      seoTitle: "Patatesli hingel sipariş edin — Patatesli Türk hingeli",
+      seoTitle: "Patatesli hingel satın al – patatesli mantı",
       seoDescription:
-        "Okan Foods'tan patatesli hingel sipariş edin: patates ve soğanla doldurulmuş, dondurulmuş taze hingel. Yaklaşık 8 dakikada hazır.",
+        "Okan Foods patatesli hingel: patates ve soğan dolgulu, dondurulmuş hingel (mantı çeşidi). Hollanda'da online sipariş; yaklaşık 8 dakikada pişer.",
     },
   },
 };
@@ -86,19 +98,25 @@ export const categoryTranslations: Record<string, Translations> = {
   manti: {
     en: {
       name: "Mantı",
-      description:
-        "Traditional Turkish mantı: small, hand-folded parcels of dough, frozen fresh and ready to cook.",
-      seoTitle: "Order Turkish mantı — Kayseri mantısı & hingel",
+      description: `Mantı are small Turkish parcels of dough with a savoury filling, often called Turkish dumplings. They are one of the best-loved dishes of traditional Turkish cuisine: along the Silk Road, from China to Anatolia, more than a hundred kinds of mantı are made.
+
+At Okan Foods you will find two kinds: [Kayseri mantısı](/en/product/kayseri-mantisi), filled with spiced minced beef and onion, and [patatesli hingel](/en/product/patatesli-hingel), filled with potato and onion. Both are frozen and ready to cook.
+
+Preparing mantı is easy: put the mantı straight from the freezer into boiling salted water and cook for about 10 minutes (Kayseri mantısı) or 8 minutes (hingel). Serve hot with yoghurt and paprika sauce; hingel is also lovely with melted butter. You will find more tips in our [frequently asked questions](/en/faq).`,
+      seoTitle: "Turkish manti – buy Kayseri manti & hingel",
       seoDescription:
-        "Order Turkish mantı online: Kayseri mantısı with minced beef and patatesli hingel with a potato filling. Frozen fresh from Okan Foods.",
+        "Buy Turkish manti online from Okan Foods: Kayseri mantısı with spiced minced beef and patatesli hingel with potato. Frozen dumplings, ready in 8–10 minutes.",
     },
     tr: {
       name: "Mantı",
-      description:
-        "Geleneksel Türk mantısı: elle kapatılan küçük hamur bohçaları; dondurulmuş taze ve pişirmeye hazır.",
-      seoTitle: "Türk mantısı sipariş edin — Kayseri mantısı ve hingel",
+      description: `Mantı, içi doldurulmuş küçük hamur bohçalarıdır ve geleneksel Türk mutfağının en sevilen yemeklerinden biridir. Çin'den Anadolu'ya uzanan İpek Yolu boyunca yüzden fazla çeşit mantı yapılır.
+
+Okan Foods'ta iki çeşit bulursunuz: baharatlı dana kıyma ve soğanla doldurulmuş [Kayseri mantısı](/tr/urun/kayseri-mantisi) ve patates ve soğanla doldurulmuş [patatesli hingel](/tr/urun/patatesli-hingel). İkisi de dondurulmuştur ve pişirmeye hazırdır.
+
+Mantı hazırlamak çok kolay: mantıyı dondurucudan doğrudan kaynayan tuzlu suya koyun ve yaklaşık 10 dakika (Kayseri mantısı) ya da 8 dakika (hingel) pişirin. Yoğurt ve kırmızı biber sosuyla sıcak servis edin; hingel eritilmiş tereyağıyla da çok lezzetlidir. Daha fazla ipucu için [sıkça sorulan sorulara](/tr/sss) göz atın.`,
+      seoTitle: "Mantı satın al – Kayseri mantısı ve hingel",
       seoDescription:
-        "Türk mantısını online sipariş edin: dana kıymalı Kayseri mantısı ve patates dolgulu patatesli hingel. Okan Foods'tan dondurulmuş taze.",
+        "Hollanda'da Türk mantısı online: dana kıymalı Kayseri mantısı ve patatesli hingel. Okan Foods'tan dondurulmuş mantı, 8–10 dakikada pişirmeye hazır.",
     },
   },
   borek: {
@@ -130,11 +148,11 @@ export const pageTranslations: Record<string, Translations> = {
       intro: "Türkiye'nin lezzetleri, sofranıza: the flavours of Türkiye, at your table.",
       body: `## Since 2019
 
-Mantı is the oldest and most traditional dish of Anatolian cuisine. We put all our craftsmanship into making mantı that tastes just like our mothers' did.
+Okan Foods has been making Turkish specialities since 2019; you may know us as Okan Mantı. Mantı is the oldest and most traditional dish of Anatolian cuisine. We put all our craftsmanship into making mantı that tastes just like our mothers' did.
 
 ## Inspired by our mothers
 
-To produce mantı, the indispensable dish of traditional Turkish cuisine, we have made every investment our sector demands. In every bite we bring you the perfect taste, with the utmost care for health and hygiene.
+We make our mantı to our mothers' recipes. To produce mantı, the indispensable dish of traditional Turkish cuisine, we have made every investment our sector demands. In every bite we bring you the perfect taste, with the utmost care for health and hygiene.
 
 ## The taste you know
 
@@ -142,25 +160,25 @@ The flavours we grew up with can be enjoyed at every table. "That's exactly it":
 
 ## Halal
 
-Our meat comes from animals slaughtered on our own behalf. Since the day we started, we have never departed from our halal principle. Because you deserve the best, and we do everything we can to deliver it.
+Our meat comes from animals slaughtered on our own behalf. Since the day we started, we have never departed from our halal principle. Because you deserve the best, and we do everything we can to deliver it. Any questions about the way we work? [Feel free to get in touch](/en/contact).
 
 ## Mantı: a universal taste
 
-Across the vast region where the Silk Road runs from China to Anatolia, more than 100 kinds of mantı are made. Mantı is eaten in 12 countries in different ways and has become a universal taste.`,
-      seoTitle: "About us — Okan Foods, Turkish specialities since 2019",
+Across the vast region where the Silk Road runs from China to Anatolia, more than 100 kinds of mantı are made. Mantı is eaten in 12 countries in different ways and has become a universal taste. Taste it for yourself with our [Kayseri mantısı](/en/product/kayseri-mantisi) or [patatesli hingel](/en/product/patatesli-hingel), or browse [all our Turkish food products](/en/products).`,
+      seoTitle: "About us – Turkish specialities since 2019",
       seoDescription:
-        "Since 2019, Okan Foods has been making traditional Turkish mantı, inspired by our mothers' recipe. Halal and made with care for hygiene.",
+        "Okan Foods (formerly Okan Mantı) has been making Turkish mantı to our mothers' recipes since 2019. Read our story and learn about our halal principle.",
     },
     tr: {
       title: "Okan Foods Hakkında",
       intro: "Türkiye'nin lezzetleri, sofranıza.",
       body: `## 2019'dan beri
 
-Mantı, Anadolu mutfağının en eski ve en geleneksel yemeğidir. Annelerimizin elinden çıkmış gibi mantı yapabilmek için tüm ustalığımızı ortaya koyuyoruz.
+Okan Foods 2019'dan beri Türk lezzetleri üretiyor; bizi Okan Mantı olarak da tanıyor olabilirsiniz. Mantı, Anadolu mutfağının en eski ve en geleneksel yemeğidir. Annelerimizin elinden çıkmış gibi mantı yapabilmek için tüm ustalığımızı ortaya koyuyoruz.
 
 ## Annelerimizden ilham aldık
 
-Geleneksel Türk mutfağının vazgeçilmez yemeği olan mantıyı üretebilmek için sektörümüzün gerektirdiği tüm yatırımları yaptık. Sağlığa ve hijyene en üst düzeyde özen göstererek her lokmada size mükemmel lezzeti sunuyoruz.
+Mantımızı annelerimizin tarifleriyle yapıyoruz. Geleneksel Türk mutfağının vazgeçilmez yemeği olan mantıyı üretebilmek için sektörümüzün gerektirdiği tüm yatırımları yaptık. Sağlığa ve hijyene en üst düzeyde özen göstererek her lokmada size mükemmel lezzeti sunuyoruz.
 
 ## Bildiğiniz lezzet
 
@@ -168,14 +186,14 @@ Büyüdüğümüz lezzetleri her sofrada tadabilirsiniz. "İşte tam olarak bu":
 
 ## Helal
 
-Etimizi kendi kestirdiğimiz hayvanlardan temin ediyoruz. Kuruluşumuzdan bu yana helal ilkemizden hiç ödün vermedik. Çünkü siz en iyisini hak ediyorsunuz; biz de bunu sunmak için elimizden gelenin en iyisini yapıyoruz.
+Etimizi kendi kestirdiğimiz hayvanlardan temin ediyoruz. Kuruluşumuzdan bu yana helal ilkemizden hiç ödün vermedik. Çünkü siz en iyisini hak ediyorsunuz; biz de bunu sunmak için elimizden gelenin en iyisini yapıyoruz. Çalışma şeklimizle ilgili sorularınız mı var? [Bizimle iletişime geçin](/tr/iletisim).
 
 ## Mantı: evrensel bir lezzet
 
-İpek Yolu'nun Çin'den Anadolu'ya uzandığı geniş coğrafyada 100'den fazla çeşit mantı yapılır. Mantı 12 ülkede farklı şekillerde yenir ve evrensel bir lezzet hâline gelmiştir.`,
-      seoTitle: "Hakkımızda — Okan Foods, 2019'dan beri Türk lezzetleri",
+İpek Yolu'nun Çin'den Anadolu'ya uzandığı geniş coğrafyada 100'den fazla çeşit mantı yapılır. Mantı 12 ülkede farklı şekillerde yenir ve evrensel bir lezzet hâline gelmiştir. [Kayseri mantımızı](/tr/urun/kayseri-mantisi) ya da [patatesli hingelimizi](/tr/urun/patatesli-hingel) deneyin veya [tüm Türk ürünlerimize](/tr/urunler) göz atın.`,
+      seoTitle: "Hakkımızda – 2019'dan beri Türk lezzetleri",
       seoDescription:
-        "Okan Foods, 2019'dan bu yana annelerimizin tarifinden ilham alarak geleneksel Türk mantısı üretiyor. Helal ve hijyene özen gösterilerek.",
+        "Okan Foods (eski adıyla Okan Mantı), 2019'dan beri annelerimizin tarifleriyle Türk mantısı üretiyor. Hikâyemizi ve helal ilkemizi buradan okuyun.",
     },
   },
   "veelgestelde-vragen": {

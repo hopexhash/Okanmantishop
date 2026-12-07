@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "@/i18n/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { IconShield, IconSnow, IconTrash } from "../icons";
 import { OkanMascot } from "../mascot/okan-mascot";
@@ -12,6 +12,7 @@ import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
 import { TotalsTable } from "./order-summary";
 import { useT } from "@/i18n/client";
+import { euros, toItem, track } from "@/lib/track";
 
 const DISCOUNT_KEY = "om_discount";
 
@@ -19,6 +20,16 @@ export function CartView() {
   const { cart, setQuantity, removeFromCart, replaceCart, ready } = useShop();
   const t = useT();
   const restoreToken = useSearchParams().get("herstel");
+  const viewTracked = useRef(false);
+  useEffect(() => {
+    if (!ready || viewTracked.current || cart.length === 0) return;
+    viewTracked.current = true;
+    track("view_cart", {
+      currency: "EUR",
+      value: euros(cart.reduce((s, l) => s + l.unitPrice * l.quantity, 0)),
+      items: cart.map((l) => toItem({ slug: l.slug, id: l.productId, name: l.name, variant: l.packageSize, priceCents: l.unitPrice, quantity: l.quantity })),
+    });
+  }, [ready, cart]);
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
   useEffect(() => {
     if (!ready || !restoreToken) return;

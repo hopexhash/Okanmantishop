@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import Link from "@/i18n/link";
 import { notFound } from "next/navigation";
 import { loadOrderView } from "@/lib/order-view";
@@ -11,10 +12,11 @@ import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
 import { slugify } from "@/lib/text";
 import { OrderClient } from "./order-client";
 import { getIntlLocale, getT } from "@/i18n/server";
+import { euros, toItem } from "@/lib/track";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("order.metaTitle"), robots: { index: false, follow: false } };
+  return { title: t("order.metaTitle"), robots: await noindexRobots(false) };
 }
 
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
@@ -37,10 +39,25 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
   const paid = ["paid", "processing", "shipped", "delivered"].includes(order.status);
   const awaiting = order.status === "awaiting_payment" || order.status === "pending";
   const canRetry = awaiting && payment?.status === "open" && payment.checkoutUrl;
+  // GA4 purchase / Google Ads conversion: only for orders the server verified as paid (Mollie webhook or API sync),
+  // and only shortly after payment so re-opening an old order link later does not count again.
+  const paidAt = order.paidAt ?? order.createdAt;
+  const purchase =
+    paid && Date.now() - paidAt.getTime() < 3 * 24 * 60 * 60 * 1000
+      ? {
+          transaction_id: order.number,
+          value: euros(order.total),
+          currency: "EUR",
+          tax: euros(order.vatTotal),
+          shipping: euros(order.shippingTotal),
+          ...(order.discountCode ? { coupon: order.discountCode } : {}),
+          items: view.items.map((i) => toItem({ sku: i.sku, id: i.productId, name: i.name, priceCents: i.unitPrice, quantity: i.quantity })),
+        }
+      : null;
 
   return (
     <div className="container-x max-w-6xl pb-10 pt-10">
-      <OrderClient paid={paid} poll={awaiting} />
+      <OrderClient paid={paid} poll={awaiting} purchase={purchase} />
       <div className="mb-12 text-center">
         {paid ? (
           <>

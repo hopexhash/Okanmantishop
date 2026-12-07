@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { CartView } from "@/components/store/cart-view";
@@ -6,7 +7,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("cart.title"), robots: { index: false } };
+  return { title: t("cart.title"), robots: await noindexRobots() };
 }
 
 export default async function CartPage() {

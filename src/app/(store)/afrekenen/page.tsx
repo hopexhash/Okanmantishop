@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -9,7 +10,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("checkout.title"), robots: { index: false } };
+  return { title: t("checkout.title"), robots: await noindexRobots() };
 }
 
 const COUNTRY_CODES = ["NL", "BE", "DE", "LU", "FR", "AT"];

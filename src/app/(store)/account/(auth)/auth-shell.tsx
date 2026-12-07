@@ -12,7 +12,7 @@ export function AuthShell({ eyebrow, title, intro, children, aside }: { eyebrow:
       </div>
       <div className="relative hidden h-full min-h-[520px] lg:block">
         <div className="arch absolute inset-0 overflow-hidden bg-ivory">
-          <Image quality={85} src="/images/products/kayseri-mantisi-2.jpg" alt="" fill sizes="50vw" className="object-cover" />
+          <Image quality={85} src="/images/products/kayseri-mantisi-2.jpg" alt="" aria-hidden fill sizes="50vw" className="object-cover" />
         </div>
       </div>
     </div>

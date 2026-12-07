@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import { getT } from "@/i18n/server";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ProductListing, parseListingParams, type ListingSearchParams } from "@/components/store/product-listing";
@@ -6,7 +7,7 @@ import { IconSearch } from "@/components/icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("shop.searchTitle"), robots: { index: false, follow: true } };
+  return { title: t("shop.searchTitle"), robots: await noindexRobots() };
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<ListingSearchParams> }) {

@@ -3,7 +3,8 @@
 import { CelebratingMascot } from "../mascot/scenes";
 
 import Link from "@/i18n/link";
-import { useActionState, useId } from "react";
+import { useActionState, useEffect, useId } from "react";
+import { track } from "@/lib/track";
 import { subscribeNewsletter, type FormState } from "@/app/actions/public";
 import { IconArrow } from "../icons";
 import { useT } from "@/i18n/client";
@@ -13,6 +14,10 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
   const id = useId();
   const t = useT();
   const dark = tone === "dark";
+  // Only after the server action actually succeeded.
+  useEffect(() => {
+    if (state?.ok) track("newsletter_signup", { source });
+  }, [state, source]);
   if (state?.ok) {
     return (
       <div role="status" className={`flex items-center gap-4 rounded-sm p-5 ${dark ? "bg-white/10" : "bg-white"} animate-fade-up`}>

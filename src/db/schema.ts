@@ -206,6 +206,8 @@ export const productImages = pgTable(
       .references(() => products.id, { onDelete: "cascade" }),
     url: text("url").notNull(),
     alt: varchar("alt", { length: 300 }).notNull().default(""),
+    /** Translated alt text: { en: { alt }, tr: { alt } }. Dutch `alt` is the base. */
+    translations: jsonb("translations").$type<Translations>(),
     width: integer("width"),
     height: integer("height"),
     sortOrder: integer("sort_order").notNull().default(0),
@@ -486,6 +488,10 @@ export const contactMessages = pgTable("contact_messages", {
   phone: varchar("phone", { length: 40 }),
   subject: varchar("subject", { length: 200 }),
   message: text("message").notNull(),
+  /** "contact" = contact form, "business" = wholesale/business enquiry (/zakelijk). */
+  kind: varchar("kind", { length: 20 }).$type<"contact" | "business">().notNull().default("contact"),
+  /** Extra structured fields of a business enquiry (company, business type, country, city). */
+  details: jsonb("details").$type<Record<string, string>>(),
   isRead: boolean("is_read").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

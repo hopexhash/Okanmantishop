@@ -75,7 +75,14 @@ export type SiteSettings = {
   };
   seo: { defaultTitle: string; titleTemplate: string; defaultDescription: string; ogImage: string };
   locale: { default: string; available: string[] };
-  analytics: { gaMeasurementId: string };
+  analytics: {
+    gaMeasurementId: string;
+    gtmContainerId: string;
+    googleAdsId: string;
+    googleAdsConversionLabel: string;
+    searchConsoleVerification: string;
+    bingVerification: string;
+  };
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -115,8 +122,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   hero: {
     eyebrow: "Sinds 2019 · Turkse specialiteiten",
-    title: "De authentieke smaak van Turkije.",
-    text: "Ontdek onze heerlijke Turkse specialiteiten en breng de smaak van traditie naar jouw tafel.",
+    title: "Authentieke Turkse specialiteiten, met liefde gemaakt.",
+    text: "Van Kayseri mantısı tot patatesli hingel: Turkse mantı volgens de recepten van onze moeders. Diepgevroren en binnen ongeveer 10 minuten op tafel.",
     primaryCta: "Ontdek onze producten",
     primaryHref: "/producten",
     secondaryCta: "Bekijk bestsellers",
@@ -136,13 +143,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     storyEyebrow: "Sinds 2019",
     storyTitle: "In elk stukje de perfecte smaak.",
     storyText:
-      "Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken. Langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten mantı gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
+      "Okan Foods, voorheen Okan Mantı, maakt sinds 2019 Turkse specialiteiten. Ons hart ligt bij mantı, een van de meest geliefde gerechten uit de traditionele Turkse keuken: langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
     storyImage: "/images/products/kayseri-mantisi-2.jpg",
     whyTitle: "Waarom Okan Foods?",
     whyItems: [
       {
         title: "Praktisch",
-        text: "Geïnspireerd door onze moeders. Recht uit de vriezer in kokend water en binnen ongeveer 10 minuten op tafel.",
+        text: "Diepvries-mantı volgens de recepten van onze moeders: recht uit de vriezer in kokend water en binnen ongeveer 10 minuten op tafel.",
       },
       {
         title: "Vertrouwde smaak",
@@ -195,7 +202,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     ogImage: "/images/products/kayseri-mantisi-1.jpg",
   },
   locale: { default: "nl", available: ["nl"] },
-  analytics: { gaMeasurementId: "" },
+  // All empty: no tracking or verification tags load until the owner fills in the IDs in Admin → Instellingen.
+  analytics: { gaMeasurementId: "", gtmContainerId: "", googleAdsId: "", googleAdsConversionLabel: "", searchConsoleVerification: "", bingVerification: "" },
 };
 
 export type SettingsKey = keyof SiteSettings;

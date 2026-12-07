@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "@/i18n/link";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { track } from "@/lib/track";
 import { submitContact, type FormState } from "@/app/actions/public";
 import { CelebratingMascot } from "../mascot/scenes";
 import { useT } from "@/i18n/client";
@@ -9,6 +10,10 @@ import { useT } from "@/i18n/client";
 export function ContactForm() {
   const t = useT();
   const [state, action, pending] = useActionState<FormState, FormData>(submitContact, null);
+  // generate_lead only after the server confirmed the message was stored.
+  useEffect(() => {
+    if (state?.ok) track("generate_lead", { form: "contact" });
+  }, [state]);
   if (state?.ok)
     return (
       <div role="status" className="mt-8 flex items-center gap-5 rounded-sm bg-white p-6 animate-fade-up">

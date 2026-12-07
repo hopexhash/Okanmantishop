@@ -1,10 +1,11 @@
 import Link from "@/i18n/link";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { IconChevron } from "../icons";
-import { getT } from "@/i18n/server";
+import { getLocale, getT } from "@/i18n/server";
+import { localizePath } from "@/i18n/routing";
 
 export async function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
-  const t = await getT();
+  const [t, locale] = await Promise.all([getT(), getLocale()]);
   const all = [{ name: t("common.home"), path: "/" }, ...items];
   return (
     <>
@@ -22,7 +23,8 @@ export async function Breadcrumbs({ items }: { items: { name: string; path: stri
           ))}
         </ol>
       </nav>
-      <JsonLd data={breadcrumbJsonLd(all)} />
+      {/* Structured data uses the public URLs of the current language. */}
+      <JsonLd data={breadcrumbJsonLd(all.map((it) => ({ name: it.name, path: localizePath(it.path, locale) })))} />
     </>
   );
 }

@@ -75,7 +75,7 @@ async function hydrateCards(rawRows: ProductRow[]): Promise<ProductCardData[]> {
       lowStock,
       purchasable: r.status === "active" && r.price != null && inStock,
       image: imgs[0]?.url ?? null,
-      imageAlt: imgs[0]?.alt || r.name,
+      imageAlt: (imgs[0] ? localize(imgs[0], locale).alt : "") || r.name,
       hoverImage: imgs[1]?.url ?? null,
       categoryName: cat?.name ?? null,
       categorySlug: cat?.slug ?? null,
@@ -227,7 +227,11 @@ export const getProductBySlug = cache(async (slug: string) => {
   });
   if (!raw) return null;
   const locale = await getLocale();
-  const p = { ...localize(raw, locale), category: raw.category ? localize(raw.category, locale) : raw.category };
+  const p = {
+    ...localize(raw, locale),
+    images: raw.images.map((i) => localize(i, locale)),
+    category: raw.category ? localize(raw.category, locale) : raw.category,
+  };
   const { inStock, lowStock } = stockState(p);
   const ratings = await getRatings([p.id]);
   return { ...p, inStock, lowStock, purchasable: p.price != null && inStock, rating: ratings.get(p.id) ?? null };

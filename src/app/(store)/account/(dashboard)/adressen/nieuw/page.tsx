@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import { requireUser } from "@/lib/auth";
 import { AddressForm } from "@/components/store/account-forms";
 import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("account.addAddress"), robots: { index: false } };
+  return { title: t("account.addAddress"), robots: await noindexRobots() };
 }
 
 export default async function NewAddressPage() {

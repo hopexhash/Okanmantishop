@@ -41,8 +41,11 @@ export function QuickAdd({
   disabled,
   reason,
   compact,
+  category,
 }: {
   product: Omit<CartItem, "quantity">;
+  /** Category name, only used for analytics. */
+  category?: string | null;
   disabled?: boolean;
   reason?: string;
   compact?: boolean;
@@ -51,7 +54,7 @@ export function QuickAdd({
   const { addToCart } = useShop();
   const [added, setAdded] = useState(false);
   const add = () => {
-    addToCart(product, 1);
+    addToCart(product, 1, { category });
     setAdded(true);
     setTimeout(() => setAdded(false), 1600);
   };

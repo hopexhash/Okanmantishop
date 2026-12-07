@@ -4,6 +4,9 @@ import { getDietaryOptions, getNavCategories, getPriceBounds, queryProducts, typ
 import { ProductCard } from "./product-card";
 import { ListingControls } from "./listing-controls";
 import { getT } from "@/i18n/server";
+import { TrackEvent } from "./track-events";
+import { toItem } from "@/lib/track";
+import { effectiveUnitPrice } from "@/lib/pricing";
 
 export type ListingSearchParams = Record<string, string | string[] | undefined>;
 
@@ -71,13 +74,24 @@ export async function ProductListing({ query, basePath, lockedCategory }: { quer
             )}
           </div>
         ) : (
+          <>
+          <TrackEvent
+            event="view_item_list"
+            dedupeKey={`${basePath}:${products.map((p) => p.id).join(",")}`}
+            params={{
+              item_list_id: basePath,
+              item_list_name: basePath,
+              items: products.slice(0, 50).map((p, i) => toItem({ slug: p.slug, name: p.name, category: p.categoryName, priceCents: effectiveUnitPrice(p), index: i, listName: basePath })),
+            }}
+          />
           <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 xl:grid-cols-3">
             {products.map((p, i) => (
               <li key={p.id}>
-                <ProductCard p={p} index={i} priority={i < 2} />
+                <ProductCard p={p} index={i} priority={i < 2} headingLevel={2} />
               </li>
             ))}
           </ul>
+          </>
         )}
       </div>
     </div>

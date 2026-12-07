@@ -20,6 +20,9 @@ function inline(s: string): string {
 
 export function renderMarkdown(md: string): string {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
+  // Heading outline: the highest heading in the text becomes <h2> (the page has its own <h1>), so
+  // levels never skip. The original look (# → h2 style, ## → h3 style, …) is kept via a class.
+  const top = Math.min(4, ...lines.map((l) => l.match(/^(#{1,3})\s+/)?.[1].length ?? 4));
   const html: string[] = [];
   let para: string[] = [];
   let list: { type: "ul" | "ol"; items: string[] } | null = null;
@@ -40,8 +43,9 @@ export function renderMarkdown(md: string): string {
     } else if ((m = line.match(/^(#{1,3})\s+(.*)$/))) {
       flushPara();
       flushList();
-      const level = m[1].length + 1; // # → h2 (page has its own h1)
-      html.push(`<h${level}>${inline(m[2])}</h${level}>`);
+      const level = m[1].length - top + 2;
+      const look = m[1].length + 1;
+      html.push(`<h${level}${look !== level ? ` class="md-h${look}"` : ""}>${inline(m[2])}</h${level}>`);
     } else if (/^---+$/.test(line.trim())) {
       flushPara();
       flushList();

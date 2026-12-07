@@ -137,8 +137,16 @@ export const SETTINGS_SECTIONS: SectionSpec[] = [
   {
     key: "analytics",
     title: "Analytics",
-    description: "Google Analytics wordt pas geladen nadat de bezoeker toestemming geeft voor analytische cookies.",
-    fields: [{ key: "gaMeasurementId", label: "GA4 Measurement ID", type: "text", hint: "Bijv. G-XXXXXXX" }],
+    description:
+      "Alles staat uit zolang een veld leeg is. Google-tags laden met Consent Mode v2: standaard is alles geweigerd; GA4 meet pas na toestemming voor analytische cookies, Google Ads pas na toestemming voor marketingcookies.",
+    fields: [
+      { key: "gaMeasurementId", label: "GA4 Measurement ID", type: "text", hint: "Bijv. G-XXXXXXXXXX (Google Analytics → Beheer → Gegevensstromen). Laat leeg als je GA4 via Tag Manager laadt." },
+      { key: "gtmContainerId", label: "Google Tag Manager container-ID", type: "text", hint: "Bijv. GTM-XXXXXXX. Optioneel; tags in GTM krijgen dezelfde toestemmingsinstellingen. Zet GA4 niet dubbel (hier én in GTM)." },
+      { key: "googleAdsId", label: "Google Ads tag-ID", type: "text", hint: "Bijv. AW-123456789 (Google Ads → Doelen → Conversies → Tag instellen)." },
+      { key: "googleAdsConversionLabel", label: "Google Ads conversielabel (aankoop)", type: "text", hint: "Het deel na de schuine streep in send_to, bijv. AbCdEfGhIjK. Wordt alleen verstuurd bij een betaalde bestelling." },
+      { key: "searchConsoleVerification", label: "Google Search Console verificatiecode", type: "text", hint: "Alleen de waarde van content=\"…\" uit de HTML-tag-methode." },
+      { key: "bingVerification", label: "Bing Webmaster Tools verificatiecode", type: "text", hint: "Alleen de waarde van content=\"…\" uit de meta-tag msvalidate.01." },
+    ],
   },
   {
     key: "locale",
@@ -147,3 +155,29 @@ export const SETTINGS_SECTIONS: SectionSpec[] = [
     fields: [{ key: "default", label: "Standaardtaal", type: "text" }],
   },
 ];
+
+/** Format checks for specific settings fields (empty is always allowed). Returns a Dutch error message or null. */
+const FIELD_FORMATS: Record<string, [RegExp, string]> = {
+  "analytics.gaMeasurementId": [/^G-[A-Z0-9]{4,20}$/, "Gebruik het formaat G-XXXXXXXXXX."],
+  "analytics.gtmContainerId": [/^GTM-[A-Z0-9]{4,12}$/, "Gebruik het formaat GTM-XXXXXXX."],
+  "analytics.googleAdsId": [/^AW-\d{6,15}$/, "Gebruik het formaat AW-123456789."],
+  "analytics.googleAdsConversionLabel": [/^[A-Za-z0-9_-]{4,64}$/, "Alleen letters, cijfers, - en _ (zonder AW-…/)."],
+  "analytics.searchConsoleVerification": [/^[A-Za-z0-9_-]{10,100}$/, "Plak alleen de code uit content=\"…\"."],
+  "analytics.bingVerification": [/^[A-Fa-f0-9]{16,64}$/, "Plak alleen de code uit content=\"…\" (hexadecimaal)."],
+};
+
+export function validateSettingField(section: string, key: string, value: string): string | null {
+  const f = FIELD_FORMATS[`${section}.${key}`];
+  if (!f || value === "") return null;
+  return f[0].test(value) ? null : f[1];
+}
+
+/** Normalises pasted values (trim; IDs upper-case; a full meta tag is reduced to its content value). */
+export function normalizeSettingField(section: string, key: string, value: string): string {
+  if (section !== "analytics") return value;
+  let v = value.trim();
+  const m = v.match(/content\s*=\s*["']([^"']+)["']/i);
+  if (m) v = m[1].trim();
+  if (["gaMeasurementId", "gtmContainerId", "googleAdsId"].includes(key)) v = v.toUpperCase();
+  return v;
+}

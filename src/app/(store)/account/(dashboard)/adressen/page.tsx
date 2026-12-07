@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import Link from "@/i18n/link";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -8,7 +9,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("account.myAddresses"), robots: { index: false } };
+  return { title: t("account.myAddresses"), robots: await noindexRobots() };
 }
 
 export default async function AddressesPage({ searchParams }: { searchParams: Promise<{ opgeslagen?: string }> }) {

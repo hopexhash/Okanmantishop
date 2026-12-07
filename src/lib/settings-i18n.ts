@@ -25,8 +25,8 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
     },
     hero: {
       eyebrow: "Since 2019 · Turkish specialities",
-      title: "The authentic taste of Türkiye.",
-      text: "Discover our delicious Turkish specialities and bring the taste of tradition to your table.",
+      title: "Authentic Turkish specialities, made with love.",
+      text: "From Kayseri mantısı to patatesli hingel: Turkish mantı made to our mothers' recipes. Frozen, and on the table in about 10 minutes.",
       primaryCta: "Discover our products",
       secondaryCta: "View bestsellers",
       imageAlt: "Turkish mantı with yoghurt and paprika on a copper platter",
@@ -35,12 +35,12 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
       storyEyebrow: "Since 2019",
       storyTitle: "The perfect taste in every bite.",
       storyText:
-        "Mantı is one of the best-loved dishes of traditional Turkish cuisine. Along the Silk Road, from China to Anatolia, more than a hundred kinds of mantı are made. We took our inspiration from our mothers: to make mantı just as we know it from home, we have made every investment our craft demands, with the utmost care for health and hygiene.",
+        "Okan Foods, formerly Okan Mantı, has been making Turkish specialities since 2019. Our heart lies with mantı, one of the best-loved dishes of traditional Turkish cuisine: along the Silk Road, from China to Anatolia, more than a hundred kinds are made. We took our inspiration from our mothers: to make mantı just as we know it from home, we have made every investment our craft demands, with the utmost care for health and hygiene.",
       whyTitle: "Why Okan Foods?",
       whyItems: [
         {
           title: "Practical",
-          text: "Inspired by our mothers. Straight from the freezer into boiling water, and on the table in about 10 minutes.",
+          text: "Frozen mantı made to our mothers' recipes: straight from the freezer into boiling water, and on the table in about 10 minutes.",
         },
         {
           title: "A familiar taste",
@@ -96,8 +96,8 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
     },
     hero: {
       eyebrow: "2019'dan beri · Türk lezzetleri",
-      title: "Türkiye'nin otantik lezzeti.",
-      text: "Birbirinden lezzetli Türk yemeklerimizi keşfedin, geleneğin tadını sofranıza taşıyın.",
+      title: "Sevgiyle hazırlanan otantik Türk lezzetleri.",
+      text: "Kayseri mantısından patatesli hingele: annelerimizin tarifleriyle Türk mantısı. Dondurulmuş, yaklaşık 10 dakikada sofranızda.",
       primaryCta: "Ürünlerimizi keşfedin",
       secondaryCta: "Çok satanları görün",
       imageAlt: "Bakır tabakta yoğurt ve kırmızı biberli Türk mantısı",
@@ -106,12 +106,12 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
       storyEyebrow: "2019'dan beri",
       storyTitle: "Her lokmada mükemmel lezzet.",
       storyText:
-        "Mantı, geleneksel Türk mutfağının en sevilen yemeklerinden biridir. Çin'den Anadolu'ya uzanan İpek Yolu boyunca yüzden fazla çeşit mantı yapılır. İlhamımızı annelerimizden aldık: mantıyı evden bildiğimiz gibi yapabilmek için, sağlığa ve hijyene en üst düzeyde özen göstererek mesleğimizin gerektirdiği tüm yatırımları yaptık.",
+        "Eski adıyla Okan Mantı olan Okan Foods, 2019'dan beri Türk lezzetleri üretiyor. Kalbimiz, geleneksel Türk mutfağının en sevilen yemeklerinden biri olan mantıda: Çin'den Anadolu'ya uzanan İpek Yolu boyunca yüzden fazla çeşidi yapılır. İlhamımızı annelerimizden aldık: mantıyı evden bildiğimiz gibi yapabilmek için, sağlığa ve hijyene en üst düzeyde özen göstererek mesleğimizin gerektirdiği tüm yatırımları yaptık.",
       whyTitle: "Neden Okan Foods?",
       whyItems: [
         {
           title: "Pratik",
-          text: "Annelerimizden ilham aldık. Dondurucudan doğrudan kaynar suya, yaklaşık 10 dakikada sofranızda.",
+          text: "Annelerimizin tarifleriyle dondurulmuş mantı: dondurucudan doğrudan kaynar suya, yaklaşık 10 dakikada sofranızda.",
         },
         {
           title: "Bildiğiniz lezzet",

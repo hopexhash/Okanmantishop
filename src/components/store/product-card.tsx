@@ -12,7 +12,9 @@ export function formatWeight(g: number | null | undefined) {
   return g >= 1000 ? `${(g / 1000).toLocaleString("nl-NL")} kg` : `${g} g`;
 }
 
-export async function ProductCard({ p, priority, index = 0 }: { p: ProductCardData; priority?: boolean; index?: number }) {
+/** `headingLevel`: 2 when the cards sit directly under the page's h1 (listings), 3 under a section h2. */
+export async function ProductCard({ p, priority, index = 0, headingLevel = 3 }: { p: ProductCardData; priority?: boolean; index?: number; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const [t, intl] = await Promise.all([getT(), getIntlLocale()]);
   const unit = effectiveUnitPrice(p);
   const onSale = unit != null && p.price != null && unit < p.price;
@@ -32,7 +34,7 @@ export async function ProductCard({ p, priority, index = 0 }: { p: ProductCardDa
                 className={`object-contain p-[9%] transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] ${p.hoverImage ? "group-hover:opacity-0" : ""}`}
               />
               {p.hoverImage && (
-                <Image quality={85} src={p.hoverImage} alt="" fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
+                <Image quality={85} src={p.hoverImage} alt="" aria-hidden fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
               )}
             </>
           ) : (
@@ -46,7 +48,7 @@ export async function ProductCard({ p, priority, index = 0 }: { p: ProductCardDa
         </div>
         <WishlistButton productId={p.id} name={p.name} className="absolute right-2.5 top-2.5" />
         <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 max-lg:hidden">
-          <QuickAdd product={{ productId: p.id, name: p.name, slug: p.slug, image: p.image, unitPrice: unit ?? 0, packageSize: size }} disabled={!p.purchasable} reason={p.price == null ? t("product.priceComingShort") : !p.inStock ? t("product.soldOut") : undefined} />
+          <QuickAdd product={{ productId: p.id, name: p.name, slug: p.slug, image: p.image, unitPrice: unit ?? 0, packageSize: size }} category={p.categoryName} disabled={!p.purchasable} reason={p.price == null ? t("product.priceComingShort") : !p.inStock ? t("product.soldOut") : undefined} />
         </div>
       </div>
 
@@ -59,11 +61,11 @@ export async function ProductCard({ p, priority, index = 0 }: { p: ProductCardDa
             </span>
           )}
         </div>
-        <h3 className="font-display text-[1.45rem] leading-[1.1]">
+        <Heading className="font-display text-[1.45rem] leading-[1.1]">
           <Link href={`/product/${p.slug}`} className="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-red">
             {p.name}
           </Link>
-        </h3>
+        </Heading>
         {p.shortDescription && <p className="mt-1.5 line-clamp-2 text-[0.9rem] text-stone">{p.shortDescription}</p>}
         {p.rating && (
           <p className="mt-2 flex items-center gap-1 text-xs text-stone" aria-label={t("product.ratedAria", { avg: p.rating.average, count: p.rating.count })}>
@@ -86,7 +88,7 @@ export async function ProductCard({ p, priority, index = 0 }: { p: ProductCardDa
             </p>
           </div>
           <div className="relative z-10 lg:hidden">
-            <QuickAdd compact product={{ productId: p.id, name: p.name, slug: p.slug, image: p.image, unitPrice: unit ?? 0, packageSize: size }} disabled={!p.purchasable} />
+            <QuickAdd compact product={{ productId: p.id, name: p.name, slug: p.slug, image: p.image, unitPrice: unit ?? 0, packageSize: size }} category={p.categoryName} disabled={!p.purchasable} />
           </div>
         </div>
       </div>

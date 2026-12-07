@@ -110,7 +110,7 @@ export function SignaturePromo({ eyebrow, title, text, cta, href, image, pack, p
           </Link>
         </div>
         <div ref={stage} className="relative min-h-[24rem] overflow-hidden lg:min-h-[36rem]">
-          <Image quality={85} src={image} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-70" />
+          <Image quality={85} src={image} alt="" aria-hidden fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-70" />
           <span className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-ink/10 max-lg:bg-gradient-to-t" />
           {/* ground */}
           <span className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-ink/90 to-transparent" />

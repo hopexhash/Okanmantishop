@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import Link from "@/i18n/link";
 import { unsubscribeNewsletter } from "@/app/actions/public";
 import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("newsletter.unsubscribeTitle"), robots: { index: false } };
+  return { title: t("newsletter.unsubscribeTitle"), robots: await noindexRobots() };
 }
 
 export default async function UnsubscribePage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ bevestig?: string }> }) {

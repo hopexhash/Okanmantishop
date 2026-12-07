@@ -8,6 +8,7 @@ import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { WishlistButton } from "./product-actions";
 import { useT } from "@/i18n/client";
+import { euros, toItem, track } from "@/lib/track";
 
 type Variant = { id: number; name: string; unitPrice: number | null; regularPrice: number | null; stock: number; };
 
@@ -18,6 +19,8 @@ export function ProductPurchase({
     id: number;
     slug: string;
     name: string;
+    sku?: string | null;
+    category?: string | null;
     image: string | null;
     unitPrice: number | null;
     regularPrice: number | null;
@@ -36,6 +39,19 @@ export function ProductPurchase({
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => trackViewed(product.id), [product.id, trackViewed]);
+  // GA4 view_item once per product view (price only when known).
+  const viewTracked = useRef<number | null>(null);
+  useEffect(() => {
+    if (viewTracked.current === product.id) return;
+    viewTracked.current = product.id;
+    const price = product.unitPrice;
+    track("view_item", {
+      currency: "EUR",
+      ...(price != null ? { value: euros(price) } : {}),
+      items: [toItem({ sku: product.sku, slug: product.slug, name: product.name, category: product.category, priceCents: price, quantity: 1 })],
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
   useEffect(() => {
     const el = buttonRef.current;
     if (!el || !("IntersectionObserver" in window)) return;
@@ -66,6 +82,7 @@ export function ProductPurchase({
         packageSize: v?.name ?? product.packageSize,
       },
       qty,
+      { category: product.category },
     );
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
@@ -121,7 +138,7 @@ export function ProductPurchase({
         <div className="flex items-center gap-3">
           {product.image && (
             <span className="relative h-12 w-10 flex-none overflow-hidden rounded-sm bg-ivory">
-              <Image src={product.image} alt="" fill sizes="40px" className="object-contain" />
+              <Image src={product.image} alt="" aria-hidden fill sizes="40px" className="object-contain" />
             </span>
           )}
           <div className="min-w-0 flex-1">

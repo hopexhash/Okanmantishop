@@ -11,6 +11,7 @@ import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
 import { useT } from "@/i18n/client";
+import { euros, toItem, track } from "@/lib/track";
 
 export function CartDrawer() {
   const { drawerOpen, setDrawerOpen, cart, setQuantity, removeFromCart, cartCount, lastAdded } = useShop();
@@ -20,6 +21,16 @@ export function CartDrawer() {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setDrawerOpen(false), [pathname, setDrawerOpen]);
+  // GA4 view_cart when the visitor opens the drawer themselves (not the automatic open after add-to-cart).
+  useEffect(() => {
+    if (!drawerOpen || cart.length === 0 || (lastAdded && Date.now() - lastAdded.at < 1500)) return;
+    track("view_cart", {
+      currency: "EUR",
+      value: euros(cart.reduce((s, l) => s + l.unitPrice * l.quantity, 0)),
+      items: cart.map((l) => toItem({ slug: l.slug, id: l.productId, name: l.name, variant: l.packageSize, priceCents: l.unitPrice, quantity: l.quantity })),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drawerOpen]);
   useEffect(() => {
     if (!drawerOpen) return;
     document.body.style.overflow = "hidden";

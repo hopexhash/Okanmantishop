@@ -15,7 +15,7 @@ export function Stamp({ text, className = "" }: { text: string; className?: stri
           </text>
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/okan-manti-icon-white.svg" alt="" className="absolute left-1/2 top-1/2 h-[34%] w-auto -translate-x-1/2 -translate-y-1/2" />
+        <img src="/brand/okan-manti-icon-white.svg" alt="" aria-hidden className="absolute left-1/2 top-1/2 h-[34%] w-auto -translate-x-1/2 -translate-y-1/2" />
       </div>
     </div>
   );

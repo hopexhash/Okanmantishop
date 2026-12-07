@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { noindexRobots } from "@/lib/seo-meta";
 import Link from "@/i18n/link";
 import { lhref } from "@/i18n/server";
 import { redirect } from "next/navigation";
@@ -10,7 +11,7 @@ import { getT } from "@/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("account.loginTitle"), robots: { index: false } };
+  return { title: t("account.loginTitle"), robots: await noindexRobots() };
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
