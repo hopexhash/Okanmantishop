@@ -93,7 +93,7 @@ export default async function HomePage() {
               <Link href="/winkel" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
                 Bekijk alles <IconArrow size={14} />
               </Link>
-              <OkanMascot size="clamp(4.25rem, 14vw, 5.5rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
+              <OkanMascot size="clamp(6rem, 24vw, 6.5rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
             </div>
           </div>
           <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
@@ -152,7 +152,7 @@ export default async function HomePage() {
               <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
             </div>
             <div className="absolute bottom-3 right-4 z-10 sm:right-[8%]">
-              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(6.5rem, 24vw, 10rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
+              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 36vw, 11rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
             </div>
           </div>
         </section>

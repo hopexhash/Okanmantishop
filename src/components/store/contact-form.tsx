@@ -10,7 +10,7 @@ export function ContactForm() {
   if (state?.ok)
     return (
       <div role="status" className="mt-8 flex items-center gap-5 rounded-sm bg-white p-6 animate-fade-up">
-        <CelebratingMascot size="6rem" />
+        <CelebratingMascot size="8rem" />
         <p className="font-semibold">{state.message}</p>
       </div>
     );

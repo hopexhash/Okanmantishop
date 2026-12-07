@@ -41,7 +41,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
         {paid ? (
           <>
             <div className="mx-auto mb-4 flex justify-center pl-12">
-              <CelebratingMascot size="9rem" product={view.items.map((i) => PACKS[slugify(i.name)]).find(Boolean) ?? DEFAULT_PACK} />
+              <CelebratingMascot size="11rem" product={view.items.map((i) => PACKS[slugify(i.name)]).find(Boolean) ?? DEFAULT_PACK} />
             </div>
             <p className="eyebrow justify-center">Bedankt voor je bestelling</p>
             <h1 className="display-md mt-3">Je betaling is ontvangen</h1>

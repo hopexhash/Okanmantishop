@@ -14,7 +14,7 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
   if (state?.ok) {
     return (
       <div role="status" className={`flex items-center gap-4 rounded-sm p-5 ${dark ? "bg-white/10" : "bg-white"} animate-fade-up`}>
-        <CelebratingMascot size="4.5rem" className={dark ? "om-on-dark" : ""} />
+        <CelebratingMascot size="6rem" className={dark ? "om-on-dark" : ""} />
         <p className="font-semibold">{state.message}</p>
       </div>
     );

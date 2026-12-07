@@ -25,7 +25,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
             <h1 className="display-lg mt-4 text-balance">{page.title}</h1>
             {page.intro && <p className="mt-5 max-w-2xl font-display text-xl italic text-ink-soft">{page.intro}</p>}
           </div>
-          <OkanMascot size="clamp(7rem, 30vw, 11rem)" eager hiddenUntilIntro intro={["enter", "wave"]} bubble="Hoş geldin!" bubbleSide="left" ambient={["look", "ok", "wave"]} ambientEvery={[12000, 20000]} interactive />
+          <OkanMascot size="clamp(9rem, 38vw, 11rem)" eager hiddenUntilIntro intro={["enter", "wave"]} bubble="Hoş geldin!" bubbleSide="left" ambient={["look", "ok", "wave"]} ambientEvery={[12000, 20000]} interactive />
         </header>
         {intro && <div className="prose-okan mx-auto mt-10 max-w-3xl" dangerouslySetInnerHTML={{ __html: renderMarkdown(intro) }} />}
       </div>
@@ -41,11 +41,11 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
                   {year ? (
                     <div className="flex items-end gap-4">
                       <p className="font-display text-[clamp(5rem,16vw,10rem)] leading-[0.85] text-red">{year}</p>
-                      <OkanMascot flip size="clamp(5rem, 16vw, 8rem)" hiddenUntilIntro intro={["enter", "point"]} ambient={["point", "look"]} ambientEvery={[10000, 16000]} interactive className="-mb-2" />
+                      <OkanMascot flip size="clamp(7rem, 26vw, 8rem)" hiddenUntilIntro intro={["enter", "point"]} ambient={["point", "look"]} ambientEvery={[10000, 16000]} interactive className="-mb-2" />
                     </div>
                   ) : (
                     <div className="relative mt-10 bg-paper p-8 shadow-[var(--shadow-soft)] lg:mt-0">
-                      {(i === 1 || last) && <SitOnEdge size="5.5rem" className={i % 2 ? "left-6" : "right-6"} intro={last ? ["enter", "wave"] : ["enter", "ok"]} />}
+                      {(i === 1 || last) && <SitOnEdge size="7rem" className={i % 2 ? "left-6" : "right-6"} intro={last ? ["enter", "wave"] : ["enter", "ok"]} />}
                       <p className="font-display text-6xl text-sand">{String(i + 1).padStart(2, "0")}</p>
                       <p className="mt-2 font-display text-2xl">{s.title}</p>
                     </div>
@@ -63,7 +63,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
 
       <div className="container-x mt-16">
         <div className="relative grid items-center gap-8 overflow-hidden rounded-sm bg-ink p-10 text-white sm:grid-cols-[auto_1fr] sm:p-14">
-          <OkanMascot size="clamp(7rem, 26vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Görüşürüz!" ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
+          <OkanMascot size="clamp(9rem, 36vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Görüşürüz!" ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
           <div>
             <p className="font-display text-3xl italic">“Ek işimiz değil, tek işimiz mantı.”</p>
             <p className="mt-2 text-white/70">Mantı is niet ons bijbaantje, het is ons enige vak. Sinds {foundedYear}.</p>

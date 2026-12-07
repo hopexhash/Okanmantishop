@@ -18,7 +18,7 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
             pose="present"
             product={pack}
             productAlt={`Verpakking ${name}`}
-            size="clamp(7rem, 26vw, 9.5rem)"
+            size="clamp(9rem, 34vw, 10rem)"
             hiddenUntilIntro
             intro={variant ? ["enter", "jump", "pinch"] : ["enter", "lift", "pinch"]}
             ambient={variant ? ["pinch", "look", "lift"] : ["lift", "pinch", "wave"]}
@@ -26,7 +26,7 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
             interactive
           />
         ) : (
-          <OkanMascot size="clamp(6rem, 22vw, 8rem)" hiddenUntilIntro intro={["enter", "point"]} ambient={["point", "look", "wave"]} interactive />
+          <OkanMascot size="clamp(8rem, 30vw, 9rem)" hiddenUntilIntro intro={["enter", "point"]} ambient={["point", "look", "wave"]} interactive />
         )}
       </div>
       <div className="pb-7">

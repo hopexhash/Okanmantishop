@@ -38,10 +38,10 @@ export function FaqAccordion({ items }: { items: { title: string; html: string }
         ))}
       </div>
       <aside className="order-first flex items-end justify-center lg:order-none lg:sticky lg:top-32 lg:block lg:self-start">
-        <OkanMascot ref={m} size="clamp(6rem, 20vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
+        <OkanMascot ref={m} size="clamp(8rem, 30vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
       </aside>
       <div className="flex items-center gap-4 lg:col-span-2">
-        <OkanMascot ref={bye} size="4.5rem" hiddenUntilIntro intro={["enter", "wave"]} interactive />
+        <OkanMascot ref={bye} size="6rem" hiddenUntilIntro intro={["enter", "wave"]} interactive />
         <p className="text-stone">
           Staat je vraag er niet bij? <a href="/contact" className="link-red font-semibold">Neem contact met ons op</a>, we helpen je graag.
         </p>
