@@ -19,7 +19,7 @@ export function HomeFaqMascot({ listId, size = "clamp(6.5rem, 26vw, 7rem)" }: { 
   }, [listId]);
   return (
     <div className="absolute bottom-full right-4 z-10" style={{ marginBottom: `calc(${size} * ${-(1 - SEAT_LINE)})` }}>
-      <OkanMascot ref={m} pose="sit" size={size} hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "pinch"]} ambientEvery={[12000, 20000]} interactive />
+      <OkanMascot ref={m} pose="sit" size={size} hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch"]} ambientEvery={[12000, 20000]} interactive />
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
           const last = i === sections.length - 1;
           return (
             <li key={i} className={i % 2 ? "bg-ivory" : ""}>
-              <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-12 lg:py-20" data-reveal>
+              <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-12 lg:py-20" suppressHydrationWarning data-reveal>
                 <div className={`relative lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
                   {year ? (
                     <div className="flex items-end gap-4">
@@ -63,7 +63,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
 
       <div className="container-x mt-16">
         <div className="relative grid items-center gap-8 overflow-hidden rounded-sm bg-ink p-10 text-white sm:grid-cols-[auto_1fr] sm:p-14">
-          <OkanMascot size="clamp(9rem, 36vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Görüşürüz!" ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
+          <OkanMascot size="clamp(9rem, 36vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
           <div>
             <p className="font-display text-3xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
             <p className="mt-2 text-white/70">De smaken van Turkije, aan jouw tafel. Sinds {foundedYear}.</p>

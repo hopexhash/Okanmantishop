@@ -15,7 +15,7 @@ export function SectionHeading({
   link?: { href: string; label: string };
 }) {
   return (
-    <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-16" data-reveal>
+    <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-16" suppressHydrationWarning data-reveal>
       <div>
         <p className="eyebrow eyebrow-rule">
           {index ? `${index} — ` : ""}

@@ -196,16 +196,12 @@ export function HeadingHop({
     if (!line) return null;
     const wr = w.getBoundingClientRect();
     const sz = mv.offsetWidth;
-    // A: on top of the first line, near its right end
-    let p = { x: Math.max(0, Math.min(line.right - wr.left - sz * 0.5, wr.width - sz * 0.9)), y: line.top - wr.top + line.height * 0.14 - sz * 0.985 };
-    // Avoid covering the text right above the heading (eyebrow): then stand beside the line instead.
-    const prev = w.previousElementSibling?.getBoundingClientRect();
-    const a = { l: wr.left + p.x, r: wr.left + p.x + sz, t: wr.top + p.y };
-    if (prev && prev.bottom > a.t + sz * 0.12 && prev.right + sz * 0.15 > a.l && prev.left < a.r) {
-      const besideX = line.right - wr.left + sz * 0.06;
-      if (besideX + sz <= wr.width + sz * 0.1) p = { x: besideX, y: line.bottom - wr.top - sz * 0.98 };
-      else p = { ...p, x: Math.max(0, wr.width - sz * 0.9) };
-    }
+    // Stand beside the end of the first line (feet on its baseline) so no text is covered;
+    // if there is no room, stand above the line at the far right.
+    const besideX = line.right - wr.left + sz * 0.08;
+    const p = besideX + sz <= wr.width + 2
+      ? { x: besideX, y: line.bottom - wr.top - sz * 0.98 }
+      : { x: Math.max(0, wr.width - sz), y: line.top - wr.top - sz * 0.98 };
     setPos(p);
     return p;
   };

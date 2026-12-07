@@ -16,7 +16,7 @@ export function ProductCard({ p, priority, index = 0 }: { p: ProductCardData; pr
   const onSale = unit != null && p.price != null && unit < p.price;
   const size = p.packageSize || formatWeight(p.weightGrams);
   return (
-    <article className="group relative flex flex-col" data-reveal data-product-card style={{ ["--reveal-delay" as string]: `${(index % 4) * 80}ms` }}>
+    <article className="group relative flex flex-col" suppressHydrationWarning data-reveal data-product-card style={{ ["--reveal-delay" as string]: `${(index % 4) * 80}ms` }}>
       <div className="relative overflow-hidden rounded-sm bg-ivory">
         <Link href={`/product/${p.slug}`} className="relative block aspect-[4/5]" aria-label={p.name} tabIndex={-1}>
           {p.image ? (

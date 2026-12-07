@@ -144,15 +144,15 @@ export default async function HomePage() {
       {/* ───────── PHOTO STRIP WITH CTA ───────── */}
       {home.showPromo && s.promo.enabled && (
         <section className="pt-4" aria-labelledby="promo-title">
-          <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem]">
+          <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem] lg:min-h-[26rem]">
             <Image quality={85} src={s.promo.image} alt="" fill sizes="100vw" className="object-cover" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/65 to-transparent" aria-hidden />
             <div className="container-x relative z-10 py-10 text-white sm:py-14">
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
               <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
             </div>
-            <div className="absolute bottom-3 right-4 z-10 sm:right-[8%]">
-              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 36vw, 11rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
+            <div className="absolute bottom-3 right-1 z-10 sm:right-[8%]">
+              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 26vw, 21rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
             </div>
           </div>
         </section>
@@ -175,7 +175,7 @@ export default async function HomePage() {
             <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Foods: Turkse smaken, zoals thuis</h2>
             <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
           </div>
-          <div id="home-faq" className="relative mx-auto mt-20 max-w-3xl space-y-3">
+          <div id="home-faq" className="relative mx-auto mt-28 max-w-3xl space-y-3">
             <HomeFaqMascot listId="home-faq" />
             {home.whyItems.map((w) => (
               <details key={w.title} className="group rounded-sm border border-line bg-paper px-5 open:bg-white">
