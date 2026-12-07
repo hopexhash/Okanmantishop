@@ -58,9 +58,9 @@ export default async function ContentPage({ params }: { params: Promise<{ page: 
           <Image quality={85} src="/images/products/kayseri-mantisi-3.jpg" alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
         </div>
         <div className="mt-8 bg-ink p-8 text-white">
-          <p className="font-display text-2xl italic">“Ek işimiz değil, tek işimiz mantı.”</p>
+          <p className="font-display text-2xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
           <p className="mt-2 text-sm text-white/70">Mantı is niet ons bijbaantje, het is ons enige vak.</p>
-          <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze mantı</Link>
+          <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze producten</Link>
         </div>
       </div>
     ) : undefined;

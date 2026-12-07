@@ -78,8 +78,8 @@ export type SiteSettings = {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   business: {
-    name: "Okan Mantı",
-    tagline: "Ek işimiz değil, tek işimiz mantı.",
+    name: "Okan Foods",
+    tagline: "Türkiye'nin lezzetleri, sofranıza.",
     legalName: "",
     email: "info@okanmanti.nl",
     phone: "+31 6 41717461",
@@ -106,13 +106,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     enabled: true,
     messages: [
       "Ontdek onze Turkse specialiteiten",
-      "Ek işimiz değil, tek işimiz mantı",
+      "Türkiye'nin lezzetleri, sofranıza",
       "Bekijk onze nieuwste producten",
     ],
     link: "/winkel",
   },
   hero: {
-    eyebrow: "Sinds 2002 · Kayseri mantısı",
+    eyebrow: "Sinds 2002 · Turkse specialiteiten",
     title: "De authentieke smaak van Turkije.",
     text: "Ontdek onze heerlijke Turkse specialiteiten en breng de smaak van traditie naar jouw tafel.",
     primaryCta: "Ontdek onze producten",
@@ -136,7 +136,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     storyText:
       "Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken. Langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten mantı gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
     storyImage: "/images/products/kayseri-mantisi-2.jpg",
-    whyTitle: "Waarom Okan Mantı?",
+    whyTitle: "Waarom Okan Foods?",
     whyItems: [
       {
         title: "Praktisch",
@@ -144,15 +144,15 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       },
       {
         title: "Vertrouwde smaak",
-        text: "De smaken waarmee we zijn opgegroeid, aan iedere tafel. Okan Mantı nodigt je elke dag uit aan de tafel van je moeder.",
+        text: "De smaken waarmee we zijn opgegroeid, aan iedere tafel. Okan Foods nodigt je elke dag uit aan de tafel van je moeder.",
       },
       {
         title: "Helal",
         text: "Sinds onze oprichting houden we vast aan ons helal-principe. Je verdient het beste, en wij doen ons uiterste om dat te leveren.",
       },
       {
-        title: "Eén vak: mantı",
-        text: "Ek işimiz değil, tek işimiz mantı. Mantı is niet ons bijbaantje, het is ons enige vak.",
+        title: "Vakmanschap sinds 2002",
+        text: "Sinds 2002 maken wij Turkse specialiteiten met de hoogste aandacht voor kwaliteit, gezondheid en hygiëne.",
       },
     ],
   },
@@ -167,14 +167,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   newsletter: {
     title: "Blijf op de hoogte van acties en kortingen",
-    text: "Ontvang als eerste nieuws over nieuwe producten, acties en kortingen van Okan Mantı.",
+    text: "Ontvang als eerste nieuws over nieuwe producten, acties en kortingen van Okan Foods.",
     consentText:
-      "Ik ga akkoord met het ontvangen van de Okan Mantı nieuwsbrief per e-mail. Afmelden kan altijd via de link in elke e-mail.",
+      "Ik ga akkoord met het ontvangen van de Okan Foods nieuwsbrief per e-mail. Afmelden kan altijd via de link in elke e-mail.",
   },
   footer: {
     description:
-      "Okan Mantı maakt sinds 2002 traditionele Turkse mantı volgens het recept van onze moeders. Diepvriesvers, klaar om te koken.",
-    slogan: "Ek işimiz değil, tek işimiz MANTI",
+      "Okan Foods brengt sinds 2002 authentieke Turkse specialiteiten naar jouw tafel, volgens de recepten van onze moeders.",
+    slogan: "Türkiye'nin lezzetleri, sofranıza",
   },
   commerce: {
     currency: "EUR",
@@ -186,10 +186,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     abandonedCartReminders: false,
   },
   seo: {
-    defaultTitle: "Okan Mantı — Turkse mantı bestellen | Kayseri mantısı sinds 2002",
-    titleTemplate: "%s | Okan Mantı",
+    defaultTitle: "Okan Foods — Turkse specialiteiten online bestellen | Sinds 2002",
+    titleTemplate: "%s | Okan Foods",
     defaultDescription:
-      "Bestel authentieke Turkse mantı online bij Okan Mantı. Kayseri mantısı en patatesli hingel, diepvriesvers en klaar om te koken. Sinds 2002.",
+      "Bestel authentieke Turkse specialiteiten online bij Okan Foods, zoals Kayseri mantısı en patatesli hingel. Sinds 2002.",
     ogImage: "/images/products/kayseri-mantisi-1.jpg",
   },
   locale: { default: "nl", available: ["nl"] },

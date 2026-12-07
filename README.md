@@ -1,6 +1,6 @@
 # Okan Mantı: webshop
 
-A complete e-commerce platform for **Okan Mantı** (Turkish mantı since 2002), built to replace www.okanmanti.nl.
+A complete e-commerce platform for **Okan Foods** (formerly Okan Mantı; Turkish food since 2002), built to replace www.okanmanti.nl.
 Storefront in Dutch, a full admin area, Mollie payments with verified webhooks, and transactional e-mail.
 
 > **Status:** technically complete and tested. Before launch, the business owner must fill in the data in

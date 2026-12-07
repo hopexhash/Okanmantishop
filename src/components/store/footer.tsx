@@ -23,12 +23,12 @@ export async function Footer() {
             <p className="mt-6 font-display text-2xl italic text-white">“{s.footer.slogan}”</p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
               {s.social.instagram && (
-                <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
+                <a href={s.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Okan Foods op Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconInstagram size={20} />
                 </a>
               )}
               {s.social.facebook && (
-                <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Okan Mantı op Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
+                <a href={s.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Okan Foods op Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors hover:border-white hover:bg-white hover:text-red">
                   <IconFacebook size={20} />
                 </a>
               )}
@@ -37,7 +37,7 @@ export async function Footer() {
                   href={`https://wa.me/${s.social.whatsapp.replace(/\D/g, "").replace(/^00/, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Stuur Okan Mantı een bericht via WhatsApp"
+                  aria-label="Stuur Okan Foods een bericht via WhatsApp"
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04] hover:bg-[#1ebe5b]"
                 >
                   <IconWhatsApp size={20} /> WhatsApp ons
@@ -77,7 +77,7 @@ export async function Footer() {
             </ul>
           </div>
           <div>
-            <p className={head}>Okan Mantı</p>
+            <p className={head}>Okan Foods</p>
             <ul className={col}>
               <li><Link className={a} href="/over-ons">Over ons</Link></li>
               <li><Link className={a} href="/privacy">Privacybeleid</Link></li>

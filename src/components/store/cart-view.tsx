@@ -54,7 +54,7 @@ export function CartView() {
       <div role="status" className="rounded-sm border border-dashed border-line px-6 py-20 text-center">
         <OkanMascot pose="rest" size="10rem" interactive label="Okan doet een dutje. Tik om hem wakker te maken" className="mx-auto mb-6" />
         <p className="font-display text-3xl">Je winkelwagen is leeg</p>
-        <p className="mt-2 text-stone">Ontdek onze mantı en vind je nieuwe favoriet.</p>
+        <p className="mt-2 text-stone">Ontdek onze Turkse specialiteiten en vind je nieuwe favoriet.</p>
         <Link href="/winkel" className="btn btn-primary mt-8">Ontdek onze producten</Link>
       </div>
     );

@@ -14,7 +14,7 @@ import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
 /**
  * Homepage: banner-led e-commerce layout (photo banners with overlaid text, scrolling shop tiles,
  * product row, side-by-side promo banners, about banner, story block and FAQ accordions).
- * All texts and images are Okan Mantı's own and admin-editable.
+ * All texts and images are Okan Foods's own and admin-editable.
  */
 export default async function HomePage() {
   const [s, categories, bestsellers, featured, faq] = await Promise.all([
@@ -134,7 +134,7 @@ export default async function HomePage() {
             <span className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
             <span className="relative z-10 p-7 text-white sm:p-12">
               <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">Over ons</span>
-              <span className="mt-1 block text-lg text-white/90">Sinds {s.business.foundedYear} maken wij mantı</span>
+              <span className="mt-1 block text-lg text-white/90">De smaak van Turkije, sinds {s.business.foundedYear}</span>
               <span className="btn btn-primary btn-sm mt-6">Lees ons verhaal</span>
             </span>
           </Link>
@@ -161,7 +161,7 @@ export default async function HomePage() {
       {/* ───────── STORY TEXT ───────── */}
       {home.showStory && (
         <section className="container-x py-10 text-center sm:py-14" aria-labelledby="story-title">
-          <p className="text-xs font-bold uppercase tracking-[0.14em]">Sinds {s.business.foundedYear} — Okan Mantı</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em]">Sinds {s.business.foundedYear} — Okan Foods</p>
           <h2 id="story-title" className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,3.4vw,2.6rem)] text-balance">{home.storyTitle}</h2>
           <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink-soft">{home.storyText}</p>
           <Link href="/over-ons" className="btn btn-dark btn-sm mt-8">Lees meer</Link>
@@ -172,7 +172,7 @@ export default async function HomePage() {
       {home.showWhy && (home.whyItems.length > 0 || faqItems.length > 0) && (
         <section className="container-x pb-6" aria-labelledby="faq-title">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Mantı: Turkse mantı, zoals thuis</h2>
+            <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Foods: Turkse smaken, zoals thuis</h2>
             <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
           </div>
           <div id="home-faq" className="relative mx-auto mt-20 max-w-3xl space-y-3">
@@ -196,7 +196,7 @@ export default async function HomePage() {
               </details>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm italic text-stone">“{s.footer.slogan}”: mantı is niet ons bijbaantje, het is ons enige vak.</p>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm italic text-stone">“{s.footer.slogan}”</p>
         </section>
       )}
 

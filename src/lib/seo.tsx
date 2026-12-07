@@ -19,7 +19,7 @@ export function organizationJsonLd(s: SiteSettings) {
     "@id": `${appUrl()}/#organization`,
     name: s.business.name,
     url: appUrl(),
-    logo: absoluteUrl("/brand/okan-manti-logo.svg"),
+    logo: absoluteUrl("/brand/okan-foods-logo.svg"),
     email: s.business.email || undefined,
     telephone: s.business.phone || undefined,
     foundingDate: s.business.foundedYear || undefined,

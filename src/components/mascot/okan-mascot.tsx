@@ -84,7 +84,7 @@ export function OkanMascot({
   bubble,
   bubbleSide = "right",
   eager,
-  label = "Okan, de Okan Mantı-mascotte",
+  label = "Okan, de Okan Foods-mascotte",
   className = "",
   style,
   ref,

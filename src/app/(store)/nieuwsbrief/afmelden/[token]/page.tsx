@@ -14,7 +14,7 @@ export default async function UnsubscribePage({ params, searchParams }: { params
       {done === null ? (
         <form method="get" className="mt-8">
           <input type="hidden" name="bevestig" value="1" />
-          <p className="text-lg text-stone">Wil je je afmelden voor de nieuwsbrief van Okan Mantı?</p>
+          <p className="text-lg text-stone">Wil je je afmelden voor de nieuwsbrief van Okan Foods?</p>
           <button type="submit" className="btn btn-primary mt-8">Ja, meld mij af</button>
         </form>
       ) : done ? (

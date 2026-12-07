@@ -7,7 +7,7 @@ import { IconClock, IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } 
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Neem contact op met Okan Mantı in Amsterdam. Vragen of suggesties over onze producten? Mail, bel of stuur een bericht.",
+  description: "Neem contact op met Okan Foods in Amsterdam. Vragen of suggesties over onze producten? Mail, bel of stuur een bericht.",
   alternates: { canonical: "/contact" },
 };
 

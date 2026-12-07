@@ -173,7 +173,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
   try {
     const payment = await createPayment({
       amountCents: order.total,
-      description: `Okan Mantı bestelling ${order.number}`,
+      description: `Okan Foods bestelling ${order.number}`,
       redirectUrl: `${base}/bestelling/${accessToken}`,
       // Mollie only accepts publicly reachable webhook URLs; locally the order page verifies via the API.
       webhookUrl: isPublic || process.env.MOLLIE_WEBHOOK_URL ? (process.env.MOLLIE_WEBHOOK_URL ?? `${base}/api/webhooks/mollie`) : undefined,

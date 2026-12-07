@@ -10,7 +10,7 @@ html, body { overflow-x: clip; }
    ────────────────────────────────────────────────────────────── */
 
 @theme {
-  --color-red: #bd1e2c; /* exact Okan Mantı logo red */
+  --color-red: #bd1e2c; /* exact Okan Foods logo red */
   --color-paper: #fbf9f5; /* warm natural white – page background */
   --color-ivory: #f4efe6; /* soft ivory – secondary background */
   --color-sand: #ebe4d8; /* deeper warm neutral for frames */

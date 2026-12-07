@@ -65,9 +65,9 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
         <div className="relative grid items-center gap-8 overflow-hidden rounded-sm bg-ink p-10 text-white sm:grid-cols-[auto_1fr] sm:p-14">
           <OkanMascot size="clamp(9rem, 36vw, 10rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Görüşürüz!" ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
           <div>
-            <p className="font-display text-3xl italic">“Ek işimiz değil, tek işimiz mantı.”</p>
-            <p className="mt-2 text-white/70">Mantı is niet ons bijbaantje, het is ons enige vak. Sinds {foundedYear}.</p>
-            <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze mantı</Link>
+            <p className="font-display text-3xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
+            <p className="mt-2 text-white/70">De smaken van Turkije, aan jouw tafel. Sinds {foundedYear}.</p>
+            <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze producten</Link>
           </div>
           <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
         </div>

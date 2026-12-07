@@ -1,5 +1,5 @@
 /**
- * Okan Mantı mascot: illustrated pose set (transparent WebP, all on the same 457 × 457 frame,
+ * Okan Foods mascot: illustrated pose set (transparent WebP, all on the same 457 × 457 frame,
  * feet on the bottom edge, so poses swap without shifting).
  */
 import type { Frame } from "./actions";

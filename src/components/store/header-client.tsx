@@ -87,7 +87,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
       >
         <div className="container-x flex h-[4.25rem] items-center justify-between gap-6 lg:h-[5rem]">
           {/* Logo (left) */}
-          <Link href="/" aria-label="Okan Mantı — naar de homepage" className="block flex-none">
+          <Link href="/" aria-label="Okan Foods — naar de homepage" className="block flex-none">
             <Logo variant="white" className="h-8 w-auto sm:h-9 lg:h-11" priority />
           </Link>
 

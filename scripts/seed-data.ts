@@ -18,7 +18,7 @@ export const categoriesSeed = [
     isActive: true,
     seoTitle: "Turkse mantı bestellen — Kayseri mantısı & hingel",
     seoDescription:
-      "Bestel Turkse mantı online: Kayseri mantısı met rundergehakt en patatesli hingel met aardappelvulling. Diepvriesvers van Okan Mantı.",
+      "Bestel Turkse mantı online: Kayseri mantısı met rundergehakt en patatesli hingel met aardappelvulling. Diepvriesvers van Okan Foods.",
   },
   // Prepared for the future but NOT published: inactive until real products exist.
   {
@@ -77,7 +77,7 @@ Mantı is veel werk om te maken, maar minstens zo lekker. Afhankelijk van de soo
     tags: ["mantı", "manti", "kayseri", "rundvlees", "gehakt", "diepvries", "turkse mantı"],
     seoTitle: "Kayseri mantısı bestellen — Turkse mantı met rundergehakt",
     seoDescription:
-      "Bestel authentieke Kayseri mantısı van Okan Mantı: diepvriesverse Turkse mantı met gekruid rundergehakt en ui. Klaar in ongeveer 10 minuten.",
+      "Bestel authentieke Kayseri mantısı van Okan Foods: diepvriesverse Turkse mantı met gekruid rundergehakt en ui. Klaar in ongeveer 10 minuten.",
     adminNotes: `TE CONTROLEREN DOOR BEHEERDER:
 - Prijs ontbreekt (product is niet bestelbaar tot er een prijs is ingevuld).
 - Gewicht/verpakkingsgrootte: de verpakkingsafbeelding toont "Inhoud 750 g", terwijl de bereidingswijze op de oude website over 800 g spreekt. Vul het juiste gewicht in.
@@ -123,7 +123,7 @@ De gekookte hingel wordt geserveerd met hete boter en tomatensaus. Vooral met ee
     tags: ["hingel", "patatesli hingel", "aardappel", "mantı", "manti", "diepvries", "vleesloos"],
     seoTitle: "Patatesli hingel bestellen — Turkse hingel met aardappel",
     seoDescription:
-      "Bestel patatesli hingel van Okan Mantı: diepvriesverse hingel gevuld met aardappel en ui. Klaar in ongeveer 8 minuten.",
+      "Bestel patatesli hingel van Okan Foods: diepvriesverse hingel gevuld met aardappel en ui. Klaar in ongeveer 8 minuten.",
     adminNotes: `TE CONTROLEREN DOOR BEHEERDER:
 - Prijs ontbreekt (product is niet bestelbaar tot er een prijs is ingevuld).
 - Gewicht/verpakkingsgrootte: de verpakkingsafbeelding toont "Inhoud 700 g", terwijl de bereidingswijze op de oude website over 1000 g spreekt. Vul het juiste gewicht in.
@@ -143,13 +143,13 @@ ${HINGEL_SOURCE_TR}`,
 ];
 
 const DRAFT_NOTICE =
-  "> Concepttekst: deze pagina moet door Okan Mantı worden gecontroleerd en aangevuld voordat de webshop live gaat.";
+  "> Concepttekst: deze pagina moet door Okan Foods worden gecontroleerd en aangevuld voordat de webshop live gaat.";
 
 export const pagesSeed = [
   {
     slug: "over-ons",
-    title: "Over Okan Mantı",
-    intro: "Ek işimiz değil, tek işimiz mantı. Mantı is niet ons bijbaantje, het is ons enige vak.",
+    title: "Over Okan Foods",
+    intro: "Türkiye'nin lezzetleri, sofranıza: de smaken van Turkije, aan jouw tafel.",
     isDraft: false,
     body: `## Sinds 2002
 
@@ -161,7 +161,7 @@ Om mantı, het onmisbare gerecht uit de traditionele Turkse keuken, te producere
 
 ## De smaak die je kent
 
-De smaken waarmee we zijn opgegroeid, proef je aan iedere tafel. "Dit is 'm precies": de smaak die je herkent, is de smaak die je kent. Okan Mantı nodigt je elke dag, onder alle omstandigheden, uit aan de tafel van je moeder.
+De smaken waarmee we zijn opgegroeid, proef je aan iedere tafel. "Dit is 'm precies": de smaak die je herkent, is de smaak die je kent. Okan Foods nodigt je elke dag, onder alle omstandigheden, uit aan de tafel van je moeder.
 
 ## Helal
 
@@ -170,8 +170,8 @@ Ons vlees betrekken we van dieren die we zelf laten slachten. Sinds onze opricht
 ## Mantı: een universele smaak
 
 Op het uitgestrekte gebied waar de Zijderoute van China naar Anatolië loopt, worden meer dan 100 soorten mantı gemaakt. Mantı wordt in 12 landen op verschillende manieren gegeten en is uitgegroeid tot een universele smaak.`,
-    seoTitle: "Over ons — Okan Mantı, Turkse mantı sinds 2002",
-    seoDescription: "Okan Mantı maakt sinds 2002 traditionele Turkse mantı, geïnspireerd door het recept van onze moeders. Helal en met aandacht voor hygiëne.",
+    seoTitle: "Over ons — Okan Foods, Turkse specialiteiten sinds 2002",
+    seoDescription: "Okan Foods maakt sinds 2002 traditionele Turkse mantı, geïnspireerd door het recept van onze moeders. Helal en met aandacht voor hygiëne.",
   },
   {
     slug: "veelgestelde-vragen",
@@ -219,7 +219,7 @@ De verzendkosten worden bij het afrekenen berekend en getoond voordat je betaalt
 
 ## Levertijd
 
-[In te vullen door Okan Mantı: alleen geverifieerde levertijden vermelden.]`,
+[In te vullen door Okan Foods: alleen geverifieerde levertijden vermelden.]`,
   },
   {
     slug: "retourneren",
@@ -243,13 +243,13 @@ Terugbetalingen verlopen via de oorspronkelijke betaalmethode.`,
   {
     slug: "privacy",
     title: "Privacybeleid",
-    intro: "Hoe Okan Mantı omgaat met je persoonsgegevens.",
+    intro: "Hoe Okan Foods omgaat met je persoonsgegevens.",
     isDraft: true,
     body: `${DRAFT_NOTICE}
 
 ## Wie zijn wij?
 
-Okan Mantı, Amsterdam. E-mail: info@okanmanti.nl. [KvK-nummer en vestigingsadres in te vullen.]
+Okan Foods, Amsterdam. E-mail: info@okanmanti.nl. [KvK-nummer en vestigingsadres in te vullen.]
 
 ## Welke gegevens verwerken we?
 
@@ -296,13 +296,13 @@ Je kunt je keuze altijd aanpassen via de link "Cookie-instellingen" onderaan elk
   {
     slug: "algemene-voorwaarden",
     title: "Algemene voorwaarden",
-    intro: "De voorwaarden die gelden voor bestellingen bij Okan Mantı.",
+    intro: "De voorwaarden die gelden voor bestellingen bij Okan Foods.",
     isDraft: true,
     body: `${DRAFT_NOTICE}
 
 ## Artikel 1 — Identiteit
 
-Okan Mantı, Amsterdam. E-mail: info@okanmanti.nl. Telefoon: +31 6 41717461. [KvK-nummer, btw-nummer en vestigingsadres in te vullen.]
+Okan Foods, Amsterdam. E-mail: info@okanmanti.nl. Telefoon: +31 6 41717461. [KvK-nummer, btw-nummer en vestigingsadres in te vullen.]
 
 ## Artikel 2 — Toepasselijkheid
 

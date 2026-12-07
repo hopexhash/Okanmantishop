@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "../src/db/schema";
@@ -48,6 +48,34 @@ if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
       firstName: "Beheerder",
     });
     console.log(`+ admin ${process.env.ADMIN_EMAIL}`);
+  }
+}
+
+
+// One-time rebrand "Okan Mantı" → "Okan Foods" for databases created before the rename.
+// Guarded by a marker row, so later admin edits are never touched again.
+{
+  const MARK = "_migration_okan_foods";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const OLD_SLOGANS = ["Ek işimiz değil, tek işimiz mantı. Mantı is niet ons bijbaantje, het is ons enige vak.", "Ek işimiz değil, tek işimiz MANTI", "Ek işimiz değil, tek işimiz mantı"];
+    const NEW_SLOGAN = "Türkiye'nin lezzetleri, sofranıza";
+    const fix = (col: unknown) => {
+      let e = sql`replace(${col}, 'Okan Mantı', 'Okan Foods')`;
+      for (const o of OLD_SLOGANS) e = sql`replace(${e}, ${o}, ${NEW_SLOGAN})`;
+      e = sql`replace(${e}, 'Okan Foods, Turkse mantı sinds 2002', 'Okan Foods, Turkse specialiteiten sinds 2002')`;
+      return e;
+    };
+    const P = schema.contentPages;
+    await db.update(P).set({ title: fix(P.title), intro: fix(P.intro), body: fix(P.body), seoTitle: fix(P.seoTitle), seoDescription: fix(P.seoDescription) } as never);
+    const PR = schema.products;
+    await db.update(PR).set({ shortDescription: fix(PR.shortDescription), description: fix(PR.description), seoTitle: fix(PR.seoTitle), seoDescription: fix(PR.seoDescription) } as never);
+    const C = schema.categories;
+    await db.update(C).set({ description: fix(C.description), seoTitle: fix(C.seoTitle), seoDescription: fix(C.seoDescription) } as never);
+    const S = schema.settings;
+    await db.update(S).set({ value: sql`(${fix(sql`${S.value}::text`)})::jsonb` } as never);
+    await db.insert(S).values({ key: MARK, value: { at: new Date().toISOString() } });
+    console.log("✓ Rebranded stored content to Okan Foods");
   }
 }
 

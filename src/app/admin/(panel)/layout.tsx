@@ -4,7 +4,7 @@ import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/shell";
 
-export const metadata: Metadata = { title: { default: "Beheer", template: "%s · Beheer Okan Mantı" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { default: "Beheer", template: "%s · Beheer Okan Foods" }, robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

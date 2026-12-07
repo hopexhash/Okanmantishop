@@ -39,7 +39,7 @@ export const CONTENT_SECTIONS: SectionSpec[] = [
       { key: "showBestsellers", label: "Bestsellers tonen", type: "bool" },
       { key: "showStory", label: "Verhaal tonen", type: "bool" },
       { key: "showFeatured", label: "Uitgelicht product tonen", type: "bool" },
-      { key: "showWhy", label: "Waarom Okan Mantı tonen", type: "bool" },
+      { key: "showWhy", label: "Waarom Okan Foods tonen", type: "bool" },
       { key: "showPromo", label: "Promotiebanner tonen", type: "bool" },
       { key: "showNewsletter", label: "Nieuwsbrief tonen", type: "bool" },
       { key: "storyEyebrow", label: "Verhaal – bovenregel", type: "text" },

@@ -17,7 +17,7 @@ export function ContentPageView({
     <article className="container-x pb-10 pt-8">
       <Breadcrumbs items={[{ name: page.title, path: `/${page.slug}` }]} />
       <header className="mx-auto mb-12 mt-10 max-w-3xl text-center">
-        <p className="eyebrow">Okan Mantı</p>
+        <p className="eyebrow">Okan Foods</p>
         <h1 className="display-lg mt-4 text-balance">{page.title}</h1>
         {page.intro && <p className="mx-auto mt-5 max-w-2xl font-display text-xl italic text-ink-soft">{page.intro}</p>}
         <span className="mx-auto mt-8 block h-[1.5px] w-12 bg-red" aria-hidden />
@@ -25,7 +25,7 @@ export function ContentPageView({
       {page.isDraft && (
         <div role="note" className="mx-auto mb-10 flex max-w-3xl gap-3 border-l-2 border-red bg-ivory p-5 text-sm">
           <IconInfo size={20} className="flex-none text-red" />
-          <p><strong>Concept — wordt nog gecontroleerd.</strong> Deze tekst is een concept en moet door Okan Mantı worden geverifieerd voordat er rechten aan kunnen worden ontleend.</p>
+          <p><strong>Concept — wordt nog gecontroleerd.</strong> Deze tekst is een concept en moet door Okan Foods worden geverifieerd voordat er rechten aan kunnen worden ontleend.</p>
         </div>
       )}
       <div className={`mx-auto ${aside ? "grid max-w-6xl gap-14 lg:grid-cols-12" : wide ? "max-w-5xl" : "max-w-3xl"}`}>

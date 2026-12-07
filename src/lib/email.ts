@@ -57,11 +57,11 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 async function layout(title: string, bodyHtml: string) {
   const s = await getSettings();
-  const logo = `${appUrl()}/brand/okan-manti-logo.svg`;
+  const logo = `${appUrl()}/brand/okan-foods-logo.svg`;
   return `<!doctype html><html lang="nl"><body style="margin:0;background:#F4EFE6;font-family:Helvetica,Arial,sans-serif;color:#1D1B1A">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FBF9F5;border-radius:4px">
-<tr><td style="padding:32px 40px 8px"><img src="${logo}" alt="Okan Mantı" width="160" style="display:block;height:auto"></td></tr>
+<tr><td style="padding:32px 40px 8px"><img src="${logo}" alt="Okan Foods" width="160" style="display:block;height:auto"></td></tr>
 <tr><td style="padding:8px 40px 0"><div style="height:2px;background:#BD1E2C;width:48px"></div></td></tr>
 <tr><td style="padding:24px 40px 8px"><h1 style="margin:0;font-family:Georgia,serif;font-weight:500;font-size:26px">${esc(title)}</h1></td></tr>
 <tr><td style="padding:8px 40px 32px;font-size:15px;line-height:1.6">${bodyHtml}</td></tr>

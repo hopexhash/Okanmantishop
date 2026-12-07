@@ -7,7 +7,7 @@ import { ContentPageView } from "@/components/store/content-page";
 
 export const metadata: Metadata = {
   title: "Allergeneninformatie",
-  description: "Ingrediënten en allergenen van alle producten van Okan Mantı op één overzichtelijke pagina.",
+  description: "Ingrediënten en allergenen van alle producten van Okan Foods op één overzichtelijke pagina.",
   alternates: { canonical: "/allergenen" },
 };
 

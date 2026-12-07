@@ -69,7 +69,7 @@ export function CartDrawer() {
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <OkanMascot pose="rest" size="9rem" interactive label="Okan doet een dutje. Tik om hem wakker te maken" className="mb-6" />
             <p className="font-display text-3xl">Je winkelwagen is leeg</p>
-            <p className="mt-2 text-stone">Ontdek onze mantı en vind je nieuwe favoriet.</p>
+            <p className="mt-2 text-stone">Ontdek onze Turkse specialiteiten en vind je nieuwe favoriet.</p>
             <Link href="/winkel" className="btn btn-primary mt-8">Ontdek onze producten</Link>
           </div>
         ) : (
