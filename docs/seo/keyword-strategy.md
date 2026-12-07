@@ -1,4 +1,4 @@
-# Keyword strategy – Okan Foods (okanmanti.nl)
+# Keyword strategy – Okan Foods (www.okanfoods.nl)
 
 Status: December 2026, written before launch. Owner: marketing / site owner.
 
@@ -25,7 +25,7 @@ Status: December 2026, written before launch. Owner: marketing / site owner.
    - Set **Location**: Netherlands (and separately Belgium); **Language**: Dutch for NL clusters, English for the
      EN cluster, Turkish for the TR cluster (the Turkish diaspora often searches in Turkish from NL/BE IPs).
    - Export to CSV; copy "Avg. monthly searches", "Competition" and "Top of page bid" into the tables below.
-2. **Google Search Console** (after launch; verify `https://www.okanmanti.nl` as a *Domain* property):
+2. **Google Search Console** (after launch; verify `https://www.okanfoods.nl` as a *Domain* property):
    Performance → Search results → filter *Query contains* "manti" / "mantı" / "hingel" / "turkse"; add the
    *Page* dimension to see which URL ranks for which query (this is also your cannibalisation check).
    Compare 28 days vs. previous period monthly. Queries with many impressions but position 8–20 are the

@@ -5,7 +5,7 @@ const ns: Namespace = {
   nl: {
     title: "Cookies & privacy",
     intro: "We gebruiken noodzakelijke cookies om de webshop te laten werken. Met jouw toestemming gebruiken we ook analytische cookies om de site te verbeteren.",
-    moreInfo: "Meer informatie",
+    moreInfo: "Meer over cookies",
     necessary: "Noodzakelijk",
     necessaryDesc: "Inloggen, winkelwagen en je cookievoorkeur. Altijd actief.",
     analytics: "Analytisch",
@@ -21,7 +21,7 @@ const ns: Namespace = {
   en: {
     title: "Cookies & privacy",
     intro: "We use essential cookies to keep the shop running. With your permission, we also use analytics cookies to help us improve the site.",
-    moreInfo: "More information",
+    moreInfo: "More about cookies",
     necessary: "Essential",
     necessaryDesc: "Logging in, your basket and your cookie preferences. Always on.",
     analytics: "Analytics",
@@ -37,7 +37,7 @@ const ns: Namespace = {
   tr: {
     title: "Çerezler ve gizlilik",
     intro: "Online mağazamızın çalışması için zorunlu çerezler kullanıyoruz. İzin vermeniz hâlinde, sitemizi geliştirmek için analitik çerezler de kullanırız.",
-    moreInfo: "Daha fazla bilgi",
+    moreInfo: "Çerezler hakkında daha fazla bilgi",
     necessary: "Zorunlu",
     necessaryDesc: "Giriş, sepet ve çerez tercihleriniz. Her zaman etkin.",
     analytics: "Analitik",

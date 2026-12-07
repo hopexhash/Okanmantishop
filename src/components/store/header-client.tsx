@@ -79,7 +79,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
     closeTimer.current = setTimeout(() => setMega(false), 140);
   };
 
-  const navLink = "relative py-2 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-opacity hover:opacity-75";
+  const navLink = "relative whitespace-nowrap py-2 text-[0.8rem] font-semibold uppercase tracking-[0.1em] xl:tracking-[0.14em] transition-opacity hover:opacity-75";
   const activeBar = (on: boolean) => (
     <span aria-hidden className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-white transition-all duration-300 ${on ? "w-full" : "w-0"}`} />
   );
@@ -115,7 +115,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
 
           {/* Desktop navigation (centre) */}
           <div className="hidden flex-1 items-center justify-center lg:flex">
-            <nav aria-label={t("nav.mainMenu")} className="hidden items-center gap-7 lg:flex">
+            <nav aria-label={t("nav.mainMenu")} className="hidden items-center gap-4 lg:flex xl:gap-7">
               <Link href="/" className={navLink} aria-current={isActive("/") ? "page" : undefined}>
                 {t("nav.home")}{activeBar(pathname === "/")}
               </Link>
@@ -249,7 +249,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
       </header>
 
       {/* Mobile navigation */}
-      <div className={`fixed inset-0 z-50 lg:hidden ${mobile ? "" : "pointer-events-none"}`} aria-hidden={!mobile}>
+      <div className={`fixed inset-0 z-50 lg:hidden ${mobile ? "" : "pointer-events-none"}`} aria-hidden={!mobile} inert={!mobile}>
         <div className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${mobile ? "opacity-100" : "opacity-0"}`} onClick={() => setMobile(false)} />
         <div
           id="mobile-nav"

@@ -46,7 +46,7 @@ export function LocaleSwitcher({ tone = "light", className = "" }: { tone?: "lig
             title={LOCALE_LABELS[l].name}
             onClick={() => choose(l)}
             className={`rounded-sm px-0.5 py-1 transition-colors min-[380px]:px-1 sm:px-1.5 ${
-              tone === "light" ? (on ? "bg-white text-red" : "text-white/80 hover:text-white") : on ? "bg-ink text-white" : "text-stone hover:text-ink"
+              tone === "light" ? (on ? "bg-white text-red" : "text-white hover:opacity-75") : on ? "bg-ink text-white" : "text-stone hover:text-ink"
             }`}
           >
             {LOCALE_LABELS[l].short}

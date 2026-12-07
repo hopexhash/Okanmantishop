@@ -50,7 +50,7 @@ export function CartDrawer() {
   const hasFrozen = quote?.lines.some((l) => l.temperature === "frozen");
 
   return (
-    <div className={`fixed inset-0 z-[55] ${drawerOpen ? "" : "pointer-events-none"}`} aria-hidden={!drawerOpen}>
+    <div className={`fixed inset-0 z-[55] ${drawerOpen ? "" : "pointer-events-none"}`} aria-hidden={!drawerOpen} inert={!drawerOpen}>
       <div className={`absolute inset-0 bg-ink/40 transition-opacity duration-300 ${drawerOpen ? "opacity-100" : "opacity-0"}`} onClick={() => setDrawerOpen(false)} />
       <aside
         ref={panelRef}

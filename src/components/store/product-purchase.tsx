@@ -134,7 +134,7 @@ export function ProductPurchase({
       <WishlistButton productId={product.id} name={product.name} variant="full" className="mt-3 w-full" />
 
       {/* Mobile sticky add-to-cart */}
-      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-md transition-transform duration-300 lg:hidden ${showSticky ? "translate-y-0" : "translate-y-full"}`} style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }} aria-hidden={!showSticky}>
+      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-md transition-transform duration-300 lg:hidden ${showSticky ? "translate-y-0" : "translate-y-full"}`} style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }} aria-hidden={!showSticky} inert={!showSticky}>
         <div className="flex items-center gap-3">
           {product.image && (
             <span className="relative h-12 w-10 flex-none overflow-hidden rounded-sm bg-ivory">

@@ -191,7 +191,7 @@ export function ListingControls({
       </div>
 
       {/* mobile filter sheet */}
-      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+      <div className={`fixed inset-0 z-[60] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
         <div className={`absolute inset-0 bg-ink/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpen(false)} />
         <div role="dialog" aria-modal="true" aria-label={t("shop.filters")} className={`absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-paper p-6 pb-28 transition-transform duration-[450ms] ease-[var(--ease-out-soft)] ${open ? "translate-y-0" : "translate-y-full"}`}>
           <div className="mb-6 flex items-center justify-between">

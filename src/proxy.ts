@@ -17,6 +17,12 @@ const UNLOCALIZED = /^\/(api|admin|media|_next|binnenkort|robots\.txt|sitemap\.x
 export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
+  // HTTPS only on real domains (the hosting edge reports the original scheme).
+  const host = req.headers.get("host") ?? "";
+  if (req.headers.get("x-forwarded-proto") === "http" && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) {
+    return NextResponse.redirect(`https://${host}${pathname}${search}`, 308);
+  }
+
   // /nl/... is the root
   if (/^\/nl(\/|$)/.test(pathname)) {
     const url = req.nextUrl.clone();

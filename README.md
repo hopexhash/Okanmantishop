@@ -1,6 +1,6 @@
 # Okan Mantı: webshop
 
-A complete e-commerce platform for **Okan Foods** (formerly Okan Mantı; Turkish food since 2019), built to replace www.okanmanti.nl.
+A complete e-commerce platform for **Okan Foods** (formerly Okan Mantı; Turkish food since 2019), built to replace www.okanfoods.nl.
 Storefront in Dutch, English and Turkish, a full admin area, Mollie payments with verified webhooks, and transactional e-mail.
 
 > **Status:** technically complete and tested. Before launch, the business owner must fill in the data in
@@ -75,14 +75,14 @@ The app is a standard Node.js server (Node ≥ 20) and needs a PostgreSQL databa
 3. Build and migrate:
    ```bash
    npm ci && npm run build && npm run db:migrate && npm run db:seed
-   npm run admin:create -- owner@okanmanti.nl "strong-password"
+   npm run admin:create -- owner@okanfoods.nl "strong-password"
    npm start                        # listens on $PORT (default 3000)
    ```
-4. Point the domain (www.okanmanti.nl) at it with HTTPS. Set `APP_URL=https://www.okanmanti.nl`.
-5. Mollie: no extra configuration needed. Every payment carries the webhook URL `https://www.okanmanti.nl/api/webhooks/mollie`.
+4. Point the domain (www.okanfoods.nl) at it with HTTPS. Set `APP_URL=https://www.okanfoods.nl`.
+5. Mollie: no extra configuration needed. Every payment carries the webhook URL `https://www.okanfoods.nl/api/webhooks/mollie`.
    Enable the desired payment methods (iDEAL, Bancontact, cards) in the Mollie dashboard.
 6. Cron (optional, for abandoned-cart reminders): call this every hour:
-   `curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://www.okanmanti.nl/api/cron/abandoned-carts`
+   `curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://www.okanfoods.nl/api/cron/abandoned-carts`
 7. Make sure `UPLOAD_DIR` points to persistent storage. On serverless platforms without a persistent disk, use a host with a volume.
 
 Serverless (e.g. Vercel) works for the storefront, but image uploads need a persistent disk; a Node host with a volume
@@ -116,14 +116,19 @@ track & trace, refunds, CSV) · customers · reviews (moderation) · discount co
 pages (Markdown) · newsletter (CSV export, GDPR consent log) · contact messages · shipping (zones, postcodes, methods,
 free-shipping threshold, minimum order value, frozen/chilled) · settings · e-mail log · admin users.
 
-## Languages (NL / EN / TR)
+## Languages (NL / EN / TR) & SEO
 
-Dutch is the base language; visitors switch to English or Turkish in the header (cookie `om_locale`, no URL change).
+Dutch lives at the root, English under `/en/…` and Turkish under `/tr/…`, with translated paths
+(`/producten` → `/en/products` → `/tr/urunler`), self-canonicals and hreflang. `src/proxy.ts` rewrites the prefixed
+URLs to the (Dutch) app routes; use `import Link from "@/i18n/link"` with Dutch paths and it localizes them.
 
-- Interface texts: `src/i18n/dict/*.ts` (one file per area, `nl` / `en` / `tr`). Server: `await getT()`; client: `useT()`.
+- Interface texts: `src/i18n/dict/*.ts` (`nl` / `en` / `tr`). Server: `await getT()`; client: `useT()`.
 - Products, categories and pages: the **English / Türkçe** card in each admin editor. Empty fields fall back to Dutch.
-- Homepage & website texts: the language tabs on **Admin → Homepage & website**. Images, links and toggles are shared.
-- E-mails, the admin area and URLs stay Dutch.
+- Homepage & website texts: the language tabs on **Admin → Homepage & website**.
+- Blog articles: `src/content/blog/` (one file per article, all three languages, own slug per language).
+- SEO audit, test results and owner to-dos: [`docs/seo/SEO-AUDIT.md`](docs/seo/SEO-AUDIT.md); keywords:
+  [`docs/seo/keyword-strategy.md`](docs/seo/keyword-strategy.md).
+- E-mails and the admin area stay Dutch.
 
 ## Brand mascot ("Okan")
 

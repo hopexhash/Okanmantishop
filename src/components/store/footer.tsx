@@ -11,7 +11,7 @@ import { getT } from "@/i18n/server";
 export async function Footer() {
   const [s, cats, t] = await Promise.all([getSettings(), getNavCategories(), getT()]);
   const b = s.business;
-  const col = "space-y-3 text-[0.92rem] text-white/85";
+  const col = "space-y-3 text-[0.92rem] text-white/95";
   const head = "mb-5 text-[0.7rem] font-bold uppercase tracking-[0.24em] text-white";
   const a = "link-underline hover:text-white";
   return (
@@ -21,7 +21,7 @@ export async function Footer() {
         <div className="grid gap-12 border-b border-white/20 py-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo variant="white" className="mb-6 h-12 w-auto" />
-            <p className="max-w-md text-white/85">{s.footer.description}</p>
+            <p className="max-w-md text-white/95">{s.footer.description}</p>
             <p className="mt-6 font-display text-2xl italic text-white">“{s.footer.slogan}”</p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
               {s.social.instagram && (
@@ -39,8 +39,7 @@ export async function Footer() {
                   href={`https://wa.me/${s.social.whatsapp.replace(/\D/g, "").replace(/^00/, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t("footer.whatsappLabel")}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04] hover:bg-[#1ebe5b]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-[#06351b] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04] hover:bg-[#1ebe5b]"
                 >
                   <IconWhatsApp size={20} /> {t("footer.whatsappCta")}
                 </a>
@@ -49,7 +48,7 @@ export async function Footer() {
             <Image src="/brand/helal-badge.webp" alt="Helal · حلال · Halal" width={800} height={800} sizes="(min-width: 640px) 13rem, 11rem" className="mt-10 h-44 w-44 sm:h-52 sm:w-52" />
           </div>
           <div className="lg:col-span-7">
-            <p className="eyebrow mb-3 text-white/80!">{t("footer.newsletterEyebrow")}</p>
+            <p className="eyebrow mb-3 text-white/95!">{t("footer.newsletterEyebrow")}</p>
             <p className="mb-6 max-w-xl font-display text-3xl leading-tight sm:text-4xl">{t("footer.newsletterTitle")}</p>
             <div className="max-w-xl">
               <NewsletterForm consentText={s.newsletter.consentText} source="footer" tone="dark" />
@@ -104,7 +103,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/20 py-7 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/20 py-7 text-xs text-white/95 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {b.legalName || b.name}. {t("footer.rightsReserved")}{b.kvk ? ` · ${t("footer.kvk", { n: b.kvk })}` : ""}{b.vatNumber ? ` · ${t("footer.vat", { n: b.vatNumber })}` : ""}</p>
           <p>{t("footer.pricesInclVat")}</p>
         </div>

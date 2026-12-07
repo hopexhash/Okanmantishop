@@ -41,13 +41,13 @@ export function NewsletterForm({ consentText, source = "website", tone = "light"
           placeholder={t("newsletter.emailPlaceholder")}
           aria-invalid={!!state?.errors?.email}
           aria-describedby={state?.errors?.email ? `${id}-err` : undefined}
-          className={`min-w-0 flex-1 bg-transparent py-3 text-lg outline-none ${dark ? "placeholder:text-white/75" : "placeholder:text-stone"}`}
+          className={`min-w-0 flex-1 bg-transparent py-3 text-lg outline-none ${dark ? "placeholder:text-white/95" : "placeholder:text-stone"}`}
         />
-        <button type="submit" disabled={pending} className={`inline-flex items-center gap-2 pl-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors ${dark ? "hover:text-white/70" : "text-red hover:text-ink"}`}>
+        <button type="submit" disabled={pending} className={`inline-flex items-center gap-2 pl-4 text-xs font-bold uppercase tracking-[0.16em] transition-colors ${dark ? "hover:text-white/95" : "text-red hover:text-ink"}`}>
           {pending ? t("newsletter.busy") : t("newsletter.subscribe")} <IconArrow size={16} />
         </button>
       </div>
-      <label className={`mt-4 flex items-start gap-3 text-[0.82rem] leading-relaxed ${dark ? "text-white/80" : "text-stone"}`}>
+      <label className={`mt-4 flex items-start gap-3 text-[0.82rem] leading-relaxed ${dark ? "text-white/95" : "text-stone"}`}>
         <input type="checkbox" name="consent" className={`checkbox ${dark ? "accent-white" : ""}`} required aria-invalid={!!state?.errors?.consent} />
         <span>
           {consentText} {t("newsletter.readOur")}<Link href="/privacy" className="underline underline-offset-2">{t("newsletter.privacyPolicy")}</Link>{t("newsletter.readOurAfter")}
