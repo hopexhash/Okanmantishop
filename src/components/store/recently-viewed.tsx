@@ -5,10 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/money";
 import { useShop } from "./shop-state";
+import { useT } from "@/i18n/client";
 
 type Item = { id: number; slug: string; name: string; image: string | null; price: number | null };
 
-export function RecentlyViewed({ excludeId, title = "Onlangs bekeken" }: { excludeId?: number; title?: string }) {
+export function RecentlyViewed({ excludeId, title: titleProp }: { excludeId?: number; title?: string }) {
+  const t = useT();
+  const title = titleProp ?? t("pages.recentlyViewed");
   const { recentlyViewed, ready } = useShop();
   const [items, setItems] = useState<Item[]>([]);
   const ids = recentlyViewed.filter((id) => id !== excludeId).slice(0, 6);
@@ -32,7 +35,7 @@ export function RecentlyViewed({ excludeId, title = "Onlangs bekeken" }: { exclu
                 {p.image && <Image quality={85} src={p.image} alt={p.name} fill sizes="192px" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />}
               </span>
               <span className="block font-display text-lg leading-tight group-hover:text-red">{p.name}</span>
-              <span className="text-sm text-stone">{p.price != null ? formatPrice(p.price) : "Prijs volgt"}</span>
+              <span className="text-sm text-stone">{p.price != null ? formatPrice(p.price) : t("common.priceTba")}</span>
             </Link>
           </li>
         ))}

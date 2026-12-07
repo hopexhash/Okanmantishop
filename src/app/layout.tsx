@@ -32,7 +32,7 @@ const manrope = localFont({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [s, h] = await Promise.all([getSettings(), headers()]);
+  const [s, h, locale] = await Promise.all([getSettings(), headers(), getLocale()]);
   const noindex = shouldNoindex(h.get("x-forwarded-host") ?? h.get("host"));
   return {
     ...(noindex ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } } : {}),
@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: s.business.name,
     openGraph: {
       type: "website",
-      locale: "nl_NL",
+      locale: ({ nl: "nl_NL", en: "en_GB", tr: "tr_TR" } as const)[locale],
       siteName: s.business.name,
       images: s.seo.ogImage ? [{ url: s.seo.ogImage }] : undefined,
     },

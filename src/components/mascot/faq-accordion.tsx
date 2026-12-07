@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { OkanMascot, type MascotHandle } from "./okan-mascot";
+import { useT } from "@/i18n/client";
 
 /**
  * FAQ: accordion items; the mascot beside the introduction reacts when a question opens and waves
  * goodbye when the visitor reaches the end of the list.
  */
 export function FaqAccordion({ items }: { items: { title: string; html: string }[] }) {
+  const t = useT();
   const m = useRef<MascotHandle>(null);
   const bye = useRef<MascotHandle>(null);
   const reacts = ["ok", "jump", "look", "ok"] as const;
@@ -38,12 +40,12 @@ export function FaqAccordion({ items }: { items: { title: string; html: string }
         ))}
       </div>
       <aside className="order-first flex items-end justify-center lg:order-none lg:sticky lg:top-32 lg:block lg:self-start">
-        <OkanMascot ref={m} size="clamp(8rem, 14vw, 14rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble="Vraag maar!" bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
+        <OkanMascot ref={m} size="clamp(8rem, 14vw, 14rem)" hiddenUntilIntro intro={["enter", "wave"]} bubble={t("mascot.askAway")} bubbleSide="left" ambient={["look", "ok"]} ambientEvery={[12000, 20000]} interactive />
       </aside>
       <div className="flex items-center gap-4 lg:col-span-2">
         <OkanMascot ref={bye} size="6rem" hiddenUntilIntro intro={["enter", "wave"]} interactive />
         <p className="text-stone">
-          Staat je vraag er niet bij? <a href="/contact" className="link-red font-semibold">Neem contact met ons op</a>, we helpen je graag.
+          {t("mascot.faqMissingBefore")} <a href="/contact" className="link-red font-semibold">{t("mascot.faqContactLink")}</a>{t("mascot.faqMissingAfter")}
         </p>
       </div>
     </div>

@@ -144,6 +144,7 @@ async function startApp(): Promise<ChildProcess> {
       MOLLIE_API_KEY: "test_e2emockkey0000000000000000",
       MOLLIE_API_BASE: `${MOCK}/v2`,
       DISABLE_RATE_LIMIT: "1",
+      SITE_PASSWORD: "",
       SMTP_HOST: "",
       UPLOAD_DIR: "/tmp/okanmanti-e2e-uploads",
     },

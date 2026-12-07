@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { OkanMascot, prefersReducedMotion, type MascotHandle, type OkanMascotProps } from "./okan-mascot";
 import { SEAT_LINE } from "./rig";
+import { useT } from "@/i18n/client";
 
 export const HOP_MS = 820;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -127,6 +128,7 @@ export function HeroMascot({ headlineId, size = "clamp(6.5rem, 24vw, 11rem)" }: 
  * the edge). Pops up, looks around, waves, ducks away — once; tap to bring it back.
  */
 export function PeekMascot({ size = "6rem", className = "", flip }: { size?: string; className?: string; flip?: boolean }) {
+  const t = useT();
   const m = useRef<MascotHandle>(null);
   const [hidden, setHidden] = useState(false);
   const run = async () => {
@@ -143,7 +145,7 @@ export function PeekMascot({ size = "6rem", className = "", flip }: { size?: str
         <OkanMascot ref={m} size={size} flip={flip} hiddenUntilIntro intro={["peekIn", "look", "wave"]} onIntroDone={() => sleep(700).then(() => m.current?.play("peekOut").then(() => setHidden(true)))} />
       </div>
       {hidden && (
-        <button type="button" onClick={run} className="absolute inset-x-0 bottom-0 h-1/3" aria-label="Laat Okan nog eens kijken" />
+        <button type="button" onClick={run} className="absolute inset-x-0 bottom-0 h-1/3" aria-label={t("mascot.peekAgain")} />
       )}
     </div>
   );

@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { ResetForm } from "@/components/store/account-forms";
 import { AuthShell } from "../../auth-shell";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Nieuw wachtwoord", robots: { index: false, follow: false }, referrer: "no-referrer" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("account.newPasswordMeta"), robots: { index: false, follow: false }, referrer: "no-referrer" };
+}
 
 export default async function ResetPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
+  const t = await getT();
   return (
-    <AuthShell eyebrow="Mijn account" title="Nieuw wachtwoord instellen">
+    <AuthShell eyebrow={t("account.myAccount")} title={t("account.setNewPassword")}>
       <ResetForm token={token} />
     </AuthShell>
   );

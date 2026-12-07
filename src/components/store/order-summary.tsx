@@ -3,30 +3,32 @@
 import Image from "next/image";
 import type { Quote } from "@/lib/checkout";
 import { formatPrice } from "@/lib/money";
+import { useT } from "@/i18n/client";
 
 export function TotalsTable({ quote, loading, showShipping = true }: { quote: Quote | null; loading?: boolean; showShipping?: boolean }) {
+  const tr = useT();
   if (!quote) return <div className="skeleton h-40 rounded-sm" />;
   const t = quote.totals;
   const selected = quote.shippingOptions.find((o) => o.id === quote.selectedShippingId);
   return (
     <dl className={`space-y-2.5 text-sm transition-opacity ${loading ? "opacity-60" : ""}`}>
-      <div className="flex justify-between"><dt>Subtotaal</dt><dd>{formatPrice(t.subtotal)}</dd></div>
+      <div className="flex justify-between"><dt>{tr("cart.subtotal")}</dt><dd>{formatPrice(t.subtotal)}</dd></div>
       {t.discountTotal > 0 && (
-        <div className="flex justify-between text-red"><dt>Korting{quote.discount ? ` (${quote.discount.code})` : ""}</dt><dd>− {formatPrice(t.discountTotal)}</dd></div>
+        <div className="flex justify-between text-red"><dt>{tr("cart.discount")}{quote.discount ? ` (${quote.discount.code})` : ""}</dt><dd>− {formatPrice(t.discountTotal)}</dd></div>
       )}
-      {quote.discount?.freeShipping && <div className="flex justify-between text-red"><dt>Kortingscode {quote.discount.code}</dt><dd>Gratis verzending</dd></div>}
+      {quote.discount?.freeShipping && <div className="flex justify-between text-red"><dt>{tr("cart.discountCodeNamed", { code: quote.discount.code })}</dt><dd>{tr("cart.freeShipping")}</dd></div>}
       {showShipping && (
         <div className="flex justify-between">
-          <dt>Verzending{selected ? <span className="text-stone"> · {selected.name}</span> : null}</dt>
-          <dd>{selected ? (t.shippingTotal ? formatPrice(t.shippingTotal) : "Gratis") : <span className="text-stone">Bij afrekenen</span>}</dd>
+          <dt>{tr("cart.shipping")}{selected ? <span className="text-stone"> · {selected.name}</span> : null}</dt>
+          <dd>{selected ? (t.shippingTotal ? formatPrice(t.shippingTotal) : tr("cart.free")) : <span className="text-stone">{tr("cart.atCheckout")}</span>}</dd>
         </div>
       )}
       <div className="flex items-baseline justify-between border-t border-line pt-4">
-        <dt className="text-base font-bold">Totaal</dt>
+        <dt className="text-base font-bold">{tr("cart.total")}</dt>
         <dd className="font-display text-3xl">{formatPrice(t.total)}</dd>
       </div>
       {t.vatBreakdown.map((v) => (
-        <div key={v.rate} className="flex justify-between text-xs text-stone"><dt>Waarvan btw {v.rate}%</dt><dd>{formatPrice(v.amount)}</dd></div>
+        <div key={v.rate} className="flex justify-between text-xs text-stone"><dt>{tr("cart.vatIncluded", { rate: v.rate })}</dt><dd>{formatPrice(v.amount)}</dd></div>
       ))}
     </dl>
   );

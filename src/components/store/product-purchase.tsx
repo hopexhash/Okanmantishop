@@ -7,6 +7,7 @@ import { IconBag, IconCheck } from "../icons";
 import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { WishlistButton } from "./product-actions";
+import { useT } from "@/i18n/client";
 
 type Variant = { id: number; name: string; unitPrice: number | null; regularPrice: number | null; stock: number; };
 
@@ -26,6 +27,7 @@ export function ProductPurchase({
     variants: Variant[];
   };
 }) {
+  const t = useT();
   const { addToCart, trackViewed } = useShop();
   const [variantId, setVariantId] = useState<number | null>(product.variants[0]?.id ?? null);
   const [qty, setQty] = useState(1);
@@ -69,7 +71,7 @@ export function ProductPurchase({
     setTimeout(() => setAdded(false), 1800);
   };
 
-  const label = !purchasable ? (unit == null ? "Binnenkort beschikbaar" : "Tijdelijk uitverkocht") : added ? "Toegevoegd" : "In winkelwagen";
+  const label = !purchasable ? (unit == null ? t("product.comingSoon") : t("product.temporarilySoldOut")) : added ? t("product.added") : t("product.addToCart");
 
   return (
     <div>
@@ -81,14 +83,14 @@ export function ProductPurchase({
             {onSale && regular && <span className="badge badge-red">−{Math.round(((regular - unit) / regular) * 100)}%</span>}
           </>
         ) : (
-          <span className="font-display text-2xl text-stone">Prijs volgt binnenkort</span>
+          <span className="font-display text-2xl text-stone">{t("product.priceComingSoon")}</span>
         )}
       </div>
-      {unit != null && <p className="mt-1 text-xs text-stone">Inclusief btw · exclusief verzendkosten</p>}
+      {unit != null && <p className="mt-1 text-xs text-stone">{t("product.vatNote")}</p>}
 
       {product.variants.length > 0 && (
         <fieldset className="mt-7">
-          <legend className="mb-3 text-sm font-semibold">Verpakking</legend>
+          <legend className="mb-3 text-sm font-semibold">{t("product.packaging")}</legend>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((x) => (
               <label key={x.id} className={`cursor-pointer rounded-sm border px-4 py-2.5 text-sm font-semibold transition-colors ${x.id === variantId ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"} ${x.stock <= 0 && product.trackStock ? "opacity-50" : ""}`}>
@@ -103,7 +105,7 @@ export function ProductPurchase({
 
       <p className="mt-6 flex items-center gap-2 text-sm">
         <span className={`h-2 w-2 rounded-full ${inStock ? "bg-success" : "bg-stone"}`} aria-hidden />
-        {inStock ? (product.trackStock && stock <= 5 ? `Nog ${stock} op voorraad` : "Op voorraad") : "Tijdelijk uitverkocht"}
+        {inStock ? (product.trackStock && stock <= 5 ? t("product.stockLeft", { n: stock }) : t("product.inStock")) : t("product.temporarilySoldOut")}
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -124,10 +126,10 @@ export function ProductPurchase({
           )}
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-lg leading-tight">{product.name}</p>
-            <p className="text-sm text-stone">{unit != null ? formatPrice(unit) : "Prijs volgt"}</p>
+            <p className="text-sm text-stone">{unit != null ? formatPrice(unit) : t("product.priceComingShort")}</p>
           </div>
           <button type="button" onClick={add} disabled={!purchasable} tabIndex={showSticky ? 0 : -1} className="btn btn-primary btn-sm h-12">
-            {added ? <IconCheck size={16} /> : <IconBag size={16} />} {purchasable ? (added ? "Toegevoegd" : "Toevoegen") : "Niet beschikbaar"}
+            {added ? <IconCheck size={16} /> : <IconBag size={16} />} {purchasable ? (added ? t("product.added") : t("product.add")) : t("product.notAvailable")}
           </button>
         </div>
       </div>

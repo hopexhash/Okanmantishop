@@ -10,6 +10,7 @@ import { RecentlyViewed } from "@/components/store/recently-viewed";
 import { OkanMascot } from "@/components/mascot/okan-mascot";
 import { HomeFaqMascot } from "@/components/mascot/home-faq-mascot";
 import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
+import { getT } from "@/i18n/server";
 
 /**
  * Homepage: banner-led e-commerce layout (photo banners with overlaid text, scrolling shop tiles,
@@ -24,6 +25,7 @@ export default async function HomePage() {
     getFeatured(4),
     getContentPage("veelgestelde-vragen"),
   ]);
+  const t = await getT();
   const h = s.hero;
   const home = s.home;
   const products = bestsellers.length ? bestsellers : featured;
@@ -32,7 +34,7 @@ export default async function HomePage() {
   const tiles = [
     ...categories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name, image: c.image ?? products.find((p) => p.categorySlug === c.slug)?.hoverImage ?? null })),
     ...products.slice(0, 3).map((p) => ({ href: `/product/${p.slug}`, label: p.name, image: p.hoverImage ?? p.image })),
-    { href: "/winkel", label: "Alle producten", image: home.storyImage },
+    { href: "/winkel", label: t("home.allProducts"), image: home.storyImage },
   ];
   const faqItems = faq ? splitSections(faq.body).sections.slice(0, 6) : [];
 
@@ -63,7 +65,7 @@ export default async function HomePage() {
 
       {/* ───────── SHOP TILES (scrolling row) ───────── */}
       {home.showCategories && tiles.length > 1 && (
-        <section aria-label="Shop" className="container-x">
+        <section aria-label={t("home.shopAria")} className="container-x">
           <ul
             className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:gap-4 lg:overflow-visible lg:[grid-template-columns:repeat(var(--tiles),minmax(0,1fr))] [&::-webkit-scrollbar]:hidden"
             style={{ ["--tiles" as string]: Math.min(tiles.length, 5) }}
@@ -86,12 +88,12 @@ export default async function HomePage() {
         <section className="container-x pt-6" aria-labelledby="fav-title">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
-              <h2 id="fav-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)]">Onze favorieten</h2>
-              <p className="mt-1 text-sm text-stone">Het meest gekozen uit onze keuken</p>
+              <h2 id="fav-title" className="text-[clamp(1.8rem,3.2vw,2.6rem)]">{t("home.favouritesTitle")}</h2>
+              <p className="mt-1 text-sm text-stone">{t("home.favouritesSubtitle")}</p>
             </div>
             <div className="flex items-end gap-5">
               <Link href="/winkel" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
-                Bekijk alles <IconArrow size={14} />
+                {t("home.viewAll")} <IconArrow size={14} />
               </Link>
               <OkanMascot size="clamp(6rem, 8vw, 9rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
             </div>
@@ -108,7 +110,7 @@ export default async function HomePage() {
 
       {/* ───────── TWO PROMO BANNERS ───────── */}
       {home.showFeatured && featured.length > 0 && (
-        <section className="container-x grid gap-4 pt-4 sm:grid-cols-2" aria-label="Uitgelicht">
+        <section className="container-x grid gap-4 pt-4 sm:grid-cols-2" aria-label={t("home.featuredAria")}>
           {featured.slice(0, 2).map((p) => {
             const img = p.hoverImage ?? p.image;
             return (
@@ -118,7 +120,7 @@ export default async function HomePage() {
                 <span className="relative z-10 p-7 text-white sm:p-9">
                   <span className="block text-[clamp(1.8rem,3.4vw,2.7rem)] font-semibold leading-tight tracking-[-0.02em]">{p.name}</span>
                   {p.subtitle && <span className="mt-1 block text-white/90">{p.subtitle}</span>}
-                  <span className="btn btn-primary btn-sm mt-5">Bekijken</span>
+                  <span className="btn btn-primary btn-sm mt-5">{t("home.view")}</span>
                 </span>
               </Link>
             );
@@ -133,9 +135,9 @@ export default async function HomePage() {
             <Image quality={85} src={home.storyImage} alt="" fill sizes="(min-width:1280px) 1240px, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
             <span className="relative z-10 p-7 text-white sm:p-12">
-              <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">Over ons</span>
-              <span className="mt-1 block text-lg text-white/90">De smaak van Turkije, sinds {s.business.foundedYear}</span>
-              <span className="btn btn-primary btn-sm mt-6">Lees ons verhaal</span>
+              <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">{t("home.aboutTitle")}</span>
+              <span className="mt-1 block text-lg text-white/90">{t("home.aboutSubtitle", { year: s.business.foundedYear })}</span>
+              <span className="btn btn-primary btn-sm mt-6">{t("home.readOurStory")}</span>
             </span>
           </Link>
         </section>
@@ -161,10 +163,10 @@ export default async function HomePage() {
       {/* ───────── STORY TEXT ───────── */}
       {home.showStory && (
         <section className="container-x py-10 text-center sm:py-14" aria-labelledby="story-title">
-          <p className="text-xs font-bold uppercase tracking-[0.14em]">Sinds {s.business.foundedYear} — Okan Foods</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em]">{t("home.sinceEyebrow", { year: s.business.foundedYear })}</p>
           <h2 id="story-title" className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,3.4vw,2.6rem)] text-balance">{home.storyTitle}</h2>
           <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-ink-soft">{home.storyText}</p>
-          <Link href="/over-ons" className="btn btn-dark btn-sm mt-8">Lees meer</Link>
+          <Link href="/over-ons" className="btn btn-dark btn-sm mt-8">{t("home.readMore")}</Link>
         </section>
       )}
 
@@ -172,8 +174,8 @@ export default async function HomePage() {
       {home.showWhy && (home.whyItems.length > 0 || faqItems.length > 0) && (
         <section className="container-x pb-6" aria-labelledby="faq-title">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">Okan Foods: Turkse smaken, zoals thuis</h2>
-            <p className="mt-3 italic text-stone">{home.whyTitle} Lees hieronder wat ons anders maakt.</p>
+            <h2 id="faq-title" className="text-[clamp(1.7rem,3.2vw,2.5rem)] text-red text-balance">{t("home.faqTitle")}</h2>
+            <p className="mt-3 italic text-stone">{home.whyTitle} {t("home.whyIntroSuffix")}</p>
           </div>
           <div id="home-faq" className="relative mx-auto mt-28 max-w-3xl space-y-3 lg:mt-36">
             <HomeFaqMascot listId="home-faq" />

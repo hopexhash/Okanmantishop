@@ -5,13 +5,18 @@ import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { isMollieConfigured } from "@/lib/mollie";
 import { CheckoutForm } from "@/components/store/checkout-form";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Afrekenen", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("checkout.title"), robots: { index: false } };
+}
 
-const COUNTRY_NAMES: Record<string, string> = { NL: "Nederland", BE: "België", DE: "Duitsland", LU: "Luxemburg", FR: "Frankrijk", AT: "Oostenrijk" };
+const COUNTRY_CODES = ["NL", "BE", "DE", "LU", "FR", "AT"];
 
 export default async function CheckoutPage() {
-  const [user, settings] = await Promise.all([getCurrentUser(), getSettings()]);
+  const [user, settings, t] = await Promise.all([getCurrentUser(), getSettings(), getT()]);
+  const countryName = (c: string) => (COUNTRY_CODES.includes(c) ? t(`checkout.country${c}`) : c);
   let prefill: Record<string, string> = {};
   let addresses: { id: number; label: string; data: Record<string, string> }[] = [];
   if (user) {
@@ -26,12 +31,12 @@ export default async function CheckoutPage() {
   }
   return (
     <div className="container-x pb-10 pt-8">
-      <h1 className="display-md mb-10 mt-4">Afrekenen</h1>
+      <h1 className="display-md mb-10 mt-4">{t("checkout.title")}</h1>
       <CheckoutForm
         isLoggedIn={!!user}
         prefill={prefill}
         savedAddresses={addresses}
-        countries={settings.commerce.allowedCountries.map((c) => ({ code: c, name: COUNTRY_NAMES[c] ?? c }))}
+        countries={settings.commerce.allowedCountries.map((c) => ({ code: c, name: countryName(c) }))}
         paymentsEnabled={isMollieConfigured()}
       />
     </div>

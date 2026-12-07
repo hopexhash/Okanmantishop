@@ -10,8 +10,12 @@ import { CelebratingMascot } from "@/components/mascot/scenes";
 import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
 import { slugify } from "@/lib/text";
 import { OrderClient } from "./order-client";
+import { getIntlLocale, getT } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Je bestelling", robots: { index: false, follow: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("order.metaTitle"), robots: { index: false, follow: false } };
+}
 
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
@@ -28,7 +32,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       console.error("[order page] payment sync failed", (e as Error).message);
     }
   }
-  const settings = await getSettings();
+  const [settings, t, intl] = await Promise.all([getSettings(), getT(), getIntlLocale()]);
   const { order, payment } = view;
   const paid = ["paid", "processing", "shipped", "delivered"].includes(order.status);
   const awaiting = order.status === "awaiting_payment" || order.status === "pending";
@@ -43,54 +47,54 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
             <div className="mx-auto mb-4 flex justify-center pl-12">
               <CelebratingMascot size="11rem" product={view.items.map((i) => PACKS[slugify(i.name)]).find(Boolean) ?? DEFAULT_PACK} />
             </div>
-            <p className="eyebrow justify-center">Bedankt voor je bestelling</p>
-            <h1 className="display-md mt-3">Je betaling is ontvangen</h1>
+            <p className="eyebrow justify-center">{t("order.thanks")}</p>
+            <h1 className="display-md mt-3">{t("order.paymentReceived")}</h1>
             <p className="mx-auto mt-4 max-w-xl text-stone">
-              We hebben je bestelling <strong className="text-ink">{order.number}</strong> goed ontvangen. Je ontvangt een bevestiging per e-mail op {order.email}.
+              {t("order.receivedBefore")}<strong className="text-ink">{order.number}</strong>{t("order.receivedAfter", { email: order.email })}
             </p>
           </>
         ) : awaiting ? (
           <>
-            <p className="eyebrow justify-center">Bestelling {order.number}</p>
-            <h1 className="display-md mt-3">We wachten op je betaling</h1>
+            <p className="eyebrow justify-center">{t("order.orderNumber", { number: order.number })}</p>
+            <h1 className="display-md mt-3">{t("order.awaitingPayment")}</h1>
             <p className="mx-auto mt-4 max-w-xl text-stone" aria-live="polite">
-              Zodra Mollie je betaling heeft bevestigd, wordt deze pagina automatisch bijgewerkt. Dit duurt meestal enkele seconden.
+              {t("order.awaitingText")}
             </p>
-            {canRetry && <a href={payment.checkoutUrl!} className="btn btn-primary mt-8">Betaling afronden</a>}
+            {canRetry && <a href={payment.checkoutUrl!} className="btn btn-primary mt-8">{t("order.completePayment")}</a>}
           </>
         ) : order.status === "cancelled" ? (
           <>
-            <p className="eyebrow justify-center">Bestelling {order.number}</p>
-            <h1 className="display-md mt-3">Deze bestelling is geannuleerd</h1>
+            <p className="eyebrow justify-center">{t("order.orderNumber", { number: order.number })}</p>
+            <h1 className="display-md mt-3">{t("order.cancelled")}</h1>
             <p className="mx-auto mt-4 max-w-xl text-stone">
               {payment && ["failed", "canceled", "expired"].includes(payment.status)
-                ? "De betaling is niet voltooid, er is niets afgeschreven. Je producten staan nog in je winkelwagen."
-                : "Neem contact met ons op als je vragen hebt over deze bestelling."}
+                ? t("order.paymentNotCompleted")
+                : t("order.cancelledContact")}
             </p>
             <div className="mt-8 flex justify-center gap-3">
-              <Link href="/winkelwagen" className="btn btn-primary">Naar winkelwagen</Link>
-              <Link href="/contact" className="btn btn-outline">Contact</Link>
+              <Link href="/winkelwagen" className="btn btn-primary">{t("order.toCart")}</Link>
+              <Link href="/contact" className="btn btn-outline">{t("order.contact")}</Link>
             </div>
           </>
         ) : (
           <>
-            <p className="eyebrow justify-center">Bestelling {order.number}</p>
-            <h1 className="display-md mt-3">Je bestelling</h1>
+            <p className="eyebrow justify-center">{t("order.orderNumber", { number: order.number })}</p>
+            <h1 className="display-md mt-3">{t("order.yourOrder")}</h1>
           </>
         )}
       </div>
 
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="font-display text-2xl">Bestelling {order.number}</p>
-          <p className="text-sm text-stone">Geplaatst op {order.createdAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}</p>
+          <p className="font-display text-2xl">{t("order.orderNumber", { number: order.number })}</p>
+          <p className="text-sm text-stone">{t("order.placedOn", { date: order.createdAt.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric" }) })}</p>
         </div>
-        <StatusBadge status={order.status} />
+        <StatusBadge status={order.status} label={t(`order.status_${order.status}`)} />
       </div>
       {paid && <div className="mb-10"><OrderProgress status={order.status} /></div>}
       <OrderDetails view={view} />
       <p className="mt-12 text-center text-sm text-stone">
-        Vragen over je bestelling? Mail naar <a href={`mailto:${settings.business.email}`} className="link-underline">{settings.business.email}</a> en vermeld je bestelnummer.
+        {t("order.questionsBefore")}<a href={`mailto:${settings.business.email}`} className="link-underline">{settings.business.email}</a>{t("order.questionsAfter")}
       </p>
     </div>
   );

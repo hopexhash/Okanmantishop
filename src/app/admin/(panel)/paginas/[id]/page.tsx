@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { saveContentPage } from "@/app/admin/_actions/content";
 import { AdminForm, Submit } from "@/components/admin/form";
 import { Card, Checkbox, PageHeader, TextArea, TextField } from "@/components/admin/ui";
+import { TranslationsCard } from "@/components/admin/translations-card";
 
 export const metadata = { title: "Pagina bewerken" };
 
@@ -26,6 +27,12 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
             <TextArea label="Inhoud" name="body" defaultValue={p.body} rows={28} className="font-mono" hint="Opmaak: ## Kop, ### Subkop, **vet**, *cursief*, - lijst, 1. genummerd, [linktekst](/pagina), lege regel = nieuwe alinea." />
           </div>
         </Card>
+        <div className="xl:col-span-2">
+          <TranslationsCard
+            value={p.translations}
+            fields={[{ key: "title", label: "Titel" }, { key: "intro", label: "Intro", textarea: true, rows: 2 }, { key: "body", label: "Inhoud", textarea: true, rows: 20 }, { key: "seoTitle", label: "SEO-titel" }, { key: "seoDescription", label: "Meta-omschrijving", textarea: true, rows: 2 }]}
+          />
+        </div>
         <div className="space-y-6">
           <Card title="Publicatie">
             <div className="space-y-4">

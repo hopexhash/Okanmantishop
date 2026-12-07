@@ -3,6 +3,7 @@ import { centsToInput } from "@/lib/money";
 import { saveProduct } from "@/app/admin/_actions/products";
 import { AdminForm, Submit } from "./form";
 import { Card, Checkbox, Select, TextArea, TextField } from "./ui";
+import { TranslationsCard } from "./translations-card";
 
 type Product = typeof schema.products.$inferSelect;
 type Category = typeof schema.categories.$inferSelect;
@@ -64,6 +65,25 @@ export function ProductEditor({ product: p, categories, methods, restricted }: {
             {NUTRITION.map((f) => <TextField key={f.key} label={f.label} name={`nutrition.${f.key}`} defaultValue={n[f.key] ?? ""} />)}
           </div>
         </Card>
+
+        <TranslationsCard
+          value={p?.translations}
+          fields={[
+            { key: "name", label: "Productnaam" },
+            { key: "subtitle", label: "Ondertitel" },
+            { key: "shortDescription", label: "Korte omschrijving", textarea: true, rows: 2 },
+            { key: "description", label: "Beschrijving", textarea: true, rows: 6 },
+            { key: "packageSize", label: "Verpakking" },
+            { key: "servings", label: "Porties" },
+            { key: "ingredients", label: "Ingrediënten", textarea: true },
+            { key: "allergens", label: "Allergenen (bevat)", textarea: true, rows: 2 },
+            { key: "mayContain", label: "Kan sporen bevatten van", textarea: true, rows: 2 },
+            { key: "preparation", label: "Bereiding", textarea: true },
+            { key: "storage", label: "Bewaren", textarea: true, rows: 2 },
+            { key: "seoTitle", label: "SEO-titel" },
+            { key: "seoDescription", label: "Meta-omschrijving", textarea: true, rows: 2 },
+          ]}
+        />
 
         <Card title="SEO">
           <div className="grid gap-5">

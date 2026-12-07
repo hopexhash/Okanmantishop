@@ -28,3 +28,17 @@ export const list = (fd: FormData, k: string): string[] =>
 export function fail(message: string, errors?: Record<string, string>): AdminState {
   return { ok: false, message, errors };
 }
+
+/** Reads translation inputs named `tr.<lang>.<field>` into { en: {...}, tr: {...} } (empty values dropped). */
+export function translationsFrom(fd: FormData, fields: string[]): Partial<Record<"en" | "tr", Record<string, string>>> | null {
+  const out: Partial<Record<"en" | "tr", Record<string, string>>> = {};
+  for (const lang of ["en", "tr"] as const) {
+    const o: Record<string, string> = {};
+    for (const f of fields) {
+      const v = String(fd.get(`tr.${lang}.${f}`) ?? "").trim().slice(0, 20000);
+      if (v) o[f] = v;
+    }
+    if (Object.keys(o).length) out[lang] = o;
+  }
+  return Object.keys(out).length ? out : null;
+}

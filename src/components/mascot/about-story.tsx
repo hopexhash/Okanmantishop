@@ -5,6 +5,7 @@ import { splitSections } from "@/lib/sections";
 import { Breadcrumbs } from "../store/breadcrumbs";
 import { OkanMascot } from "./okan-mascot";
 import { SitOnEdge } from "./scenes";
+import { getIntlLocale, getT } from "@/i18n/server";
 
 type Page = { slug: string; title: string; intro: string | null; body: string; updatedAt: Date };
 
@@ -13,7 +14,8 @@ type Page = { slug: string; title: string; intro: string | null; body: string; u
  * founding year, sits on the story cards and waves goodbye at the end. Content stays admin-editable
  * (chapters are the "## " sections of the page).
  */
-export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: string }) {
+export async function AboutStory({ page, foundedYear }: { page: Page; foundedYear: string }) {
+  const [t, intl] = await Promise.all([getT(), getIntlLocale()]);
   const { intro, sections } = splitSections(page.body);
   return (
     <article className="pb-10 pt-8">
@@ -21,7 +23,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
         <Breadcrumbs items={[{ name: page.title, path: `/${page.slug}` }]} />
         <header className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
           <div className="flex-1">
-            <p className="eyebrow">Ons verhaal</p>
+            <p className="eyebrow">{t("mascot.ourStory")}</p>
             <h1 className="display-lg mt-4 text-balance">{page.title}</h1>
             {page.intro && <p className="mt-5 max-w-2xl font-display text-xl italic text-ink-soft">{page.intro}</p>}
           </div>
@@ -66,12 +68,12 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
           <OkanMascot size="clamp(9rem, 12vw, 14rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["wave", "jump"]} ambientEvery={[10000, 16000]} interactive className="om-on-dark mx-auto" />
           <div>
             <p className="font-display text-3xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
-            <p className="mt-2 text-white/70">De smaken van Turkije, aan jouw tafel. Sinds {foundedYear}.</p>
-            <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze producten</Link>
+            <p className="mt-2 text-white/70">{t("mascot.aboutTagline", { year: foundedYear })}</p>
+            <Link href="/winkel" className="btn btn-primary mt-6">{t("mascot.discoverProducts")}</Link>
           </div>
           <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
         </div>
-        <p className="mt-10 text-center text-xs text-stone">Laatst bijgewerkt: {page.updatedAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}</p>
+        <p className="mt-10 text-center text-xs text-stone">{t("mascot.lastUpdated")} {page.updatedAt.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric" })}</p>
       </div>
     </article>
   );

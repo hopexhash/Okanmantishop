@@ -2,12 +2,14 @@
 
 import { OkanMascot } from "./okan-mascot";
 import { PACKS } from "./rig";
+import { useT } from "@/i18n/client";
 
 /**
  * Product page: the mascot proudly presents the REAL pack of this product. Gestures differ per
  * product so each page feels individual; products without a pack image get a pointing mascot.
  */
 export function ProductPresenter({ slug, name, subtitle }: { slug: string; name: string; subtitle: string | null }) {
+  const t = useT();
   const pack = PACKS[slug];
   const variant = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 2;
   return (
@@ -17,7 +19,7 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
           <OkanMascot
             pose="present"
             product={pack}
-            productAlt={`Verpakking ${name}`}
+            productAlt={t("mascot.packAlt", { name })}
             size="clamp(9rem, 14vw, 13rem)"
             hiddenUntilIntro
             intro={variant ? ["enter", "jump", "pinch"] : ["enter", "lift", "pinch"]}
@@ -30,7 +32,7 @@ export function ProductPresenter({ slug, name, subtitle }: { slug: string; name:
         )}
       </div>
       <div className="pb-7">
-        <p className="eyebrow">Okan presenteert</p>
+        <p className="eyebrow">{t("mascot.presents")}</p>
         <p className="mt-2 font-display text-2xl leading-tight">{name}</p>
         {subtitle && <p className="mt-1 text-sm text-stone">{subtitle}</p>}
       </div>

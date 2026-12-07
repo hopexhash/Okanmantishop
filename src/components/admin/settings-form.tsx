@@ -4,13 +4,17 @@ import { saveSettingsSection } from "@/app/admin/_actions/content";
 import { AdminForm, Submit } from "./form";
 import { Card, Checkbox, Field, TextArea, TextField } from "./ui";
 
-export function SettingsSectionForm({ spec, value }: { spec: SectionSpec; value: Record<string, unknown> }) {
+export function SettingsSectionForm({ spec, value, lang }: { spec: SectionSpec; value: Record<string, unknown>; lang?: "en" | "tr" }) {
+  // When translating, only text fields are shown; toggles, links, images and numbers are shared with Dutch.
+  const fields = lang ? spec.fields.filter((f) => ["text", "textarea", "list", "pairs"].includes(f.type)) : spec.fields;
+  if (!fields.length) return null;
   return (
     <Card title={spec.title} description={spec.description}>
       <span id={spec.key} className="sr-only" />
       <AdminForm action={saveSettingsSection} className="grid gap-5 md:grid-cols-2">
         <input type="hidden" name="_section" value={spec.key} />
-        {spec.fields.map((f) => {
+        {lang && <input type="hidden" name="_lang" value={lang} />}
+        {fields.map((f) => {
           const v = value[f.key];
           const id = `${spec.key}-${f.key}`;
           switch (f.type) {

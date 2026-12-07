@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { useT } from "@/i18n/client";
 
 /**
  * GDPR cookie consent. Necessary storage is always on; analytics only loads when the visitor
@@ -29,6 +30,7 @@ function writeConsent(c: Omit<Consent, "necessary" | "v" | "at">) {
 }
 
 export function CookieConsent({ gaId }: { gaId?: string }) {
+  const t = useT();
   const [consent, setConsent] = useState<Consent | null>(null);
   const [visible, setVisible] = useState(false);
   const [details, setDetails] = useState(false);
@@ -69,38 +71,38 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
       {visible && (
         <div role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-[70] animate-fade-up sm:inset-x-auto sm:bottom-5 sm:left-5 sm:max-w-[26rem]">
           <div className="rounded-sm border border-line bg-paper p-6 shadow-[var(--shadow-lift)]">
-            <p id="cookie-title" className="font-display text-2xl">Cookies & privacy</p>
+            <p id="cookie-title" className="font-display text-2xl">{t("cookies.title")}</p>
             <p className="mt-2 text-sm text-stone">
-              We gebruiken noodzakelijke cookies om de webshop te laten werken. Met jouw toestemming gebruiken we ook analytische cookies om de site te verbeteren.{" "}
-              <Link href="/cookies" className="link-red">Meer informatie</Link>
+              {t("cookies.intro")}{" "}
+              <Link href="/cookies" className="link-red">{t("cookies.moreInfo")}</Link>
             </p>
             {details && (
               <div className="mt-4 space-y-3 border-t border-line pt-4 text-sm">
                 <label className="flex items-start gap-3 opacity-70">
                   <input type="checkbox" checked disabled className="checkbox" />
-                  <span><strong>Noodzakelijk</strong><br />Inloggen, winkelwagen en je cookievoorkeur. Altijd actief.</span>
+                  <span><strong>{t("cookies.necessary")}</strong><br />{t("cookies.necessaryDesc")}</span>
                 </label>
                 <label className="flex items-start gap-3">
                   <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} className="checkbox" />
-                  <span><strong>Analytisch</strong><br />Anonieme statistieken over het gebruik van de website.</span>
+                  <span><strong>{t("cookies.analytics")}</strong><br />{t("cookies.analyticsDesc")}</span>
                 </label>
                 <label className="flex items-start gap-3">
                   <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="checkbox" />
-                  <span><strong>Marketing</strong><br />Gepersonaliseerde aanbiedingen (momenteel niet in gebruik).</span>
+                  <span><strong>{t("cookies.marketing")}</strong><br />{t("cookies.marketingDesc")}</span>
                 </label>
               </div>
             )}
             <div className="mt-5 flex flex-wrap gap-2">
-              <button type="button" className="btn btn-primary btn-sm flex-1" onClick={() => save(true, true)}>Alles accepteren</button>
+              <button type="button" className="btn btn-primary btn-sm flex-1" onClick={() => save(true, true)}>{t("cookies.acceptAll")}</button>
               {details ? (
-                <button type="button" className="btn btn-outline btn-sm flex-1" onClick={() => save(analytics, marketing)}>Keuze opslaan</button>
+                <button type="button" className="btn btn-outline btn-sm flex-1" onClick={() => save(analytics, marketing)}>{t("cookies.saveChoice")}</button>
               ) : (
-                <button type="button" className="btn btn-outline btn-sm flex-1" onClick={() => save(false, false)}>Alleen noodzakelijk</button>
+                <button type="button" className="btn btn-outline btn-sm flex-1" onClick={() => save(false, false)}>{t("cookies.onlyNecessary")}</button>
               )}
             </div>
             {!details && (
               <button type="button" onClick={() => setDetails(true)} className="mt-3 text-xs font-semibold text-stone underline underline-offset-2">
-                Voorkeuren instellen
+                {t("cookies.preferences")}
               </button>
             )}
           </div>
@@ -111,9 +113,10 @@ export function CookieConsent({ gaId }: { gaId?: string }) {
 }
 
 export function CookieSettingsButton({ className }: { className?: string }) {
+  const t = useT();
   return (
     <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(EVENT))}>
-      Cookie-instellingen
+      {t("cookies.settings")}
     </button>
   );
 }

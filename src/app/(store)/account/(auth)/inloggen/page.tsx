@@ -5,18 +5,23 @@ import { getCurrentUser } from "@/lib/auth";
 import { safeNext } from "@/lib/url";
 import { LoginForm } from "@/components/store/account-forms";
 import { AuthShell } from "../auth-shell";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = { title: "Inloggen", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t("account.loginTitle"), robots: { index: false } };
+}
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
   if (await getCurrentUser()) redirect(safeNext(next));
+  const t = await getT();
   return (
     <AuthShell
-      eyebrow="Mijn account"
-      title="Welkom terug"
-      intro="Log in om je bestellingen te bekijken, sneller af te rekenen en je verlanglijst op al je apparaten te bewaren."
-      aside={<>Nog geen account? <Link href={`/account/registreren${next ? `?next=${encodeURIComponent(safeNext(next))}` : ""}`} className="font-semibold text-ink link-underline">Maak er een aan</Link></>}
+      eyebrow={t("account.myAccount")}
+      title={t("account.welcomeBack")}
+      intro={t("account.loginIntro")}
+      aside={<>{t("account.noAccount")} <Link href={`/account/registreren${next ? `?next=${encodeURIComponent(safeNext(next))}` : ""}`} className="font-semibold text-ink link-underline">{t("account.createOne")}</Link></>}
     >
       <LoginForm next={next ? safeNext(next) : undefined} />
     </AuthShell>

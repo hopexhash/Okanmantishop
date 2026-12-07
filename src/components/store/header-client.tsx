@@ -9,6 +9,8 @@ import { IconArrow, IconBag, IconChevronDown, IconClose, IconHeart, IconMail, Ic
 import { Logo } from "../logo";
 import { useShop } from "./shop-state";
 import { SearchOverlay } from "./search-overlay";
+import { LocaleSwitcher } from "./locale-switcher";
+import { useT } from "@/i18n/client";
 
 export type NavData = {
   categories: { slug: string; name: string; description: string | null; image: string | null; showInNav: boolean; count: number }[];
@@ -17,6 +19,7 @@ export type NavData = {
 };
 
 export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; isLoggedIn: boolean; phone: string; email: string }) {
+  const t = useT();
   const pathname = usePathname();
   const { cartCount, wishlist, setDrawerOpen, lastAdded, ready } = useShop();
   const [mega, setMega] = useState(false);
@@ -89,7 +92,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
           {/* Logo (left) */}
           <Link
             href="/"
-            aria-label="Okan Foods — naar de homepage"
+            aria-label={t("nav.logoLabel")}
             className="block flex-none"
             onClick={(e) => {
               if (pathname !== "/") return;
@@ -105,9 +108,9 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
 
           {/* Desktop navigation (centre) */}
           <div className="hidden flex-1 items-center justify-center lg:flex">
-            <nav aria-label="Hoofdmenu" className="hidden items-center gap-7 lg:flex">
+            <nav aria-label={t("nav.mainMenu")} className="hidden items-center gap-7 lg:flex">
               <Link href="/" className={navLink} aria-current={isActive("/") ? "page" : undefined}>
-                Home{activeBar(pathname === "/")}
+                {t("nav.home")}{activeBar(pathname === "/")}
               </Link>
               <div onMouseEnter={openMega} className="relative">
                 <button
@@ -118,7 +121,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                   onClick={() => setMega((v) => !v)}
                   onFocus={openMega}
                 >
-                  Winkel <IconChevronDown size={14} className={`transition-transform duration-300 ${mega ? "rotate-180" : ""}`} />
+                  {t("nav.shop")} <IconChevronDown size={14} className={`transition-transform duration-300 ${mega ? "rotate-180" : ""}`} />
                   {activeBar(isActive("/winkel") || isActive("/categorie") || isActive("/product"))}
                 </button>
               </div>
@@ -129,10 +132,10 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                 </Link>
               ))}
               <Link href="/over-ons" className={navLink} onMouseEnter={scheduleClose}>
-                Over ons{activeBar(isActive("/over-ons"))}
+                {t("nav.about")}{activeBar(isActive("/over-ons"))}
               </Link>
               <Link href="/contact" className={navLink} onMouseEnter={scheduleClose}>
-                Contact{activeBar(isActive("/contact"))}
+                {t("nav.contact")}{activeBar(isActive("/contact"))}
               </Link>
             </nav>
           </div>
@@ -140,13 +143,14 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
 
           {/* Right: actions */}
           <div className="flex flex-none items-center justify-end gap-0.5 sm:gap-1.5">
-            <button type="button" className="inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75" aria-label="Zoeken (Ctrl+K)" onClick={() => setSearch(true)}>
+            <LocaleSwitcher className="hidden lg:flex mr-2" />
+            <button type="button" className="inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75" aria-label={t("nav.searchShortcut")} onClick={() => setSearch(true)}>
               <IconSearch />
             </button>
-            <Link href={isLoggedIn ? "/account" : "/account/inloggen"} className="hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={isLoggedIn ? "Mijn account" : "Inloggen"}>
+            <Link href={isLoggedIn ? "/account" : "/account/inloggen"} className="hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={isLoggedIn ? t("nav.myAccount") : t("nav.login")}>
               <IconUser />
             </Link>
-            <Link href="/verlanglijst" className="relative hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={`Verlanglijst (${wishlist.length})`}>
+            <Link href="/verlanglijst" className="relative hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={t("nav.wishlistCount", { n: wishlist.length })}>
               <IconHeart />
               {ready && wishlist.length > 0 && <Count n={wishlist.length} />}
             </Link>
@@ -154,7 +158,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="relative inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 lg:-mr-2"
-              aria-label={`Winkelwagen openen (${cartCount} artikelen)`}
+              aria-label={t("nav.openCart", { n: cartCount })}
             >
               <IconBag />
               {ready && cartCount > 0 && <Count n={cartCount} bump={bump} />}
@@ -162,7 +166,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             <button
               type="button"
               className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
-              aria-label="Menu openen"
+              aria-label={t("nav.openMenu")}
               aria-expanded={mobile}
               aria-controls="mobile-nav"
               onClick={() => setMobile(true)}
@@ -182,7 +186,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
         >
           <div className="container-x grid grid-cols-12 gap-10 py-10">
             <div className="col-span-4">
-              <p className="eyebrow mb-5">Categorieën</p>
+              <p className="eyebrow mb-5">{t("nav.categories")}</p>
               <ul className="space-y-1">
                 {nav.categories.map((c) => (
                   <li key={c.slug}>
@@ -192,18 +196,18 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                       </span>
                       <span className="min-w-0">
                         <span className="block font-display text-2xl leading-tight transition-colors group-hover:text-red">{c.name}</span>
-                        <span className="block text-sm text-stone">{c.count} {c.count === 1 ? "product" : "producten"}</span>
+                        <span className="block text-sm text-stone">{c.count} {c.count === 1 ? t("nav.productSingular") : t("nav.productPlural")}</span>
                       </span>
                     </Link>
                   </li>
                 ))}
               </ul>
               <Link href="/winkel" className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-red">
-                Bekijk alle producten <IconArrow size={16} />
+                {t("nav.viewAllProducts")} <IconArrow size={16} />
               </Link>
             </div>
             <div className="col-span-5 border-l border-line pl-10">
-              <p className="eyebrow mb-5">Populair</p>
+              <p className="eyebrow mb-5">{t("nav.popular")}</p>
               <ul className="grid grid-cols-3 gap-5">
                 {nav.popular.map((p) => (
                   <li key={p.slug}>
@@ -241,20 +245,20 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={t("nav.menu")}
           className={`absolute inset-y-0 left-0 flex w-[min(88vw,24rem)] flex-col bg-paper transition-transform duration-[450ms] ease-[var(--ease-out-soft)] ${mobile ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="flex h-[4.5rem] items-center justify-between border-b border-line px-5">
             <Logo className="h-8 w-auto" />
-            <button type="button" className="-mr-2 inline-flex h-11 w-11 items-center justify-center" aria-label="Menu sluiten" onClick={() => setMobile(false)}>
+            <button type="button" className="-mr-2 inline-flex h-11 w-11 items-center justify-center" aria-label={t("nav.closeMenu")} onClick={() => setMobile(false)}>
               <IconClose />
             </button>
           </div>
-          <nav aria-label="Mobiel menu" className="flex-1 overflow-y-auto px-5 py-6">
+          <nav aria-label={t("nav.mobileMenu")} className="flex-1 overflow-y-auto px-5 py-6">
             <button type="button" onClick={() => setSearch(true)} className="mb-6 flex w-full items-center gap-3 rounded-sm border border-line bg-white px-4 py-3 text-left text-stone">
-              <IconSearch size={18} /> Zoek een product…
+              <IconSearch size={18} /> {t("nav.searchPlaceholder")}
             </button>
-            <p className="eyebrow mb-3">Winkel</p>
+            <p className="eyebrow mb-3">{t("nav.shop")}</p>
             <ul className="mb-8 grid grid-cols-2 gap-3">
               {nav.categories.map((c) => (
                 <li key={c.slug}>
@@ -268,20 +272,20 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
               ))}
               <li>
                 <Link href="/winkel" className="flex aspect-[4/5] flex-col items-center justify-center rounded-t-full border border-dashed border-line text-center">
-                  <span className="font-display text-xl">Alles</span>
-                  <span className="text-xs uppercase tracking-[0.14em] text-stone">bekijken</span>
+                  <span className="font-display text-xl">{t("nav.all")}</span>
+                  <span className="text-xs uppercase tracking-[0.14em] text-stone">{t("nav.view")}</span>
                 </Link>
               </li>
             </ul>
             <ul className="divide-y divide-line border-y border-line">
               {[
-                ["/", "Home"],
-                ["/winkel", "Alle producten"],
-                ["/over-ons", "Over ons"],
-                ["/veelgestelde-vragen", "Veelgestelde vragen"],
-                ["/contact", "Contact"],
-                [isLoggedIn ? "/account" : "/account/inloggen", isLoggedIn ? "Mijn account" : "Inloggen / registreren"],
-                ["/verlanglijst", `Verlanglijst${wishlist.length ? ` (${wishlist.length})` : ""}`],
+                ["/", t("nav.home")],
+                ["/winkel", t("nav.allProducts")],
+                ["/over-ons", t("nav.about")],
+                ["/veelgestelde-vragen", t("nav.faq")],
+                ["/contact", t("nav.contact")],
+                [isLoggedIn ? "/account" : "/account/inloggen", isLoggedIn ? t("nav.myAccount") : t("nav.loginRegister")],
+                ["/verlanglijst", wishlist.length ? t("nav.wishlistCount", { n: wishlist.length }) : t("nav.wishlist")],
               ].map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="flex items-center justify-between py-4 text-[0.95rem] font-semibold" aria-current={isActive(href) ? "page" : undefined}>
@@ -293,6 +297,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             </ul>
           </nav>
           <div className="space-y-2 border-t border-line bg-ivory px-5 py-5 text-sm">
+            <LocaleSwitcher tone="dark" className="-ml-1.5 mb-3" />
             <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-center gap-3"><IconPhone size={18} className="text-red" /> {phone}</a>
             <a href={`mailto:${email}`} className="flex items-center gap-3"><IconMail size={18} className="text-red" /> {email}</a>
           </div>

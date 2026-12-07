@@ -1,4 +1,4 @@
-import { getLocale } from "@/i18n/server";
+import { getLocale, getT } from "@/i18n/server";
 import { localize } from "@/i18n/localize";
 import "server-only";
 import { and, eq, inArray, sql } from "drizzle-orm";
@@ -62,6 +62,7 @@ export async function quoteCart(
     .slice(0, 50);
   const ids = [...new Set(clean.map((i) => i.productId))];
   const locale = await getLocale();
+  const t = await getT();
   const rawProducts = ids.length
     ? await db.query.products.findMany({
         where: inArray(schema.products.id, ids),
@@ -78,25 +79,25 @@ export async function quoteCart(
   for (const item of clean) {
     const p = products.find((x) => x.id === item.productId);
     if (!p || p.status !== "active") {
-      removed.push({ productId: item.productId, reason: "Dit product is niet meer beschikbaar." });
+      removed.push({ productId: item.productId, reason: t("cart.productUnavailable") });
       continue;
     }
     const variant = item.variantId ? p.variants.find((v) => v.id === item.variantId && v.isActive) : null;
     if (item.variantId && !variant) {
-      removed.push({ productId: item.productId, reason: `${p.name}: deze variant is niet meer beschikbaar.` });
+      removed.push({ productId: item.productId, reason: t("cart.variantUnavailable", { name: p.name }) });
       continue;
     }
     const unit = variant
       ? effectiveUnitPrice({ price: variant.price ?? p.price, salePrice: variant.salePrice ?? (variant.price == null ? p.salePrice : null) })
       : effectiveUnitPrice(p);
     if (unit == null) {
-      removed.push({ productId: item.productId, reason: `${p.name}: prijs nog niet beschikbaar.` });
+      removed.push({ productId: item.productId, reason: t("cart.priceUnavailable", { name: p.name }) });
       continue;
     }
     const stock = variant ? variant.stockQuantity : p.stockQuantity;
     const maxQuantity = p.trackStock ? Math.max(0, Math.min(MAX_QTY, stock)) : MAX_QTY;
     if (maxQuantity === 0) {
-      removed.push({ productId: item.productId, reason: `${p.name} is uitverkocht.` });
+      removed.push({ productId: item.productId, reason: t("cart.soldOut", { name: p.name }) });
       continue;
     }
     const quantity = Math.min(item.quantity, maxQuantity);
@@ -113,7 +114,7 @@ export async function quoteCart(
       vatRate: p.vatRate,
       temperature: p.temperature,
       maxQuantity,
-      issue: quantity < item.quantity ? `Nog maar ${maxQuantity} op voorraad.` : undefined,
+      issue: quantity < item.quantity ? t("cart.limitedStock", { count: maxQuantity }) : undefined,
     });
   }
 
@@ -128,9 +129,9 @@ export async function quoteCart(
       .select()
       .from(schema.discountCodes)
       .where(sql`upper(${schema.discountCodes.code}) = ${code}`);
-    if (!d) discountError = "Deze kortingscode bestaat niet.";
+    if (!d) discountError = t("cart.discountNotFound");
     else {
-      const check = validateDiscount(d, subtotal);
+      const check = validateDiscount(d, subtotal, new Date(), t);
       if (!check.ok) discountError = check.reason;
       else discount = { code: d.code, type: d.type, amount: discountAmount(d, subtotal), freeShipping: d.type === "free_shipping" };
     }
@@ -157,6 +158,7 @@ export async function quoteCart(
       { ...m, restrictedProductIds: restrictions.filter((r) => r.methodId === m.id).map((r) => r.productId) },
       lines,
       subtotal,
+      t,
     );
     return {
       id: m.id,
@@ -176,9 +178,9 @@ export async function quoteCart(
   const totals = computeTotals(lines, discount?.amount ?? 0, selected?.cost ?? 0);
 
   const blockers: string[] = [];
-  if (lines.length === 0) blockers.push("Je winkelwagen is leeg.");
-  if (matching.length === 0) blockers.push("We bezorgen (nog) niet op dit adres. Neem contact met ons op voor de mogelijkheden.");
-  else if (!selected) blockers.push("Er is geen verzendmethode beschikbaar voor de producten in je winkelwagen op dit adres.");
+  if (lines.length === 0) blockers.push(t("checkout.blockerEmpty"));
+  if (matching.length === 0) blockers.push(t("checkout.blockerNoZone"));
+  else if (!selected) blockers.push(t("checkout.blockerNoMethod"));
 
   return {
     lines,

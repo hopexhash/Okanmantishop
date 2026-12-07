@@ -1,8 +1,9 @@
 import { renderMarkdown } from "@/lib/markdown";
 import { Breadcrumbs } from "./breadcrumbs";
 import { IconInfo } from "../icons";
+import { getIntlLocale, getT } from "@/i18n/server";
 
-export function ContentPageView({
+export async function ContentPageView({
   page,
   children,
   aside,
@@ -13,6 +14,7 @@ export function ContentPageView({
   aside?: React.ReactNode;
   wide?: boolean;
 }) {
+  const [t, intl] = await Promise.all([getT(), getIntlLocale()]);
   return (
     <article className="container-x pb-10 pt-8">
       <Breadcrumbs items={[{ name: page.title, path: `/${page.slug}` }]} />
@@ -25,14 +27,14 @@ export function ContentPageView({
       {page.isDraft && (
         <div role="note" className="mx-auto mb-10 flex max-w-3xl gap-3 border-l-2 border-red bg-ivory p-5 text-sm">
           <IconInfo size={20} className="flex-none text-red" />
-          <p><strong>Concept — wordt nog gecontroleerd.</strong> Deze tekst is een concept en moet door Okan Foods worden geverifieerd voordat er rechten aan kunnen worden ontleend.</p>
+          <p><strong>{t("pages.draftTitle")}</strong> {t("pages.draftText")}</p>
         </div>
       )}
       <div className={`mx-auto ${aside ? "grid max-w-6xl gap-14 lg:grid-cols-12" : wide ? "max-w-5xl" : "max-w-3xl"}`}>
         <div className={aside ? "lg:col-span-7" : ""}>
           {page.body && <div className="prose-okan" dangerouslySetInnerHTML={{ __html: renderMarkdown(page.body.replace(/^>\s*Concepttekst:.*$/m, "")) }} />}
           {children}
-          <p className="mt-12 text-xs text-stone">Laatst bijgewerkt: {page.updatedAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}</p>
+          <p className="mt-12 text-xs text-stone">{t("pages.lastUpdated")} {page.updatedAt.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric" })}</p>
         </div>
         {aside && <aside className="lg:col-span-5">{aside}</aside>}
       </div>

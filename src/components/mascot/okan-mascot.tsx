@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useT } from "@/i18n/client";
 import { playAction, type ActionName, type Frame, type RigParts } from "./actions";
 import { FRAMES } from "./rig";
 
@@ -84,12 +85,14 @@ export function OkanMascot({
   bubble,
   bubbleSide = "right",
   eager,
-  label = "Okan, de Okan Foods-mascotte",
+  label: labelProp,
   className = "",
   style,
   ref,
   onIntroDone,
 }: OkanMascotProps) {
+  const t = useT();
+  const label = labelProp ?? t("mascot.label");
   const [pose, setPose] = useState<MascotPose>(poseProp);
   const [active, setActive] = useState(false);
   const [revealed, setRevealed] = useState(!hiddenUntilIntro);

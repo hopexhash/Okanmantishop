@@ -7,7 +7,10 @@ import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { buildSearchText, slugify } from "@/lib/text";
 import { deleteUpload, saveImage } from "@/lib/uploads";
-import { bool, cents, fail, int, list, opt, str, type AdminState } from "./util";
+import { bool, cents, fail, int, list, opt, str, translationsFrom, type AdminState } from "./util";
+
+/** Product text fields that can be translated (EN/TR). */
+const PRODUCT_TR_FIELDS = ["name", "subtitle", "shortDescription", "description", "ingredients", "allergens", "mayContain", "preparation", "storage", "packageSize", "servings", "seoTitle", "seoDescription"];
 
 const NUTRITION_KEYS = ["per", "energyKj", "energyKcal", "fat", "saturatedFat", "carbohydrates", "sugars", "fibre", "protein", "salt"] as const;
 
@@ -97,6 +100,7 @@ export async function saveProduct(_prev: AdminState, fd: FormData): Promise<Admi
     adminNotes: opt(fd, "adminNotes", 20000),
     seoTitle: opt(fd, "seoTitle", 200),
     seoDescription: opt(fd, "seoDescription", 320),
+    translations: translationsFrom(fd, PRODUCT_TR_FIELDS),
   };
 
   let productId = id;
@@ -272,6 +276,7 @@ export async function saveCategory(_prev: AdminState, fd: FormData): Promise<Adm
     showInNav: bool(fd, "showInNav"),
     seoTitle: opt(fd, "seoTitle", 200),
     seoDescription: opt(fd, "seoDescription", 320),
+    translations: translationsFrom(fd, ["name", "description", "seoTitle", "seoDescription"]),
   };
   if (id) await db.update(schema.categories).set(values).where(eq(schema.categories.id, id));
   else await db.insert(schema.categories).values(values);

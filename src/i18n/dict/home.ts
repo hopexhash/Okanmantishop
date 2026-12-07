@@ -1,5 +1,54 @@
 import type { Namespace } from "../config";
 
 /** Namespace "home". Keys are used as t("home.<key>"). Dutch is the source text. */
-const ns: Namespace = { nl: {}, en: {}, tr: {} };
+const ns: Namespace = {
+  nl: {
+    allProducts: "Alle producten",
+    shopAria: "Shop",
+    favouritesTitle: "Onze favorieten",
+    favouritesSubtitle: "Het meest gekozen uit onze keuken",
+    viewAll: "Bekijk alles",
+    featuredAria: "Uitgelicht",
+    view: "Bekijken",
+    aboutTitle: "Over ons",
+    aboutSubtitle: "De smaak van Turkije, sinds {year}",
+    readOurStory: "Lees ons verhaal",
+    sinceEyebrow: "Sinds {year} — Okan Foods",
+    readMore: "Lees meer",
+    faqTitle: "Okan Foods: Turkse smaken, zoals thuis",
+    whyIntroSuffix: "Lees hieronder wat ons anders maakt.",
+  },
+  en: {
+    allProducts: "All products",
+    shopAria: "Shop",
+    favouritesTitle: "Our favourites",
+    favouritesSubtitle: "The most popular dishes from our kitchen",
+    viewAll: "View all",
+    featuredAria: "Featured",
+    view: "View",
+    aboutTitle: "About us",
+    aboutSubtitle: "The taste of Turkey, since {year}",
+    readOurStory: "Read our story",
+    sinceEyebrow: "Since {year} — Okan Foods",
+    readMore: "Read more",
+    faqTitle: "Okan Foods: Turkish flavours, just like home",
+    whyIntroSuffix: "Read on to find out what makes us different.",
+  },
+  tr: {
+    allProducts: "Tüm ürünler",
+    shopAria: "Mağaza",
+    favouritesTitle: "Favorilerimiz",
+    favouritesSubtitle: "Mutfağımızdan en çok tercih edilenler",
+    viewAll: "Tümünü gör",
+    featuredAria: "Öne çıkanlar",
+    view: "İncele",
+    aboutTitle: "Hakkımızda",
+    aboutSubtitle: "{year} yılından beri Türkiye'nin lezzeti",
+    readOurStory: "Hikâyemizi okuyun",
+    sinceEyebrow: "{year} yılından beri — Okan Foods",
+    readMore: "Devamını okuyun",
+    faqTitle: "Okan Foods: Ev yapımı tadında Türk lezzetleri",
+    whyIntroSuffix: "Bizi farklı kılan şeyleri aşağıda okuyabilirsiniz.",
+  },
+};
 export default ns;

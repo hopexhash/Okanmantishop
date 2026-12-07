@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { deleteCategory, saveCategory } from "@/app/admin/_actions/products";
 import { ActionButton, AdminForm, Submit } from "@/components/admin/form";
 import { Card, Checkbox, PageHeader, Pill, TextArea, TextField } from "@/components/admin/ui";
+import { TranslationsCard } from "@/components/admin/translations-card";
 
 export const metadata = { title: "Categorieën" };
 type C = typeof schema.categories.$inferSelect;
@@ -24,6 +25,9 @@ function CategoryForm({ c }: { c?: C }) {
         <input id={`img-${c?.id ?? "new"}`} name="image" type="file" accept="image/*" className="text-sm" />
       </div>
       <TextField label="Volgorde" name="sortOrder" defaultValue={c?.sortOrder ?? 0} />
+      <div className="sm:col-span-2">
+        <TranslationsCard value={c?.translations} fields={[{ key: "name", label: "Naam" }, { key: "description", label: "Omschrijving", textarea: true, rows: 2 }, { key: "seoTitle", label: "SEO-titel" }, { key: "seoDescription", label: "Meta-omschrijving" }]} />
+      </div>
       <div className="flex flex-wrap items-end gap-5 sm:col-span-2">
         <Checkbox label="Actief" name="isActive" defaultChecked={c?.isActive ?? true} hint="Alleen zichtbaar als er ook actieve producten in zitten." />
         <Checkbox label="In menu" name="showInNav" defaultChecked={c?.showInNav ?? true} />

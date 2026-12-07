@@ -10,6 +10,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { splitSections } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { JsonLd } from "@/lib/seo";
+import { getT } from "@/i18n/server";
 
 /** Admin-editable pages: over-ons, veelgestelde-vragen, verzending, retourneren, privacy, cookies, algemene-voorwaarden. */
 const ALLOWED = new Set(["over-ons", "veelgestelde-vragen", "verzending", "retourneren", "privacy", "cookies", "algemene-voorwaarden"]);
@@ -51,16 +52,17 @@ export default async function ContentPage({ params }: { params: Promise<{ page: 
       </>
     );
   }
+  const t = await getT();
   const aside =
     page === "over-ons" ? (
       <div className="lg:sticky lg:top-28">
         <div className="arch relative aspect-[4/5] bg-ivory">
-          <Image quality={85} src="/images/products/kayseri-mantisi-3.jpg" alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
+          <Image quality={85} src="/images/products/kayseri-mantisi-3.jpg" alt={t("pages.aboutImageAlt")} fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
         </div>
         <div className="mt-8 bg-ink p-8 text-white">
           <p className="font-display text-2xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
-          <p className="mt-2 text-sm text-white/70">Mantı is niet ons bijbaantje, het is ons enige vak.</p>
-          <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze producten</Link>
+          <p className="mt-2 text-sm text-white/70">{t("pages.aboutQuoteSub")}</p>
+          <Link href="/winkel" className="btn btn-primary mt-6">{t("pages.discoverProducts")}</Link>
         </div>
       </div>
     ) : undefined;

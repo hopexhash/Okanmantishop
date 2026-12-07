@@ -4,24 +4,28 @@ import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ContactForm } from "@/components/store/contact-form";
 import { SitOnEdge } from "@/components/mascot/scenes";
 import { IconClock, IconFacebook, IconInstagram, IconMail, IconPhone, IconPin } from "@/components/icons";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Neem contact op met Okan Foods in Amsterdam. Vragen of suggesties over onze producten? Mail, bel of stuur een bericht.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("contact.metaTitle"),
+    description: t("contact.metaDescription"),
+    alternates: { canonical: "/contact" },
+  };
+}
 
 export default async function ContactPage() {
-  const s = await getSettings();
+  const [s, t] = await Promise.all([getSettings(), getT()]);
   const b = s.business;
   return (
     <div className="container-x pb-10 pt-8">
-      <Breadcrumbs items={[{ name: "Contact", path: "/contact" }]} />
+      <Breadcrumbs items={[{ name: t("contact.breadcrumb"), path: "/contact" }]} />
       <div className="mt-10 grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="eyebrow eyebrow-rule">İletişim · Contact</p>
-          <h1 className="display-lg mt-4">We horen graag van je.</h1>
-          <p className="mt-5 text-lg text-ink-soft">Heb je een vraag of suggestie over onze producten? Schrijf ons gerust.</p>
+          <p className="eyebrow eyebrow-rule">{t("contact.eyebrow")}</p>
+          <h1 className="display-lg mt-4">{t("contact.title")}</h1>
+          <p className="mt-5 text-lg text-ink-soft">{t("contact.intro")}</p>
           <ul className="mt-10 space-y-6">
             <li className="flex gap-4">
               <IconPin className="mt-1 flex-none text-red" />
@@ -55,8 +59,8 @@ export default async function ContactPage() {
         <div className="lg:col-span-6 lg:col-start-7">
           <div className="relative mt-28 rounded-sm bg-ivory p-7 sm:p-10 lg:mt-36">
             <SitOnEdge size="clamp(7.5rem, 10vw, 11rem)" className="right-6" bubble="Merhaba!" bubbleSide="left" />
-            <p className="font-display text-3xl">Stuur een bericht</p>
-            <p className="mt-2 text-sm text-stone">We reageren zo snel mogelijk tijdens onze openingstijden.</p>
+            <p className="font-display text-3xl">{t("contact.formTitle")}</p>
+            <p className="mt-2 text-sm text-stone">{t("contact.formIntro")}</p>
             <ContactForm />
           </div>
         </div>

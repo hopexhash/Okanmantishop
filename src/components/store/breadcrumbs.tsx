@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { IconChevron } from "../icons";
+import { getT } from "@/i18n/server";
 
-export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
-  const all = [{ name: "Home", path: "/" }, ...items];
+export async function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+  const t = await getT();
+  const all = [{ name: t("common.home"), path: "/" }, ...items];
   return (
     <>
-      <nav aria-label="Kruimelpad" className="text-xs text-stone">
+      <nav aria-label={t("common.breadcrumb")} className="text-xs text-stone">
         <ol className="flex flex-wrap items-center gap-1.5">
           {all.map((it, i) => (
             <li key={it.path} className="flex items-center gap-1.5">

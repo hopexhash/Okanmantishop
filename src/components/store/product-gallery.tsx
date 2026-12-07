@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconChevron, IconClose, IconPlus } from "../icons";
+import { useT } from "@/i18n/client";
 
 type Img = { url: string; alt: string };
 
 export function ProductGallery({ images, name }: { images: Img[]; name: string }) {
+  const t = useT();
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const [lightbox, setLightbox] = useState(false);
@@ -45,7 +47,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
       <div className="relative -mx-[clamp(1.15rem,4vw,3rem)] lg:hidden">
         <div ref={scroller} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {list.map((img, n) => (
-            <button key={n} type="button" onClick={() => { setI(n); setLightbox(true); }} className="relative aspect-square w-full flex-none snap-center bg-ivory" aria-label={`Afbeelding ${n + 1} vergroten`}>
+            <button key={n} type="button" onClick={() => { setI(n); setLightbox(true); }} className="relative aspect-square w-full flex-none snap-center bg-ivory" aria-label={t("product.enlargeImage", { n: n + 1 })}>
               {img.url && <Image quality={85} src={img.url} alt={img.alt || name} fill priority={n === 0} sizes="100vw" className={isPack(img.url) ? "object-contain p-8" : "object-cover"} />}
             </button>
           ))}
@@ -61,13 +63,13 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
 
       {/* Desktop: thumbnails + zoom */}
       <div className="hidden gap-4 lg:grid lg:grid-cols-[5rem_1fr]">
-        <ul className="no-scrollbar flex max-h-[38rem] flex-col gap-3 overflow-y-auto" aria-label="Productafbeeldingen">
+        <ul className="no-scrollbar flex max-h-[38rem] flex-col gap-3 overflow-y-auto" aria-label={t("product.productImages")}>
           {list.map((img, n) => (
             <li key={n}>
               <button
                 type="button"
                 onClick={() => setI(n)}
-                aria-label={`Toon afbeelding ${n + 1}`}
+                aria-label={t("product.showImage", { n: n + 1 })}
                 aria-current={n === i}
                 className={`relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-ivory ring-offset-2 ring-offset-paper transition ${n === i ? "ring-[1.5px] ring-red" : "opacity-70 hover:opacity-100"}`}
               >
@@ -103,20 +105,20 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
           </span>
           {list.length > 1 && (
             <>
-              <button type="button" onClick={(e) => { e.stopPropagation(); go(i - 1); }} className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 rotate-180 items-center justify-center rounded-full bg-white/90 opacity-0 shadow transition-opacity group-hover:opacity-100" aria-label="Vorige afbeelding"><IconChevron size={18} /></button>
-              <button type="button" onClick={(e) => { e.stopPropagation(); go(i + 1); }} className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 opacity-0 shadow transition-opacity group-hover:opacity-100" aria-label="Volgende afbeelding"><IconChevron size={18} /></button>
+              <button type="button" onClick={(e) => { e.stopPropagation(); go(i - 1); }} className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 rotate-180 items-center justify-center rounded-full bg-white/90 opacity-0 shadow transition-opacity group-hover:opacity-100" aria-label={t("product.prevImage")}><IconChevron size={18} /></button>
+              <button type="button" onClick={(e) => { e.stopPropagation(); go(i + 1); }} className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 opacity-0 shadow transition-opacity group-hover:opacity-100" aria-label={t("product.nextImage")}><IconChevron size={18} /></button>
             </>
           )}
         </div>
       </div>
 
       {lightbox && (
-        <div role="dialog" aria-modal="true" aria-label={`${name} afbeeldingen`} className="fixed inset-0 z-[80] flex animate-fade-in items-center justify-center bg-ink/95 p-4">
-          <button type="button" onClick={() => setLightbox(false)} className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center text-white" aria-label="Sluiten"><IconClose size={26} /></button>
+        <div role="dialog" aria-modal="true" aria-label={t("product.imagesOf", { name })} className="fixed inset-0 z-[80] flex animate-fade-in items-center justify-center bg-ink/95 p-4">
+          <button type="button" onClick={() => setLightbox(false)} className="absolute right-4 top-4 inline-flex h-12 w-12 items-center justify-center text-white" aria-label={t("product.close")}><IconClose size={26} /></button>
           {list.length > 1 && (
             <>
-              <button type="button" onClick={() => go(i - 1)} className="absolute left-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 rotate-180 items-center justify-center text-white sm:left-6" aria-label="Vorige"><IconChevron size={28} /></button>
-              <button type="button" onClick={() => go(i + 1)} className="absolute right-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white sm:right-6" aria-label="Volgende"><IconChevron size={28} /></button>
+              <button type="button" onClick={() => go(i - 1)} className="absolute left-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 rotate-180 items-center justify-center text-white sm:left-6" aria-label={t("product.previous")}><IconChevron size={28} /></button>
+              <button type="button" onClick={() => go(i + 1)} className="absolute right-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center text-white sm:right-6" aria-label={t("product.next")}><IconChevron size={28} /></button>
             </>
           )}
           <div className="relative h-[80vh] w-full max-w-4xl">

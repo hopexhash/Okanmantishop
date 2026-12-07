@@ -17,12 +17,13 @@ import { ProductPresenter } from "@/components/mascot/product-presenter";
 import { ProductCard, formatWeight } from "@/components/store/product-card";
 import { RecentlyViewed } from "@/components/store/recently-viewed";
 import { ReviewForm } from "@/components/store/review-form";
+import { getIntlLocale, getT } from "@/i18n/server";
 import { IconClock, IconInfo, IconPot, IconShield, IconSnow, IconStar, IconTruck } from "@/components/icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProductBySlug(slug);
-  if (!p) return { title: "Product niet gevonden" };
+  if (!p) return { title: (await getT())("product.notFound") };
   const desc = p.seoDescription || truncate(p.shortDescription || p.description || "", 160);
   return {
     title: p.seoTitle || p.name,
@@ -42,12 +43,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = await getProductBySlug(slug);
   if (!p) notFound();
 
-  const [user, settings, related, together, reviews] = await Promise.all([
+  const [user, settings, related, together, reviews, t, intl] = await Promise.all([
     getCurrentUser(),
     getSettings(),
     getRelatedProducts(p.id, p.categoryId, 4),
     getFrequentlyBoughtTogether(p.id, 3),
     getApprovedReviews(p.id),
+    getT(),
+    getIntlLocale(),
   ]);
   let canReview = false;
   let alreadyReviewed = false;
@@ -63,44 +66,44 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const n = p.nutrition ?? {};
   const nutritionRows = (
     [
-      ["Energie", [n.energyKj && `${n.energyKj} kJ`, n.energyKcal && `${n.energyKcal} kcal`].filter(Boolean).join(" / ")],
-      ["Vetten", n.fat],
-      ["waarvan verzadigd", n.saturatedFat],
-      ["Koolhydraten", n.carbohydrates],
-      ["waarvan suikers", n.sugars],
-      ["Vezels", n.fibre],
-      ["Eiwitten", n.protein],
-      ["Zout", n.salt],
-    ] as [string, string | undefined][]
+      [t("product.nutEnergy"), [n.energyKj && `${n.energyKj} kJ`, n.energyKcal && `${n.energyKcal} kcal`].filter(Boolean).join(" / ")],
+      [t("product.nutFat"), n.fat],
+      [t("product.nutSaturated"), n.saturatedFat, true],
+      [t("product.nutCarbs"), n.carbohydrates],
+      [t("product.nutSugars"), n.sugars, true],
+      [t("product.nutFibre"), n.fibre],
+      [t("product.nutProtein"), n.protein],
+      [t("product.nutSalt"), n.salt],
+    ] as [string, string | undefined, boolean?][]
   ).filter(([, v]) => v);
 
   const sections: { id: string; title: string; content: React.ReactNode }[] = [];
   if (p.description)
-    sections.push({ id: "beschrijving", title: "Beschrijving", content: p.description.split(/\n{2,}/).map((para, i) => <p key={i} className="mb-4 last:mb-0">{para}</p>) });
-  if (p.ingredients) sections.push({ id: "ingredienten", title: "Ingrediënten", content: <p>{p.ingredients}</p> });
+    sections.push({ id: "beschrijving", title: t("product.secDescription"), content: p.description.split(/\n{2,}/).map((para, i) => <p key={i} className="mb-4 last:mb-0">{para}</p>) });
+  if (p.ingredients) sections.push({ id: "ingredienten", title: t("product.secIngredients"), content: <p>{p.ingredients}</p> });
   if (p.allergens || p.mayContain)
     sections.push({
       id: "allergenen",
-      title: "Allergenen",
+      title: t("product.secAllergens"),
       content: (
         <div className="space-y-3">
-          {p.allergens && <p><strong className="text-ink">Bevat:</strong> {p.allergens}</p>}
-          {p.mayContain && <p><strong className="text-ink">Kan sporen bevatten van:</strong> {p.mayContain}</p>}
-          <p className="flex gap-2 rounded-sm bg-ivory p-3 text-sm"><IconInfo size={18} className="flex-none text-red" /> Controleer altijd het etiket op de verpakking. Heb je een allergie en twijfel je? <Link href="/contact" className="link-red">Neem contact op</Link>.</p>
+          {p.allergens && <p><strong className="text-ink">{t("product.contains")}</strong> {p.allergens}</p>}
+          {p.mayContain && <p><strong className="text-ink">{t("product.mayContain")}</strong> {p.mayContain}</p>}
+          <p className="flex gap-2 rounded-sm bg-ivory p-3 text-sm"><IconInfo size={18} className="flex-none text-red" /> {t("product.allergyNote")} <Link href="/contact" className="link-red">{t("product.contactUs")}</Link>.</p>
         </div>
       ),
     });
   if (nutritionRows.length)
     sections.push({
       id: "voedingswaarden",
-      title: "Voedingswaarden",
+      title: t("product.secNutrition"),
       content: (
         <table className="w-full max-w-md text-sm">
-          <caption className="mb-2 text-left text-stone">Gemiddelde voedingswaarde per {n.per || "100 g"}</caption>
+          <caption className="mb-2 text-left text-stone">{t("product.nutritionCaption", { per: n.per || "100 g" })}</caption>
           <tbody>
-            {nutritionRows.map(([k, v]) => (
+            {nutritionRows.map(([k, v, sub]) => (
               <tr key={k} className="border-b border-line">
-                <th scope="row" className={`py-2 text-left font-normal ${k.startsWith("waarvan") ? "pl-4 text-stone" : ""}`}>{k}</th>
+                <th scope="row" className={`py-2 text-left font-normal ${sub ? "pl-4 text-stone" : ""}`}>{k}</th>
                 <td className="py-2 text-right">{v}</td>
               </tr>
             ))}
@@ -111,7 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (p.preparation)
     sections.push({
       id: "bereiding",
-      title: "Bereiding",
+      title: t("product.secPreparation"),
       content: (
         <div>
           <p>{p.preparation}</p>
@@ -119,14 +122,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       ),
     });
-  if (p.storage) sections.push({ id: "bewaren", title: "Bewaren", content: <p>{p.storage}</p> });
+  if (p.storage) sections.push({ id: "bewaren", title: t("product.secStorage"), content: <p>{p.storage}</p> });
 
   return (
     <>
       <div className="container-x pb-6 pt-6">
         <Breadcrumbs
           items={[
-            { name: "Winkel", path: "/winkel" },
+            { name: t("shop.breadcrumb"), path: "/winkel" },
             ...(p.category ? [{ name: p.category.name, path: `/categorie/${p.category.slug}` }] : []),
             { name: p.name, path: `/product/${p.slug}` },
           ]}
@@ -145,14 +148,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {p.rating && (
             <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm">
               <span className="flex text-red" aria-hidden>{[1, 2, 3, 4, 5].map((s) => <IconStar key={s} size={16} filled={p.rating!.average >= s - 0.25} />)}</span>
-              <span>{p.rating.average.toLocaleString("nl-NL")} · {p.rating.count} {p.rating.count === 1 ? "review" : "reviews"}</span>
+              <span>{p.rating.average.toLocaleString(intl)} · {t(p.rating.count === 1 ? "product.reviewCountOne" : "product.reviewCount", { n: p.rating.count })}</span>
             </a>
           )}
           {p.shortDescription && <p className="mt-5 text-lg text-ink-soft">{p.shortDescription}</p>}
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {p.temperature === "frozen" && <li className="badge badge-outline"><IconSnow size={14} className="text-red" /> Diepvries</li>}
-            {p.temperature === "chilled" && <li className="badge badge-outline">Gekoeld</li>}
+            {p.temperature === "frozen" && <li className="badge badge-outline"><IconSnow size={14} className="text-red" /> {t("product.frozen")}</li>}
+            {p.temperature === "chilled" && <li className="badge badge-outline">{t("product.chilled")}</li>}
             {size && <li className="badge badge-outline">{size}</li>}
             {minutes && <li className="badge badge-outline"><IconClock size={14} className="text-red" /> {minutes}</li>}
             {p.dietary.map((d) => <li key={d} className="badge badge-outline capitalize">{d}</li>)}
@@ -187,22 +190,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <li className="flex gap-3">
               <IconTruck size={20} className="flex-none text-red" />
               <span>
-                <strong className="block text-ink">Bezorging</strong>
+                <strong className="block text-ink">{t("product.delivery")}</strong>
                 {p.temperature === "frozen"
-                  ? "Diepvriesproduct: we verzenden alleen met methoden die geschikt zijn voor bevroren producten. "
+                  ? `${t("product.frozenShippingNote")} `
                   : ""}
-                Beschikbare verzendmethoden en kosten zie je bij het afrekenen. <Link href="/verzending" className="link-red">Meer over verzending</Link>
+                {t("product.shippingNote")} <Link href="/verzending" className="link-red">{t("product.moreAboutShipping")}</Link>
               </span>
             </li>
             {p.preparation && (
               <li className="flex gap-3">
                 <IconPot size={20} className="flex-none text-red" />
-                <span><strong className="block text-ink">Bereiding</strong>{truncate(p.preparation, 140)} <a href="#bereiding" className="link-red">Lees meer</a></span>
+                <span><strong className="block text-ink">{t("product.secPreparation")}</strong>{truncate(p.preparation, 140)} <a href="#bereiding" className="link-red">{t("product.readMore")}</a></span>
               </li>
             )}
             <li className="flex gap-3">
               <IconShield size={20} className="flex-none text-red" />
-              <span><strong className="block text-ink">Helal</strong>Sinds onze oprichting houden we vast aan ons helal-principe.</span>
+              <span><strong className="block text-ink">{t("product.helal")}</strong>{t("product.helalNote")}</span>
             </li>
           </ul>
         </div>
@@ -210,9 +213,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Details */}
       {sections.length > 0 && (
-        <section className="border-t border-line bg-ivory py-16 lg:py-20" aria-label="Productinformatie">
+        <section className="border-t border-line bg-ivory py-16 lg:py-20" aria-label={t("product.productInfo")}>
           <div className="container-x grid gap-10 lg:grid-cols-12">
-            <nav className="hidden lg:col-span-3 lg:block" aria-label="Productinformatie">
+            <nav className="hidden lg:col-span-3 lg:block" aria-label={t("product.productInfo")}>
               <ul className="sticky top-28 space-y-2">
                 {sections.map((s) => (
                   <li key={s.id}><a href={`#${s.id}`} className="text-sm font-semibold uppercase tracking-[0.14em] text-stone hover:text-red">{s.title}</a></li>
@@ -237,8 +240,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Frequently bought together (only real purchase data) */}
       {together.length > 0 && (
         <section className="container-x py-16" aria-labelledby="fbt">
-          <p className="eyebrow eyebrow-rule">Vaak samen gekocht</p>
-          <h2 id="fbt" className="display-md mt-4 mb-10">Maak je bestelling compleet</h2>
+          <p className="eyebrow eyebrow-rule">{t("product.fbtEyebrow")}</p>
+          <h2 id="fbt" className="display-md mt-4 mb-10">{t("product.fbtTitle")}</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
             {together.map((r, i) => <ProductCard key={r.id} p={r} index={i} />)}
           </div>
@@ -249,21 +252,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section id="reviews" className="container-x scroll-mt-28 py-16" aria-labelledby="rev">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow eyebrow-rule">Reviews</p>
-            <h2 id="rev" className="display-md mt-4">Wat klanten zeggen</h2>
+            <p className="eyebrow eyebrow-rule">{t("product.reviewsEyebrow")}</p>
+            <h2 id="rev" className="display-md mt-4">{t("product.reviewsTitle")}</h2>
             {p.rating ? (
-              <p className="mt-4 flex items-center gap-2"><IconStar className="text-red" /> <span className="font-display text-3xl">{p.rating.average.toLocaleString("nl-NL")}</span> <span className="text-stone">/ 5 · {p.rating.count} reviews</span></p>
+              <p className="mt-4 flex items-center gap-2"><IconStar className="text-red" /> <span className="font-display text-3xl">{p.rating.average.toLocaleString(intl)}</span> <span className="text-stone">{t("product.ratingOutOf", { n: p.rating.count })}</span></p>
             ) : (
-              <p className="mt-4 text-stone">Er zijn nog geen reviews voor dit product.</p>
+              <p className="mt-4 text-stone">{t("product.noReviews")}</p>
             )}
           </div>
           <div className="space-y-6 lg:col-span-8">
             {reviews.map((r) => (
               <article key={r.id} className="border-b border-line pb-6">
-                <div className="flex text-red" aria-label={`${r.rating} van 5 sterren`}>{[1, 2, 3, 4, 5].map((s) => <IconStar key={s} size={16} filled={r.rating >= s} />)}</div>
+                <div className="flex text-red" aria-label={t("product.starsAria", { n: r.rating })}>{[1, 2, 3, 4, 5].map((s) => <IconStar key={s} size={16} filled={r.rating >= s} />)}</div>
                 {r.title && <h3 className="mt-2 font-display text-xl">{r.title}</h3>}
                 <p className="mt-2 text-ink-soft">{r.body}</p>
-                <p className="mt-2 text-xs text-stone">{r.authorName} · {r.createdAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })} · Geverifieerde koper</p>
+                <p className="mt-2 text-xs text-stone">{r.authorName} · {r.createdAt.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric" })} · {t("product.verifiedBuyer")}</p>
               </article>
             ))}
             {canReview ? (
@@ -271,10 +274,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ) : (
               <p className="text-sm text-stone">
                 {alreadyReviewed
-                  ? "Bedankt, je hebt dit product al beoordeeld."
+                  ? t("product.alreadyReviewed")
                   : user
-                    ? "Je kunt een review schrijven nadat je dit product hebt gekocht."
-                    : <>Heb je dit product gekocht? <Link href={`/account/inloggen?next=/product/${p.slug}%23reviews`} className="link-red">Log in</Link> om een review te schrijven.</>}
+                    ? t("product.reviewAfterPurchase")
+                    : <>{t("product.loginPromptBefore")} <Link href={`/account/inloggen?next=/product/${p.slug}%23reviews`} className="link-red">{t("product.loginLink")}</Link> {t("product.loginPromptAfter")}</>}
               </p>
             )}
           </div>
@@ -284,8 +287,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section className="border-t border-line py-16" aria-labelledby="rel">
           <div className="container-x">
-            <p className="eyebrow eyebrow-rule">Ontdek ook</p>
-            <h2 id="rel" className="display-md mt-4 mb-10">Gerelateerde producten</h2>
+            <p className="eyebrow eyebrow-rule">{t("product.relatedEyebrow")}</p>
+            <h2 id="rel" className="display-md mt-4 mb-10">{t("product.relatedTitle")}</h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
               {related.map((r, i) => <ProductCard key={r.id} p={r} index={i} />)}
             </div>

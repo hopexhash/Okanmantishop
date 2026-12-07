@@ -4,20 +4,24 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
-import { getBaseSettings, saveSetting, type SettingsKey } from "@/lib/settings";
+import { getBaseSettings, getSettingsFor, saveSetting, saveSettingTranslation, type SettingsKey } from "@/lib/settings";
 import { CONTENT_SECTIONS, SETTINGS_SECTIONS } from "@/lib/settings-fields";
 import { saveImage } from "@/lib/uploads";
-import { bool, fail, opt, str, type AdminState } from "./util";
+import { bool, fail, opt, str, translationsFrom, type AdminState } from "./util";
 
 export async function saveSettingsSection(_prev: AdminState, fd: FormData): Promise<AdminState> {
   const key = str(fd, "_section") as SettingsKey;
   const spec = [...CONTENT_SECTIONS, ...SETTINGS_SECTIONS].find((s) => s.key === key);
   if (!spec) return fail("Onbekende sectie.");
   await requireAdmin({ adminOnly: SETTINGS_SECTIONS.includes(spec) });
-  const current = (await getBaseSettings())[key] as Record<string, unknown>;
-  const value: Record<string, unknown> = { ...current };
+  const lang = str(fd, "_lang");
+  const translating = lang === "en" || lang === "tr";
+  const current = (translating ? (await getSettingsFor(lang))[key] : (await getBaseSettings())[key]) as Record<string, unknown>;
+  const value: Record<string, unknown> = translating ? {} : { ...current };
   const errors: Record<string, string> = {};
   for (const f of spec.fields) {
+    // Translations only cover text; toggles, links, images and numbers stay shared with Dutch.
+    if (translating && !["text", "textarea", "list", "pairs"].includes(f.type)) continue;
     const raw = str(fd, f.key, f.max ?? 5000);
     switch (f.type) {
       case "bool":
@@ -69,6 +73,13 @@ export async function saveSettingsSection(_prev: AdminState, fd: FormData): Prom
     }
   }
   if (Object.keys(errors).length) return fail("Controleer de gemarkeerde velden.", errors);
+  if (translating) {
+    // Empty translations fall back to the Dutch text.
+    for (const [k, v] of Object.entries(value)) if (v === "" || (Array.isArray(v) && !v.length)) delete value[k];
+    await saveSettingTranslation(lang, key, value);
+    revalidatePath("/", "layout");
+    return { ok: true, message: `${spec.title} (${lang.toUpperCase()}) opgeslagen.` };
+  }
   await saveSetting(key, value as never);
   revalidatePath("/", "layout");
   return { ok: true, message: `${spec.title} opgeslagen.` };
@@ -81,7 +92,7 @@ export async function saveContentPage(_prev: AdminState, fd: FormData): Promise<
   if (!title) return fail("Vul een titel in.", { title: "Vul een titel in." });
   const [p] = await db
     .update(schema.contentPages)
-    .set({ title, intro: opt(fd, "intro", 2000), body: str(fd, "body", 100000), isDraft: bool(fd, "isDraft"), seoTitle: opt(fd, "seoTitle", 200), seoDescription: opt(fd, "seoDescription", 320) })
+    .set({ title, intro: opt(fd, "intro", 2000), body: str(fd, "body", 100000), isDraft: bool(fd, "isDraft"), seoTitle: opt(fd, "seoTitle", 200), seoDescription: opt(fd, "seoDescription", 320), translations: translationsFrom(fd, ["title", "intro", "body", "seoTitle", "seoDescription"]) })
     .where(eq(schema.contentPages.id, id))
     .returning({ slug: schema.contentPages.slug });
   if (!p) return fail("Pagina niet gevonden.");

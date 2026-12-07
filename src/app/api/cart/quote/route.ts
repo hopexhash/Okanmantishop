@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { quoteCart } from "@/lib/checkout";
+import { getT } from "@/i18n/server";
 
 const bodySchema = z.object({
   items: z
@@ -14,7 +15,7 @@ const bodySchema = z.object({
 
 export async function POST(req: NextRequest) {
   const parsed = bodySchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Ongeldige aanvraag" }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: (await getT())("errors.invalidRequest") }, { status: 400 });
   const { items, ...opts } = parsed.data;
   const quote = await quoteCart(items, opts);
   return NextResponse.json(quote, { headers: { "Cache-Control": "no-store" } });

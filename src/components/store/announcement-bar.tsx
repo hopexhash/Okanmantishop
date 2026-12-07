@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useT } from "@/i18n/client";
 
 export function AnnouncementBar({ messages, link }: { messages: string[]; link: string }) {
+  const t = useT();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (messages.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -17,7 +19,7 @@ export function AnnouncementBar({ messages, link }: { messages: string[]; link: 
     </span>
   );
   return (
-    <div className="bg-ink text-white" role="region" aria-label="Aankondiging">
+    <div className="bg-ink text-white" role="region" aria-label={t("common.announcement")}>
       <div className="container-x flex h-9 items-center justify-center text-[0.72rem] font-semibold tracking-[0.18em] uppercase">
         {link ? (
           <Link href={link} className="hover:opacity-80 transition-opacity" aria-live="polite">

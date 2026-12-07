@@ -11,11 +11,13 @@ import { QuantityStepper } from "./quantity";
 import { useShop } from "./shop-state";
 import { useQuote } from "./use-quote";
 import { TotalsTable } from "./order-summary";
+import { useT } from "@/i18n/client";
 
 const DISCOUNT_KEY = "om_discount";
 
 export function CartView() {
   const { cart, setQuantity, removeFromCart, replaceCart, ready } = useShop();
+  const t = useT();
   const restoreToken = useSearchParams().get("herstel");
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
   useEffect(() => {
@@ -25,8 +27,8 @@ export function CartView() {
       .then((d: { items?: typeof cart }) => {
         if (d.items?.length) {
           replaceCart(d.items);
-          setRestoreMsg("Je winkelwagen is hersteld.");
-        } else setRestoreMsg("Deze winkelwagen is niet meer beschikbaar.");
+          setRestoreMsg(t("cart.restored"));
+        } else setRestoreMsg(t("cart.restoreUnavailable"));
         window.history.replaceState(null, "", "/winkelwagen");
       })
       .catch(() => {});
@@ -52,10 +54,10 @@ export function CartView() {
   if (cart.length === 0)
     return (
       <div role="status" className="rounded-sm border border-dashed border-line px-6 py-20 text-center">
-        <OkanMascot pose="rest" size="10rem" interactive label="Okan doet een dutje. Tik om hem wakker te maken" className="mx-auto mb-6" />
-        <p className="font-display text-3xl">Je winkelwagen is leeg</p>
-        <p className="mt-2 text-stone">Ontdek onze Turkse specialiteiten en vind je nieuwe favoriet.</p>
-        <Link href="/winkel" className="btn btn-primary mt-8">Ontdek onze producten</Link>
+        <OkanMascot pose="rest" size="10rem" interactive label={t("cart.mascotNap")} className="mx-auto mb-6" />
+        <p className="font-display text-3xl">{t("cart.empty")}</p>
+        <p className="mt-2 text-stone">{t("cart.emptyText")}</p>
+        <Link href="/winkel" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
       </div>
     );
 
@@ -64,7 +66,7 @@ export function CartView() {
       {restoreMsg && <p role="status" className="rounded-sm bg-ivory p-4 text-sm font-semibold lg:col-span-12">{restoreMsg}</p>}
       <div className="lg:col-span-7">
         <div className="hidden grid-cols-[1fr_auto_6rem] gap-6 border-b border-line pb-3 text-xs font-semibold uppercase tracking-[0.14em] text-stone sm:grid">
-          <span>Product</span><span>Aantal</span><span className="text-right">Totaal</span>
+          <span>{t("cart.colProduct")}</span><span>{t("cart.colQuantity")}</span><span className="text-right">{t("cart.colTotal")}</span>
         </div>
         <ul className="divide-y divide-line">
           {cart.map((item) => {
@@ -77,14 +79,14 @@ export function CartView() {
                 <div>
                   <Link href={`/product/${item.slug}`} className="font-display text-xl leading-tight hover:text-red">{item.name}</Link>
                   <p className="text-sm text-stone">{formatPrice(line?.unitPrice ?? item.unitPrice)}{item.packageSize ? ` · ${item.packageSize}` : ""}</p>
-                  {line?.temperature === "frozen" && <p className="mt-1 flex items-center gap-1 text-xs text-stone"><IconSnow size={12} /> Diepvries</p>}
+                  {line?.temperature === "frozen" && <p className="mt-1 flex items-center gap-1 text-xs text-stone"><IconSnow size={12} /> {t("cart.frozen")}</p>}
                   {line?.issue && <p className="mt-1 text-xs font-semibold text-red">{line.issue}</p>}
                   <button type="button" onClick={() => removeFromCart(item.productId, item.variantId)} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-stone hover:text-red">
-                    <IconTrash size={14} /> Verwijderen
+                    <IconTrash size={14} /> {t("cart.remove")}
                   </button>
                 </div>
                 <div className="flex items-center justify-between sm:block">
-                  <QuantityStepper size="sm" value={item.quantity} max={line?.maxQuantity ?? 99} onChange={(n) => setQuantity(item.productId, item.variantId, n)} label={`Aantal ${item.name}`} />
+                  <QuantityStepper size="sm" value={item.quantity} max={line?.maxQuantity ?? 99} onChange={(n) => setQuantity(item.productId, item.variantId, n)} label={t("cart.quantityOf", { name: item.name })} />
                   <p className="font-semibold sm:hidden">{formatPrice((line?.unitPrice ?? item.unitPrice) * item.quantity)}</p>
                 </div>
                 <p className="hidden text-right font-semibold sm:block">{formatPrice((line?.unitPrice ?? item.unitPrice) * item.quantity)}</p>
@@ -93,12 +95,12 @@ export function CartView() {
           })}
         </ul>
         {quote?.removed.map((r) => <p key={r.productId} className="mt-2 rounded-sm bg-ivory p-3 text-sm text-red">{r.reason}</p>)}
-        <Link href="/winkel" className="mt-6 inline-block text-sm font-semibold link-underline">← Verder winkelen</Link>
+        <Link href="/winkel" className="mt-6 inline-block text-sm font-semibold link-underline">← {t("cart.continueShopping")}</Link>
       </div>
 
       <aside className="lg:col-span-5">
         <div className="rounded-sm bg-ivory p-7 lg:sticky lg:top-28">
-          <p className="font-display text-2xl">Overzicht</p>
+          <p className="font-display text-2xl">{t("cart.summary")}</p>
           <form
             className="mt-6 flex gap-2"
             onSubmit={(e) => {
@@ -107,18 +109,18 @@ export function CartView() {
               if (!code.trim()) sessionStorage.removeItem(DISCOUNT_KEY);
             }}
           >
-            <label htmlFor="dc" className="sr-only">Kortingscode</label>
-            <input id="dc" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Kortingscode" className="field uppercase" aria-invalid={!!quote?.discountError} />
-            <button type="submit" className="btn btn-dark btn-sm h-12">Toepassen</button>
+            <label htmlFor="dc" className="sr-only">{t("cart.discountCode")}</label>
+            <input id="dc" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder={t("cart.discountCode")} className="field uppercase" aria-invalid={!!quote?.discountError} />
+            <button type="submit" className="btn btn-dark btn-sm h-12">{t("cart.apply")}</button>
           </form>
           {applied && quote?.discountError && <p className="field-error" role="alert">{quote.discountError}</p>}
-          {applied && quote?.discount && <p className="mt-2 text-sm font-semibold text-success">Kortingscode {quote.discount.code} toegepast.</p>}
+          {applied && quote?.discount && <p className="mt-2 text-sm font-semibold text-success">{t("cart.discountApplied", { code: quote.discount.code })}</p>}
           <div className="mt-6 border-t border-line pt-6">
             <TotalsTable quote={quote} loading={loading} />
           </div>
-          <p className="mt-3 text-xs text-stone">Verzendkosten worden berekend op basis van je adres bij het afrekenen.</p>
-          <Link href="/afrekenen" className="btn btn-primary btn-block mt-6">Veilig afrekenen</Link>
-          <p className="mt-4 flex items-center justify-center gap-2 text-xs text-stone"><IconShield size={16} /> Veilig betalen via Mollie</p>
+          <p className="mt-3 text-xs text-stone">{t("cart.shippingNote")}</p>
+          <Link href="/afrekenen" className="btn btn-primary btn-block mt-6">{t("cart.secureCheckout")}</Link>
+          <p className="mt-4 flex items-center justify-center gap-2 text-xs text-stone"><IconShield size={16} /> {t("cart.securePayMollie")}</p>
         </div>
       </aside>
     </div>

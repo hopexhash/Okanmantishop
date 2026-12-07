@@ -1,25 +1,30 @@
 import type { Metadata } from "next";
+import { getT } from "@/i18n/server";
 import { HeadingHop } from "@/components/mascot/scenes";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ProductListing, parseListingParams, type ListingSearchParams } from "@/components/store/product-listing";
 
-export const metadata: Metadata = {
-  title: "Winkel — Turkse specialiteiten online bestellen",
-  description: "Bekijk het volledige assortiment van Okan Foods: Turkse specialiteiten zoals Kayseri mantısı en patatesli hingel. Online bestellen.",
-  alternates: { canonical: "/winkel" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("shop.metaTitle"),
+    description: t("shop.metaDescription"),
+    alternates: { canonical: "/winkel" },
+  };
+}
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<ListingSearchParams> }) {
   const sp = await searchParams;
+  const t = await getT();
   return (
     <div className="container-x pb-10 pt-8">
-      <Breadcrumbs items={[{ name: "Winkel", path: "/winkel" }]} />
+      <Breadcrumbs items={[{ name: t("shop.breadcrumb"), path: "/winkel" }]} />
       <header className="mb-12 mt-8 max-w-3xl">
-        <p className="eyebrow eyebrow-rule">Het assortiment</p>
+        <p className="eyebrow eyebrow-rule">{t("shop.eyebrow")}</p>
         <HeadingHop reactToCards>
-          <h1 className="display-lg mt-4">Alle producten</h1>
+          <h1 className="display-lg mt-4">{t("shop.allProducts")}</h1>
         </HeadingHop>
-        <p className="mt-4 text-lg text-stone">Authentieke Turkse specialiteiten, met zorg gemaakt en klaar om van te genieten.</p>
+        <p className="mt-4 text-lg text-stone">{t("shop.intro")}</p>
       </header>
       <ProductListing query={parseListingParams(sp)} basePath="/winkel" />
     </div>

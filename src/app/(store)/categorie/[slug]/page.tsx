@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getT } from "@/i18n/server";
 import { HeadingHop } from "@/components/mascot/scenes";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -8,10 +9,10 @@ import { ProductListing, parseListingParams, type ListingSearchParams } from "@/
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const c = await getCategoryBySlug(slug);
-  if (!c) return { title: "Categorie niet gevonden" };
+  const [c, t] = await Promise.all([getCategoryBySlug(slug), getT()]);
+  if (!c) return { title: t("shop.categoryNotFound") };
   return {
-    title: c.seoTitle || `${c.name} bestellen`,
+    title: c.seoTitle || t("shop.categoryMetaTitle", { name: c.name }),
     description: c.seoDescription || c.description || undefined,
     alternates: { canonical: `/categorie/${c.slug}` },
     openGraph: { images: c.image ? [{ url: c.image }] : undefined },
@@ -22,13 +23,14 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   const [{ slug }, sp] = await Promise.all([params, searchParams]);
   const c = await getCategoryBySlug(slug);
   if (!c) notFound();
+  const t = await getT();
   return (
     <>
       <section className="border-b border-line bg-ivory">
         <div className="container-x grid items-center gap-10 py-10 lg:grid-cols-12 lg:py-14">
           <div className="lg:col-span-7">
-            <Breadcrumbs items={[{ name: "Winkel", path: "/winkel" }, { name: c.name, path: `/categorie/${c.slug}` }]} />
-            <p className="eyebrow eyebrow-rule mt-8">Categorie</p>
+            <Breadcrumbs items={[{ name: t("shop.breadcrumb"), path: "/winkel" }, { name: c.name, path: `/categorie/${c.slug}` }]} />
+            <p className="eyebrow eyebrow-rule mt-8">{t("shop.categoryEyebrow")}</p>
             <HeadingHop reactToCards>
               <h1 className="display-xl mt-4">{c.name}</h1>
             </HeadingHop>

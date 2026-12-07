@@ -1,7 +1,7 @@
 # Okan Mantı: webshop
 
-A complete e-commerce platform for **Okan Foods** (formerly Okan Mantı; Turkish food since 2002), built to replace www.okanmanti.nl.
-Storefront in Dutch, a full admin area, Mollie payments with verified webhooks, and transactional e-mail.
+A complete e-commerce platform for **Okan Foods** (formerly Okan Mantı; Turkish food since 2019), built to replace www.okanmanti.nl.
+Storefront in Dutch, English and Turkish, a full admin area, Mollie payments with verified webhooks, and transactional e-mail.
 
 > **Status:** technically complete and tested. Before launch, the business owner must fill in the data in
 > [Configuration before launch](#configuration-before-launch). Prices, weights, nutritional values, shipping costs
@@ -60,6 +60,7 @@ See **`.env.example`** for the full, documented list.
 | `DATABASE_POOL_MAX` | – | Connection pool size |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | – | First admin during `db:seed` |
 | `SITE_NOINDEX` | – | `1` = block search engines on every domain. Preview domains (`*.up.railway.app`) are always blocked |
+| `SITE_PASSWORD` | – | Pre-launch gate: shows the "Binnenkort open" page to everyone without the access code. Remove at launch |
 | `MOLLIE_API_BASE`, `DISABLE_RATE_LIMIT` | test only | Never set in production |
 
 Secrets live only in environment variables, never in the database or the browser bundle. The admin area shows
@@ -114,6 +115,15 @@ shipping restrictions, SEO, internal notes, "needs completion" markers) · categ
 track & trace, refunds, CSV) · customers · reviews (moderation) · discount codes · abandoned carts · homepage & website content ·
 pages (Markdown) · newsletter (CSV export, GDPR consent log) · contact messages · shipping (zones, postcodes, methods,
 free-shipping threshold, minimum order value, frozen/chilled) · settings · e-mail log · admin users.
+
+## Languages (NL / EN / TR)
+
+Dutch is the base language; visitors switch to English or Turkish in the header (cookie `om_locale`, no URL change).
+
+- Interface texts: `src/i18n/dict/*.ts` (one file per area, `nl` / `en` / `tr`). Server: `await getT()`; client: `useT()`.
+- Products, categories and pages: the **English / Türkçe** card in each admin editor. Empty fields fall back to Dutch.
+- Homepage & website texts: the language tabs on **Admin → Homepage & website**. Images, links and toggles are shared.
+- E-mails, the admin area and URLs stay Dutch.
 
 ## Brand mascot ("Okan")
 

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getDietaryOptions, getNavCategories, getPriceBounds, queryProducts, type ProductQuery, type SortKey } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
 import { ListingControls } from "./listing-controls";
+import { getT } from "@/i18n/server";
 
 export type ListingSearchParams = Record<string, string | string[] | undefined>;
 
@@ -31,6 +32,7 @@ export function parseListingParams(sp: ListingSearchParams): ProductQuery {
 export async function ProductListing({ query, basePath, lockedCategory }: { query: ProductQuery; basePath: string; lockedCategory?: string }) {
   const q = { ...query, category: lockedCategory ?? query.category };
   const [products, categories, bounds, dietary] = await Promise.all([queryProducts(q), getNavCategories(), getPriceBounds(), getDietaryOptions()]);
+  const t = await getT();
   const activeFilters = [q.minPrice != null, q.maxPrice != null, !!q.availability, !!q.temperature, !!q.dietary, !lockedCategory && !!q.category].filter(Boolean).length;
 
   return (
@@ -49,17 +51,17 @@ export async function ProductListing({ query, basePath, lockedCategory }: { quer
       <div className="lg:col-start-2">
         {products.length === 0 ? (
           <div className="rounded-sm border border-dashed border-line px-6 py-20 text-center">
-            <p className="font-display text-3xl">Geen producten gevonden</p>
+            <p className="font-display text-3xl">{t("shop.noProductsTitle")}</p>
             <p className="mx-auto mt-3 max-w-md text-stone">
-              {q.q ? <>We vonden niets voor “{q.q}”. </> : null}Pas je filters aan of bekijk ons volledige assortiment.
+              {q.q ? <>{t("shop.noResultsFor", { q: q.q })} </> : null}{t("shop.noProductsHint")}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href={basePath} className="btn btn-outline btn-sm">Filters wissen</Link>
-              <Link href="/winkel" className="btn btn-primary btn-sm">Alle producten</Link>
+              <Link href={basePath} className="btn btn-outline btn-sm">{t("shop.clearFilters")}</Link>
+              <Link href="/winkel" className="btn btn-primary btn-sm">{t("shop.allProducts")}</Link>
             </div>
             {categories.length > 0 && (
               <div className="mt-10">
-                <p className="eyebrow mb-3">Populaire categorieën</p>
+                <p className="eyebrow mb-3">{t("shop.popularCategories")}</p>
                 <div className="flex flex-wrap justify-center gap-2">
                   {categories.map((c) => (
                     <Link key={c.slug} href={`/categorie/${c.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-ink">{c.name}</Link>

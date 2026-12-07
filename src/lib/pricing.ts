@@ -42,16 +42,27 @@ export type ShippingMethodInput = {
   restrictedProductIds?: number[];
 };
 
+/**
+ * Optional translator for the visitor-facing reasons below (e.g. the result of getT()).
+ * Without one the Dutch source text is returned, so this module stays pure and testable.
+ */
+export type PricingT = (key: string, vars?: Record<string, string | number>) => string;
+
+const euro = (cents: number) => `€${(cents / 100).toFixed(2).replace(".", ",")}`;
+const msg = (t: PricingT | undefined, key: string, nl: string, vars?: Record<string, string | number>) => (t ? t(key, vars) : nl);
+
 export type DiscountCheck = { ok: true } | { ok: false; reason: string };
 
-export function validateDiscount(d: DiscountInput, subtotal: number, now = new Date()): DiscountCheck {
-  if (!d.isActive) return { ok: false, reason: "Deze kortingscode is niet actief." };
-  if (d.startsAt && now < d.startsAt) return { ok: false, reason: "Deze kortingscode is nog niet geldig." };
-  if (d.expiresAt && now > d.expiresAt) return { ok: false, reason: "Deze kortingscode is verlopen." };
+export function validateDiscount(d: DiscountInput, subtotal: number, now = new Date(), t?: PricingT): DiscountCheck {
+  if (!d.isActive) return { ok: false, reason: msg(t, "cart.discountInactive", "Deze kortingscode is niet actief.") };
+  if (d.startsAt && now < d.startsAt) return { ok: false, reason: msg(t, "cart.discountNotYetValid", "Deze kortingscode is nog niet geldig.") };
+  if (d.expiresAt && now > d.expiresAt) return { ok: false, reason: msg(t, "cart.discountExpired", "Deze kortingscode is verlopen.") };
   if (d.usageLimit != null && d.usageCount >= d.usageLimit)
-    return { ok: false, reason: "Deze kortingscode is niet meer beschikbaar." };
-  if (d.minOrderValue != null && subtotal < d.minOrderValue)
-    return { ok: false, reason: `Minimale bestelwaarde voor deze code: €${(d.minOrderValue / 100).toFixed(2).replace(".", ",")}.` };
+    return { ok: false, reason: msg(t, "cart.discountUsedUp", "Deze kortingscode is niet meer beschikbaar.") };
+  if (d.minOrderValue != null && subtotal < d.minOrderValue) {
+    const amount = euro(d.minOrderValue);
+    return { ok: false, reason: msg(t, "cart.discountMinOrder", `Minimale bestelwaarde voor deze code: ${amount}.`, { amount }) };
+  }
   return { ok: true };
 }
 
@@ -64,23 +75,23 @@ export function discountAmount(d: DiscountInput, subtotal: number): number {
 export type ShippingEligibility = { ok: true } | { ok: false; reason: string };
 
 /** Can this method carry every line in the cart (temperature + product restrictions + minimum)? */
-export function methodEligibility(m: ShippingMethodInput, lines: PricedLine[], subtotal: number): ShippingEligibility {
-  if (!m.isActive) return { ok: false, reason: "Niet beschikbaar" };
+export function methodEligibility(m: ShippingMethodInput, lines: PricedLine[], subtotal: number, t?: PricingT): ShippingEligibility {
+  if (!m.isActive) return { ok: false, reason: msg(t, "checkout.methodUnavailable", "Niet beschikbaar") };
   for (const l of lines) {
+    const name = l.name;
     if (l.temperature === "frozen" && !m.supportsFrozen)
-      return { ok: false, reason: `Niet geschikt voor diepvriesproducten (${l.name})` };
+      return { ok: false, reason: msg(t, "checkout.methodNoFrozen", `Niet geschikt voor diepvriesproducten (${name})`, { name }) };
     if (l.temperature === "chilled" && !m.supportsChilled)
-      return { ok: false, reason: `Niet geschikt voor gekoelde producten (${l.name})` };
+      return { ok: false, reason: msg(t, "checkout.methodNoChilled", `Niet geschikt voor gekoelde producten (${name})`, { name }) };
     if (l.temperature === "ambient" && !m.supportsAmbient)
-      return { ok: false, reason: `Niet geschikt voor ${l.name}` };
+      return { ok: false, reason: msg(t, "checkout.methodNotSuitable", `Niet geschikt voor ${name}`, { name }) };
     if (m.restrictedProductIds?.includes(l.productId))
-      return { ok: false, reason: `${l.name} kan niet met deze methode worden verzonden` };
+      return { ok: false, reason: msg(t, "checkout.methodRestricted", `${name} kan niet met deze methode worden verzonden`, { name }) };
   }
-  if (m.minOrderValue != null && subtotal < m.minOrderValue)
-    return {
-      ok: false,
-      reason: `Minimale bestelwaarde €${(m.minOrderValue / 100).toFixed(2).replace(".", ",")}`,
-    };
+  if (m.minOrderValue != null && subtotal < m.minOrderValue) {
+    const amount = euro(m.minOrderValue);
+    return { ok: false, reason: msg(t, "checkout.methodMinOrder", `Minimale bestelwaarde ${amount}`, { amount }) };
+  }
   return { ok: true };
 }
 

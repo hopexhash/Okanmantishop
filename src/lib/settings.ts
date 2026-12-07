@@ -231,16 +231,28 @@ export const getBaseSettings = cache(async (): Promise<SiteSettings> => {
  * Settings for the storefront in the visitor's language: Dutch base, overlaid with the default
  * English/Turkish texts and the admin's per-language edits ("i18n" row).
  */
-export const getSettings = cache(async (): Promise<SiteSettings> => {
+export const getSettings = cache(async (): Promise<SiteSettings> => getSettingsFor(await getLocale()));
+
+/** Settings in a specific language (used by the admin translation editor). */
+export async function getSettingsFor(locale: "nl" | "en" | "tr"): Promise<SiteSettings> {
   const base = await getBaseSettings();
-  const locale = await getLocale();
   if (locale === "nl") return base;
   let stored: Record<string, unknown> = {};
   try {
     stored = ((await getRawSetting("i18n")) as Record<string, unknown> | undefined) ?? {};
   } catch {}
   return merge(merge(base, DEFAULT_I18N[locale]), stored[locale]);
-});
+}
+
+/** Stores the translated text of one settings section ("i18n" row: { en: { hero: {...} }, tr: {...} }). */
+export async function saveSettingTranslation(locale: "en" | "tr", key: SettingsKey, value: Record<string, unknown>) {
+  const all = ((await getRawSetting("i18n")) as Record<string, Record<string, unknown>> | undefined) ?? {};
+  const next = { ...all, [locale]: { ...(all[locale] ?? {}), [key]: value } };
+  await db
+    .insert(schema.settings)
+    .values({ key: "i18n", value: next })
+    .onConflictDoUpdate({ target: schema.settings.key, set: { value: next, updatedAt: new Date() } });
+}
 
 export async function saveSetting<K extends SettingsKey>(key: K, value: SiteSettings[K]) {
   await db

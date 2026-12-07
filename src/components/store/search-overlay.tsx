@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { IconArrow, IconClose, IconSearch } from "../icons";
+import { useT } from "@/i18n/client";
 
 type Suggestion = { slug: string; name: string; image: string | null; price: number | null; category: string | null; packageSize: string | null };
 
@@ -18,6 +19,7 @@ export function SearchOverlay({
   onClose: () => void;
   categories: { slug: string; name: string }[];
 }) {
+  const tr = useT();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
@@ -70,7 +72,7 @@ export function SearchOverlay({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Zoeken">
+    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tr("search.dialogLabel")}>
       <div className="absolute inset-0 animate-fade-in bg-ink/45 backdrop-blur-[2px]" onClick={onClose} />
       <div className="relative animate-fade-up bg-paper shadow-[var(--shadow-lift)]">
         <div className="container-x py-5 sm:py-8">
@@ -92,7 +94,7 @@ export function SearchOverlay({
                 }
               }}
               type="search"
-              placeholder="Zoek op product, categorie of ingrediënt…"
+              placeholder={tr("search.placeholder")}
               className="min-w-0 flex-1 bg-transparent font-display text-2xl outline-none placeholder:text-stone/60 sm:text-4xl"
               role="combobox"
               aria-expanded={results.length > 0}
@@ -102,7 +104,7 @@ export function SearchOverlay({
               autoComplete="off"
               enterKeyHint="search"
             />
-            <button type="button" onClick={onClose} className="inline-flex h-11 w-11 items-center justify-center" aria-label="Zoeken sluiten">
+            <button type="button" onClick={onClose} className="inline-flex h-11 w-11 items-center justify-center" aria-label={tr("search.close")}>
               <IconClose />
             </button>
           </form>
@@ -110,7 +112,7 @@ export function SearchOverlay({
           <div className="max-h-[65vh] overflow-y-auto pt-6">
             {q.trim().length < 2 ? (
               <div>
-                <p className="eyebrow mb-3">Snel naar</p>
+                <p className="eyebrow mb-3">{tr("search.quickLinks")}</p>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <Link key={c.slug} href={`/categorie/${c.slug}`} onClick={onClose} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold transition-colors hover:border-ink">
@@ -135,15 +137,15 @@ export function SearchOverlay({
               </ul>
             ) : results.length === 0 ? (
               <div className="py-4">
-                <p className="font-display text-2xl">Geen resultaten voor “{q}”.</p>
-                <p className="mt-2 text-stone">Probeer een andere zoekterm, of bekijk een van onze categorieën:</p>
+                <p className="font-display text-2xl">{tr("search.noResults", { q })}</p>
+                <p className="mt-2 text-stone">{tr("search.tryAnother")}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <Link key={c.slug} href={`/categorie/${c.slug}`} onClick={onClose} className="btn btn-outline btn-sm">
                       {c.name}
                     </Link>
                   ))}
-                  <Link href="/winkel" onClick={onClose} className="btn btn-primary btn-sm">Alle producten</Link>
+                  <Link href="/winkel" onClick={onClose} className="btn btn-primary btn-sm">{tr("search.allProducts")}</Link>
                 </div>
               </div>
             ) : (
@@ -162,14 +164,14 @@ export function SearchOverlay({
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs uppercase tracking-[0.14em] text-stone">{r.category}</span>
                           <span className="block font-display text-xl leading-tight group-hover:text-red">{r.name}</span>
-                          <span className="text-sm text-stone">{r.price != null ? formatPrice(r.price) : "Prijs volgt"}{r.packageSize ? ` · ${r.packageSize}` : ""}</span>
+                          <span className="text-sm text-stone">{r.price != null ? formatPrice(r.price) : tr("search.priceTba")}{r.packageSize ? ` · ${r.packageSize}` : ""}</span>
                         </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link href={`/zoeken?q=${encodeURIComponent(q.trim())}`} onClick={onClose} className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-red">
-                  Bekijk alle resultaten <IconArrow size={16} />
+                  {tr("search.viewAll")} <IconArrow size={16} />
                 </Link>
               </>
             )}
