@@ -39,6 +39,9 @@ export async function coverScreen(label?: { eyebrow: string; name: string }) {
     el.append(l);
   }
   document.body.append(el);
+  // Browser chrome (iOS status/tool bar) follows the curtain colour.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", "#BD1E2C"));
+  document.documentElement.style.backgroundColor = "#BD1E2C";
   void el.offsetHeight; // start the transition from the off-screen position
   el.dataset.in = "";
   await wait(label ? 1100 : 850);

@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/config";
+import { LOCALES, LOCALE_COOKIE, LOCALE_LABELS, type Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/client";
-import { setLocale } from "@/i18n/actions";
 import { coverScreen, preloadCurtain } from "./brand-curtain";
 
 /** "Language" in the language being switched to (shown on the transition screen). */
@@ -20,7 +19,9 @@ export function LocaleSwitcher({ tone = "light", className = "" }: { tone?: "lig
   const choose = async (l: Locale) => {
     if (l === current || busy) return;
     setBusy(true);
-    await Promise.all([coverScreen({ eyebrow: EYEBROW[l], name: LOCALE_LABELS[l].name }), setLocale(l)]);
+    // Set the language cookie in the browser (no server round-trip that would re-render the page under the curtain).
+    document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`;
+    await coverScreen({ eyebrow: EYEBROW[l], name: LOCALE_LABELS[l].name });
     window.location.reload();
   };
   return (
