@@ -4,6 +4,8 @@ import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lte, ne, or, sql, t
 import { db, schema } from "@/db";
 import { foldText } from "./text";
 import { effectiveUnitPrice } from "./pricing";
+import { getLocale } from "@/i18n/server";
+import { localize } from "@/i18n/localize";
 
 const P = schema.products;
 
@@ -38,8 +40,10 @@ function stockState(p: Pick<ProductRow, "trackStock" | "stockQuantity" | "lowSto
   return { inStock, lowStock };
 }
 
-async function hydrateCards(rows: ProductRow[]): Promise<ProductCardData[]> {
-  if (rows.length === 0) return [];
+async function hydrateCards(rawRows: ProductRow[]): Promise<ProductCardData[]> {
+  if (rawRows.length === 0) return [];
+  const locale = await getLocale();
+  const rows = rawRows.map((r) => localize(r, locale));
   const ids = rows.map((r) => r.id);
   const catIds = [...new Set(rows.map((r) => r.categoryId).filter((x): x is number => x != null))];
   const [images, cats, ratings] = await Promise.all([
@@ -53,7 +57,8 @@ async function hydrateCards(rows: ProductRow[]): Promise<ProductCardData[]> {
   ]);
   return rows.map((r) => {
     const imgs = images.filter((i) => i.productId === r.id);
-    const cat = cats.find((c) => c.id === r.categoryId);
+    const rawCat = cats.find((c) => c.id === r.categoryId);
+    const cat = rawCat ? localize(rawCat, locale) : undefined;
     const { inStock, lowStock } = stockState(r);
     return {
       id: r.id,
@@ -99,7 +104,8 @@ export async function getRatings(productIds: number[]) {
 
 export const getNavCategories = cache(async () => {
   // Only categories that are active AND contain at least one active product are published.
-  return db
+  const locale = await getLocale();
+  const rows = await db
     .select({
       id: schema.categories.id,
       slug: schema.categories.slug,
@@ -107,6 +113,7 @@ export const getNavCategories = cache(async () => {
       description: schema.categories.description,
       image: schema.categories.image,
       showInNav: schema.categories.showInNav,
+      translations: schema.categories.translations,
       productCount: sql<number>`count(${P.id})::int`,
     })
     .from(schema.categories)
@@ -114,6 +121,7 @@ export const getNavCategories = cache(async () => {
     .where(eq(schema.categories.isActive, true))
     .groupBy(schema.categories.id)
     .orderBy(asc(schema.categories.sortOrder), asc(schema.categories.name));
+  return rows.map((r) => localize(r, locale));
 });
 
 export async function getCategoryBySlug(slug: string) {
@@ -121,7 +129,7 @@ export async function getCategoryBySlug(slug: string) {
     .select()
     .from(schema.categories)
     .where(and(eq(schema.categories.slug, slug), eq(schema.categories.isActive, true)));
-  return c ?? null;
+  return c ? localize(c, await getLocale()) : null;
 }
 
 export type SortKey = "popular" | "price-asc" | "price-desc" | "newest" | "name";
@@ -209,7 +217,7 @@ export async function getProductsByIds(ids: number[]) {
 }
 
 export const getProductBySlug = cache(async (slug: string) => {
-  const p = await db.query.products.findFirst({
+  const raw = await db.query.products.findFirst({
     where: and(eq(P.slug, slug), eq(P.status, "active")),
     with: {
       images: { orderBy: (i, { asc }) => [asc(i.sortOrder), asc(i.id)] },
@@ -217,7 +225,9 @@ export const getProductBySlug = cache(async (slug: string) => {
       category: true,
     },
   });
-  if (!p) return null;
+  if (!raw) return null;
+  const locale = await getLocale();
+  const p = { ...localize(raw, locale), category: raw.category ? localize(raw.category, locale) : raw.category };
   const { inStock, lowStock } = stockState(p);
   const ratings = await getRatings([p.id]);
   return { ...p, inStock, lowStock, purchasable: p.price != null && inStock, rating: ratings.get(p.id) ?? null };
@@ -280,7 +290,7 @@ export async function getAllActiveSlugs() {
 
 export async function getContentPage(slug: string) {
   const [p] = await db.select().from(schema.contentPages).where(eq(schema.contentPages.slug, slug));
-  return p ?? null;
+  return p ? localize(p, await getLocale()) : null;
 }
 
 export async function getPriceBounds() {

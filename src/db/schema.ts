@@ -128,8 +128,13 @@ export const categories = pgTable("categories", {
   showInNav: boolean("show_in_nav").notNull().default(true),
   seoTitle: varchar("seo_title", { length: 200 }),
   seoDescription: varchar("seo_description", { length: 320 }),
+  /** Translations of the text fields: { en: { name, description, ... }, tr: { ... } }. */
+  translations: jsonb("translations").$type<Translations>(),
   ...timestamps,
 });
+
+/** Per-language overrides of text fields (Dutch is the base). */
+export type Translations = Partial<Record<"en" | "tr", Record<string, string>>>;
 
 export type NutritionInfo = {
   per?: string; // e.g. "100 g"
@@ -186,6 +191,7 @@ export const products = pgTable(
     adminNotes: text("admin_notes"),
     seoTitle: varchar("seo_title", { length: 200 }),
     seoDescription: varchar("seo_description", { length: 320 }),
+    translations: jsonb("translations").$type<Translations>(),
     ...timestamps,
   },
   (t) => [index("products_category_idx").on(t.categoryId), index("products_status_idx").on(t.status)],
@@ -505,6 +511,7 @@ export const contentPages = pgTable("content_pages", {
   isDraft: boolean("is_draft").notNull().default(false),
   seoTitle: varchar("seo_title", { length: 200 }),
   seoDescription: varchar("seo_description", { length: 320 }),
+  translations: jsonb("translations").$type<Translations>(),
   ...timestamps,
 });
 

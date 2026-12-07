@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
-import { getSettings, saveSetting, type SettingsKey } from "@/lib/settings";
+import { getBaseSettings, saveSetting, type SettingsKey } from "@/lib/settings";
 import { CONTENT_SECTIONS, SETTINGS_SECTIONS } from "@/lib/settings-fields";
 import { saveImage } from "@/lib/uploads";
 import { bool, fail, opt, str, type AdminState } from "./util";
@@ -14,7 +14,7 @@ export async function saveSettingsSection(_prev: AdminState, fd: FormData): Prom
   const spec = [...CONTENT_SECTIONS, ...SETTINGS_SECTIONS].find((s) => s.key === key);
   if (!spec) return fail("Onbekende sectie.");
   await requireAdmin({ adminOnly: SETTINGS_SECTIONS.includes(spec) });
-  const current = (await getSettings())[key] as Record<string, unknown>;
+  const current = (await getBaseSettings())[key] as Record<string, unknown>;
   const value: Record<string, unknown> = { ...current };
   const errors: Record<string, string> = {};
   for (const f of spec.fields) {

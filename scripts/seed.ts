@@ -6,6 +6,7 @@ import { buildSearchText } from "../src/lib/text";
 import { hashPassword } from "../src/lib/password";
 import { loadEnv } from "./env";
 import { categoriesSeed, pagesSeed, productsSeed } from "./seed-data";
+import { categoryTranslations, pageTranslations, productTranslations } from "./seed-translations";
 
 loadEnv();
 const client = postgres(process.env.DATABASE_URL!, { max: 1 });
@@ -77,6 +78,41 @@ if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     await db.insert(S).values({ key: MARK, value: { at: new Date().toISOString() } });
     console.log("✓ Rebranded stored content to Okan Foods");
   }
+}
+
+// One-time: founding year is 2019 (Okan Foods), replace the old 2002 in stored content.
+{
+  const MARK = "_migration_founded_2019";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const y = (col: unknown) => sql`replace(${col}, '2002', '2019')`;
+    const P = schema.contentPages;
+    await db.update(P).set({ title: y(P.title), intro: y(P.intro), body: y(P.body), seoTitle: y(P.seoTitle), seoDescription: y(P.seoDescription) } as never);
+    const PR = schema.products;
+    await db.update(PR).set({ shortDescription: y(PR.shortDescription), description: y(PR.description), seoTitle: y(PR.seoTitle), seoDescription: y(PR.seoDescription) } as never);
+    const S = schema.settings;
+    await db.update(S).set({ value: sql`(${y(sql`${S.value}::text`)})::jsonb` } as never);
+    await db.insert(S).values({ key: MARK, value: { at: new Date().toISOString() } });
+    console.log("✓ Founding year set to 2019 in stored content");
+  }
+}
+
+// Translations (EN/TR) for seeded records that have none yet; admin edits are never overwritten.
+{
+  let n = 0;
+  for (const [slug, tr] of Object.entries(productTranslations)) {
+    const r = await db.update(schema.products).set({ translations: tr }).where(sql`${schema.products.slug} = ${slug} and ${schema.products.translations} is null`).returning({ id: schema.products.id });
+    n += r.length;
+  }
+  for (const [slug, tr] of Object.entries(categoryTranslations)) {
+    const r = await db.update(schema.categories).set({ translations: tr }).where(sql`${schema.categories.slug} = ${slug} and ${schema.categories.translations} is null`).returning({ id: schema.categories.id });
+    n += r.length;
+  }
+  for (const [slug, tr] of Object.entries(pageTranslations)) {
+    const r = await db.update(schema.contentPages).set({ translations: tr }).where(sql`${schema.contentPages.slug} = ${slug} and ${schema.contentPages.translations} is null`).returning({ id: schema.contentPages.id });
+    n += r.length;
+  }
+  if (n) console.log(`✓ Added translations to ${n} record(s)`);
 }
 
 console.log("✓ Seed complete");

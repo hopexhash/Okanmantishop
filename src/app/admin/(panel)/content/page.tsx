@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth";
-import { getSettings } from "@/lib/settings";
+import { getBaseSettings } from "@/lib/settings";
 import { CONTENT_SECTIONS } from "@/lib/settings-fields";
 import { PageHeader } from "@/components/admin/ui";
 import { SettingsSectionForm } from "@/components/admin/settings-form";
@@ -8,7 +8,7 @@ export const metadata = { title: "Homepage & website" };
 
 export default async function ContentPage() {
   await requireAdmin();
-  const s = await getSettings();
+  const s = await getBaseSettings();
   return (
     <>
       <PageHeader title="Homepage & website" description="Wijzigingen zijn direct zichtbaar in de webshop. Bestsellers en uitgelichte producten stel je in per product." />

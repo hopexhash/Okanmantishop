@@ -6,6 +6,9 @@ import { getSettings } from "@/lib/settings";
 import { appUrl } from "@/lib/url";
 import "./globals.css";
 import { Logo } from "@/components/logo";
+import { I18nProvider } from "@/i18n/client";
+import { getLocale } from "@/i18n/server";
+import { messages } from "@/i18n/messages";
 
 const fraunces = localFont({
   src: [
@@ -54,9 +57,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+  const dict = { ...messages.nl, ...messages[locale] };
   return (
-    <html lang="nl" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables progressive scroll-reveal styles only when JS runs */}
         <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname!=='/'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('om-intro');var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){d.classList.add('om-go')},Math.max(0,700-(Date.now()-t0)))}setTimeout(go,4500);function fonts(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)}function check(){var img=document.querySelector('img[data-hero]');if(!img){if(document.readyState==='complete'){fonts();return}setTimeout(check,40);return}if(img.complete&&img.naturalWidth){fonts()}else{img.addEventListener('load',fonts,{once:true});img.addEventListener('error',go,{once:true})}}check()}catch(e){d.classList.add('om-go')}})()" }} />
@@ -66,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="om-curtain" aria-hidden>
           <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" priority />
         </div>
-        {children}
+        <I18nProvider locale={locale} dict={dict}>{children}</I18nProvider>
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/auth";
-import { getSettings } from "@/lib/settings";
+import { getBaseSettings } from "@/lib/settings";
 import { SETTINGS_SECTIONS } from "@/lib/settings-fields";
 import { isEmailConfigured } from "@/lib/email";
 import { isMollieConfigured, mollieMode } from "@/lib/mollie";
@@ -11,7 +11,7 @@ export const metadata = { title: "Instellingen" };
 
 export default async function SettingsPage() {
   await requireAdmin({ adminOnly: true });
-  const s = await getSettings();
+  const s = await getBaseSettings();
   const mollie = isMollieConfigured();
   const webhook = process.env.MOLLIE_WEBHOOK_URL || `${appUrl()}/api/webhooks/mollie`;
   return (

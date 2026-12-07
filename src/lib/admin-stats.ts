@@ -3,7 +3,7 @@ import { and, count, desc, eq, gte, inArray, isNull, lte, sql, sum } from "drizz
 import { db, schema } from "@/db";
 import { isEmailConfigured } from "./email";
 import { isMollieConfigured } from "./mollie";
-import { getSettings } from "./settings";
+import { getBaseSettings } from "./settings";
 
 export const PAID_STATUSES = ["paid", "processing", "shipped", "delivered"] as const;
 
@@ -67,7 +67,7 @@ export async function getDashboard(days = 30) {
 
 /** Launch checklist — derived from real configuration, so the admin sees exactly what is still missing. */
 export async function getSetupChecklist() {
-  const s = await getSettings();
+  const s = await getBaseSettings();
   const [[unpriced], [zones], [methods], [draftPages]] = await Promise.all([
     db.select({ n: count() }).from(schema.products).where(and(eq(schema.products.status, "active"), isNull(schema.products.price))),
     db.select({ n: count() }).from(schema.shippingZones).where(eq(schema.shippingZones.isActive, true)),

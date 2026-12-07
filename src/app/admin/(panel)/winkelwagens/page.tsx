@@ -2,7 +2,7 @@ import Link from "next/link";
 import { and, desc, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
-import { getSettings } from "@/lib/settings";
+import { getBaseSettings } from "@/lib/settings";
 import { isEmailConfigured } from "@/lib/email";
 import { Empty, PageHeader, Pill } from "@/components/admin/ui";
 
@@ -17,7 +17,7 @@ export default async function CartsPage() {
       .where(and(isNull(schema.carts.convertedOrderId), sql`jsonb_array_length(${schema.carts.items}) > 0`, sql`${schema.carts.updatedAt} < now() - interval '1 hour'`))
       .orderBy(desc(schema.carts.updatedAt))
       .limit(200),
-    getSettings(),
+    getBaseSettings(),
   ]);
   const productIds = [...new Set(rows.flatMap((r) => r.items.map((i) => i.productId)))];
   const products = productIds.length ? await db.select({ id: schema.products.id, name: schema.products.name }).from(schema.products).where(sql`${schema.products.id} in ${productIds}`) : [];

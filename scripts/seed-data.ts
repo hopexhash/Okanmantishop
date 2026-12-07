@@ -151,7 +151,7 @@ export const pagesSeed = [
     title: "Over Okan Foods",
     intro: "Türkiye'nin lezzetleri, sofranıza: de smaken van Turkije, aan jouw tafel.",
     isDraft: false,
-    body: `## Sinds 2002
+    body: `## Sinds 2019
 
 Mantı is het oudste en meest traditionele gerecht uit de Anatolische keuken. Om mantı te maken met de smaak van onze moeders, zetten we al ons vakmanschap in.
 
@@ -170,8 +170,8 @@ Ons vlees betrekken we van dieren die we zelf laten slachten. Sinds onze opricht
 ## Mantı: een universele smaak
 
 Op het uitgestrekte gebied waar de Zijderoute van China naar Anatolië loopt, worden meer dan 100 soorten mantı gemaakt. Mantı wordt in 12 landen op verschillende manieren gegeten en is uitgegroeid tot een universele smaak.`,
-    seoTitle: "Over ons — Okan Foods, Turkse specialiteiten sinds 2002",
-    seoDescription: "Okan Foods maakt sinds 2002 traditionele Turkse mantı, geïnspireerd door het recept van onze moeders. Helal en met aandacht voor hygiëne.",
+    seoTitle: "Over ons — Okan Foods, Turkse specialiteiten sinds 2019",
+    seoDescription: "Okan Foods maakt sinds 2019 traditionele Turkse mantı, geïnspireerd door het recept van onze moeders. Helal en met aandacht voor hygiëne.",
   },
   {
     slug: "veelgestelde-vragen",

@@ -1,3 +1,5 @@
+import { getLocale } from "@/i18n/server";
+import { localize } from "@/i18n/localize";
 import "server-only";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -59,7 +61,8 @@ export async function quoteCart(
     .filter((i) => Number.isInteger(i.productId) && i.productId > 0 && Number.isInteger(i.quantity) && i.quantity > 0)
     .slice(0, 50);
   const ids = [...new Set(clean.map((i) => i.productId))];
-  const products = ids.length
+  const locale = await getLocale();
+  const rawProducts = ids.length
     ? await db.query.products.findMany({
         where: inArray(schema.products.id, ids),
         with: {
@@ -68,6 +71,7 @@ export async function quoteCart(
         },
       })
     : [];
+  const products = rawProducts.map((p) => localize(p, locale));
 
   const lines: QuoteLine[] = [];
   const removed: Quote["removed"] = [];

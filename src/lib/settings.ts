@@ -2,6 +2,8 @@ import "server-only";
 import { cache } from "react";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { getLocale } from "@/i18n/server";
+import { DEFAULT_I18N } from "./settings-i18n";
 
 /**
  * Typed site settings with safe defaults. Defaults contain ONLY information that was
@@ -92,7 +94,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       { label: "Maandag – vrijdag", hours: "08:30 – 18:00" },
       { label: "Zaterdag", hours: "10:00 – 16:00" },
     ],
-    foundedYear: "2002",
+    foundedYear: "2019",
   },
   social: {
     // WhatsApp: the published mobile number; change or empty it in Admin → Instellingen → Social media.
@@ -112,7 +114,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     link: "/winkel",
   },
   hero: {
-    eyebrow: "Sinds 2002 · Turkse specialiteiten",
+    eyebrow: "Sinds 2019 · Turkse specialiteiten",
     title: "De authentieke smaak van Turkije.",
     text: "Ontdek onze heerlijke Turkse specialiteiten en breng de smaak van traditie naar jouw tafel.",
     primaryCta: "Ontdek onze producten",
@@ -131,7 +133,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     showWhy: true,
     showPromo: true,
     showNewsletter: true,
-    storyEyebrow: "Sinds 2002",
+    storyEyebrow: "Sinds 2019",
     storyTitle: "In elk stukje de perfecte smaak.",
     storyText:
       "Mantı is een van de meest geliefde gerechten uit de traditionele Turkse keuken. Langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten mantı gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
@@ -151,8 +153,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
         text: "Sinds onze oprichting houden we vast aan ons helal-principe. Je verdient het beste, en wij doen ons uiterste om dat te leveren.",
       },
       {
-        title: "Vakmanschap sinds 2002",
-        text: "Sinds 2002 maken wij Turkse specialiteiten met de hoogste aandacht voor kwaliteit, gezondheid en hygiëne.",
+        title: "Vakmanschap sinds 2019",
+        text: "Sinds 2019 maken wij Turkse specialiteiten met de hoogste aandacht voor kwaliteit, gezondheid en hygiëne.",
       },
     ],
   },
@@ -173,7 +175,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   footer: {
     description:
-      "Okan Foods brengt sinds 2002 authentieke Turkse specialiteiten naar jouw tafel, volgens de recepten van onze moeders.",
+      "Okan Foods brengt sinds 2019 authentieke Turkse specialiteiten naar jouw tafel, volgens de recepten van onze moeders.",
     slogan: "Türkiye'nin lezzetleri, sofranıza",
   },
   commerce: {
@@ -186,10 +188,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     abandonedCartReminders: false,
   },
   seo: {
-    defaultTitle: "Okan Foods — Turkse specialiteiten online bestellen | Sinds 2002",
+    defaultTitle: "Okan Foods — Turkse specialiteiten online bestellen | Sinds 2019",
     titleTemplate: "%s | Okan Foods",
     defaultDescription:
-      "Bestel authentieke Turkse specialiteiten online bij Okan Foods, zoals Kayseri mantısı en patatesli hingel. Sinds 2002.",
+      "Bestel authentieke Turkse specialiteiten online bij Okan Foods, zoals Kayseri mantısı en patatesli hingel. Sinds 2019.",
     ogImage: "/images/products/kayseri-mantisi-1.jpg",
   },
   locale: { default: "nl", available: ["nl"] },
@@ -208,7 +210,8 @@ function merge<T>(base: T, override: unknown): T {
   return out as T;
 }
 
-export const getSettings = cache(async (): Promise<SiteSettings> => {
+/** Dutch base settings (admin forms, saving, emails). */
+export const getBaseSettings = cache(async (): Promise<SiteSettings> => {
   try {
     const rows = await db.select().from(schema.settings);
     let s = DEFAULT_SETTINGS;
@@ -222,6 +225,21 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
     console.error("[settings] falling back to defaults:", (e as Error).message);
     return DEFAULT_SETTINGS;
   }
+});
+
+/**
+ * Settings for the storefront in the visitor's language: Dutch base, overlaid with the default
+ * English/Turkish texts and the admin's per-language edits ("i18n" row).
+ */
+export const getSettings = cache(async (): Promise<SiteSettings> => {
+  const base = await getBaseSettings();
+  const locale = await getLocale();
+  if (locale === "nl") return base;
+  let stored: Record<string, unknown> = {};
+  try {
+    stored = ((await getRawSetting("i18n")) as Record<string, unknown> | undefined) ?? {};
+  } catch {}
+  return merge(merge(base, DEFAULT_I18N[locale]), stored[locale]);
 });
 
 export async function saveSetting<K extends SettingsKey>(key: K, value: SiteSettings[K]) {

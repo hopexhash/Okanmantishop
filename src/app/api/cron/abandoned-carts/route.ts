@@ -4,7 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db, schema } from "@/db";
 import { isEmailConfigured, sendAbandonedCartReminder } from "@/lib/email";
 import { randomToken } from "@/lib/password";
-import { getSettings } from "@/lib/settings";
+import { getBaseSettings } from "@/lib/settings";
 
 function authorized(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -21,7 +21,7 @@ function authorized(req: NextRequest) {
  */
 async function run(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!(await getSettings()).commerce.abandonedCartReminders) return NextResponse.json({ sent: 0, skipped: "Disabled in settings" });
+  if (!(await getBaseSettings()).commerce.abandonedCartReminders) return NextResponse.json({ sent: 0, skipped: "Disabled in settings" });
   if (!isEmailConfigured()) return NextResponse.json({ sent: 0, skipped: "SMTP not configured" });
   const now = Date.now();
   const rows = await db

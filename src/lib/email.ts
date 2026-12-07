@@ -2,7 +2,7 @@ import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { db, schema } from "@/db";
 import { formatPrice } from "./money";
-import { getSettings } from "./settings";
+import { getBaseSettings } from "./settings";
 import { appUrl } from "./url";
 
 let transporter: Transporter | null = null;
@@ -56,7 +56,7 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 async function layout(title: string, bodyHtml: string) {
-  const s = await getSettings();
+  const s = await getBaseSettings();
   const logo = `${appUrl()}/brand/okan-foods-logo.svg`;
   return `<!doctype html><html lang="nl"><body style="margin:0;background:#F4EFE6;font-family:Helvetica,Arial,sans-serif;color:#1D1B1A">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
@@ -147,7 +147,7 @@ export async function sendPasswordReset(to: string, token: string) {
 }
 
 export async function sendAdminNotification(subject: string, bodyHtml: string) {
-  const s = await getSettings();
+  const s = await getBaseSettings();
   const to = s.commerce.orderNotificationEmail || process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!to) return null;
   return sendEmail({ to, subject, html: await layout(subject, bodyHtml), text: bodyHtml.replace(/<[^>]+>/g, " "), template: "admin_notification" });
@@ -160,7 +160,7 @@ export async function sendAbandonedCartReminder(to: string, token: string) {
 }
 
 export async function sendContactNotification(m: { name: string; email: string; phone?: string | null; subject?: string | null; message: string }) {
-  const s = await getSettings();
+  const s = await getBaseSettings();
   const to = process.env.CONTACT_FORM_TO || s.business.email;
   const html = await layout(`Nieuw contactbericht: ${m.subject || "(geen onderwerp)"}`, `<p><strong>${esc(m.name)}</strong> &lt;${esc(m.email)}&gt; ${m.phone ? esc(m.phone) : ""}</p><p style="white-space:pre-wrap">${esc(m.message)}</p>`);
   return sendEmail({ to, subject: `Contactformulier: ${m.subject || m.name}`, html, text: m.message, template: "contact" });
