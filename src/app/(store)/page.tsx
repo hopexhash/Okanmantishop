@@ -55,7 +55,7 @@ export default async function HomePage() {
       {/* ───────── HERO BANNER ───────── */}
       <section className="container-x" aria-labelledby="hero-title">
         <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
-          <Image src={h.image} alt={h.imageAlt} fill priority sizes="(min-width:1280px) 1240px, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
+          <Image src={h.image} alt={h.imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:1280px) 1240px, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
           <span className="enter-fade absolute inset-0 bg-ink/45" aria-hidden />
           <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
             <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance" aria-label={h.title}>

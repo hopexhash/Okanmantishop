@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, ne, sql } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath } from "@/lib/data-cache";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { bool, cents, fail, int, list, opt, str, type AdminState } from "./util";

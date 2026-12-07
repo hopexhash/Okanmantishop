@@ -22,8 +22,8 @@ html, body { overflow-x: clip; }
   --color-success: #2f6b3a;
   --color-warning: #8a5a00;
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope-ext), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope-ext), var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-xs: 2px;
   --radius-sm: 4px;

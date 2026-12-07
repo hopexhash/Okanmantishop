@@ -87,7 +87,7 @@ export default async function ArticlePage({ params }: Params) {
         </header>
 
         <figure className="relative mx-auto aspect-[16/10] max-w-5xl overflow-hidden rounded-sm bg-ivory sm:aspect-[2/1]">
-          <Image src={article.image} alt={content.imageAlt} fill preload quality={85} sizes="(min-width:1100px) 1024px, 94vw" className="object-cover" />
+          <Image src={article.image} alt={content.imageAlt} fill loading="eager" fetchPriority="high" quality={85} sizes="(min-width:1100px) 1024px, 94vw" className="object-cover" />
         </figure>
 
         <div className="mx-auto mt-14 max-w-3xl">

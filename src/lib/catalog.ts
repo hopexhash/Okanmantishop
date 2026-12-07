@@ -1,4 +1,5 @@
 import "server-only";
+import { cached } from "./data-cache";
 import { cache } from "react";
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -105,7 +106,7 @@ export async function getRatings(productIds: number[]) {
 export const getNavCategories = cache(async () => {
   // Only categories that are active AND contain at least one active product are published.
   const locale = await getLocale();
-  const rows = await db
+  const rows = await cached("nav-categories", () => db
     .select({
       id: schema.categories.id,
       slug: schema.categories.slug,
@@ -120,7 +121,7 @@ export const getNavCategories = cache(async () => {
     .innerJoin(P, and(eq(P.categoryId, schema.categories.id), eq(P.status, "active")))
     .where(eq(schema.categories.isActive, true))
     .groupBy(schema.categories.id)
-    .orderBy(asc(schema.categories.sortOrder), asc(schema.categories.name));
+    .orderBy(asc(schema.categories.sortOrder), asc(schema.categories.name)));
   return rows.map((r) => localize(r, locale));
 });
 
@@ -293,7 +294,7 @@ export async function getAllActiveSlugs() {
 }
 
 export async function getContentPage(slug: string) {
-  const [p] = await db.select().from(schema.contentPages).where(eq(schema.contentPages.slug, slug));
+  const [p] = await cached(`page:${slug}`, () => db.select().from(schema.contentPages).where(eq(schema.contentPages.slug, slug)));
   return p ? localize(p, await getLocale()) : null;
 }
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath } from "@/lib/data-cache";
 import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { loadOrderForEmail, addOrderEvent, adminChangeStatus, syncPaymentFromProvider, ORDER_STATUS_LABELS, type OrderStatus } from "@/lib/orders";

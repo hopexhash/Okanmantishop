@@ -21,7 +21,7 @@ export async function ArticleCard({ article, content, path, priority, headingLev
           src={article.image}
           alt={content.imageAlt}
           fill
-          preload={priority}
+          loading={priority ? "eager" : "lazy"}
           quality={75}
           sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 92vw"
           className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { cached, invalidateDataCache } from "./data-cache";
 import { getLocale } from "@/i18n/server";
 import { DEFAULT_I18N } from "./settings-i18n";
 
@@ -221,7 +222,7 @@ function merge<T>(base: T, override: unknown): T {
 /** Dutch base settings (admin forms, saving, emails). */
 export const getBaseSettings = cache(async (): Promise<SiteSettings> => {
   try {
-    const rows = await db.select().from(schema.settings);
+    const rows = await cached("settings:all", () => db.select().from(schema.settings));
     let s = DEFAULT_SETTINGS;
     for (const r of rows) {
       if (r.key in DEFAULT_SETTINGS) {
@@ -260,6 +261,7 @@ export async function saveSettingTranslation(locale: "en" | "tr", key: SettingsK
     .insert(schema.settings)
     .values({ key: "i18n", value: next })
     .onConflictDoUpdate({ target: schema.settings.key, set: { value: next, updatedAt: new Date() } });
+  invalidateDataCache();
 }
 
 export async function saveSetting<K extends SettingsKey>(key: K, value: SiteSettings[K]) {
@@ -267,9 +269,10 @@ export async function saveSetting<K extends SettingsKey>(key: K, value: SiteSett
     .insert(schema.settings)
     .values({ key, value })
     .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
+  invalidateDataCache();
 }
 
 export async function getRawSetting(key: string) {
-  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, key));
-  return row?.value;
+  const rows = await cached("settings:all", () => db.select().from(schema.settings));
+  return rows.find((r) => r.key === key)?.value;
 }

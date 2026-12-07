@@ -48,7 +48,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
         <div ref={scroller} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {list.map((img, n) => (
             <button key={n} type="button" onClick={() => { setI(n); setLightbox(true); }} className="relative aspect-square w-full flex-none snap-center bg-ivory" aria-label={t("product.enlargeImage", { n: n + 1 })}>
-              {img.url && <Image quality={85} src={img.url} alt={img.alt || name} fill priority={n === 0} sizes="100vw" className={isPack(img.url) ? "object-contain p-8" : "object-cover"} />}
+              {img.url && <Image quality={85} src={img.url} alt={img.alt || name} fill loading={n === 0 ? "eager" : "lazy"} fetchPriority={n === 0 ? "high" : undefined} sizes="(min-width:1024px) 16px, 100vw" className={isPack(img.url) ? "object-contain p-8" : "object-cover"} />}
             </button>
           ))}
         </div>
@@ -93,8 +93,10 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
               src={list[i].url}
               alt={list[i].alt || name}
               fill
-              priority
-              sizes="(min-width:1280px) 44vw, 50vw"
+              loading="eager"
+              fetchPriority="high"
+              // Hidden below lg (the mobile slider shows there): a tiny candidate keeps phones from downloading it.
+              sizes="(min-width:1280px) 44vw, (min-width:1024px) 50vw, 16px"
               quality={85}
               className={`animate-fade-in transition-transform duration-200 ${isPack(list[i].url) ? "object-contain p-[8%]" : "object-cover"}`}
               style={zoom ? { transform: "scale(1.9)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}

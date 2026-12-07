@@ -105,6 +105,40 @@ export function OkanMascot({
   const fxRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => setPose(poseProp), [poseProp]);
+
+  // Images load only when the mascot comes near the viewport, and not before the page itself has
+  // finished loading, so they never compete with the hero photo / LCP (eager mascots load at once).
+  const [load, setLoad] = useState(!!eager);
+  useEffect(() => {
+    if (load || !rootRef.current) return;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      setLoad(true);
+    };
+    const whenPageLoaded = () => {
+      if (document.readyState === "complete") go();
+      else {
+        window.addEventListener("load", go, { once: true });
+        setTimeout(go, 4000);
+      }
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          io.disconnect();
+          whenPageLoaded();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(rootRef.current);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("load", go);
+    };
+  }, [load]);
   const base = baseFrame(pose, product);
   // Frames this mascot can show (only these are loaded); a gesture frame that isn't loaded is ignored.
   const frames: Frame[] = base === "sleep" ? ["sleep", "wave2"] : base === "pack" ? ["pack", "wave2"] : ["wave2", "ok"];
@@ -240,7 +274,7 @@ export function OkanMascot({
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={f}
-              src={FRAMES[f]}
+              src={load ? FRAMES[f] : undefined}
               alt={f === "pack" && productAlt ? productAlt : ""}
               draggable={false}
               loading={eager ? "eager" : "lazy"}

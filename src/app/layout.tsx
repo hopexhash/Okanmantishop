@@ -12,25 +12,23 @@ import { I18nProvider } from "@/i18n/client";
 import { getLocale, getPublicPath } from "@/i18n/server";
 import { messages } from "@/i18n/messages";
 
-const fraunces = localFont({
-  src: [
-    { path: "../fonts/fraunces-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
-    { path: "../fonts/fraunces-latin-ext-wght-normal.woff2", weight: "100 900", style: "normal" },
-    { path: "../fonts/fraunces-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
-  ],
-  variable: "--font-fraunces",
-  display: "swap",
-  preload: false,
-});
-
+// Manrope (variable). Two subsets with unicode-range so a page only downloads what it uses:
+// basic Latin (Dutch/English, also ı) is preloaded; the Latin Extended file (ş, ğ, ...) loads only on
+// pages that contain those letters (mainly Turkish). Same metrics, so no layout shift between them.
 const manrope = localFont({
-  src: [
-    { path: "../fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "../fonts/manrope-latin-ext-wght-normal.woff2", weight: "200 800", style: "normal" },
-  ],
+  src: [{ path: "../fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD" }],
   variable: "--font-manrope",
   display: "swap",
   preload: true,
+});
+const manropeExt = localFont({
+  src: [{ path: "../fonts/manrope-latin-ext-wght-normal.woff2", weight: "200 800", style: "normal" }],
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
+  variable: "--font-manrope-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -72,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale();
   const dict = { ...messages.nl, ...messages[locale] };
   return (
-    <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${manrope.variable} ${manropeExt.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables progressive scroll-reveal styles only when JS runs */}
         {/* Fresh loads (typed URL, link from elsewhere, reload) always start at the top: Safari otherwise
