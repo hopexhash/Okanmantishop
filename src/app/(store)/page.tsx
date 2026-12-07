@@ -71,7 +71,7 @@ export default async function HomePage() {
             {tiles.slice(0, 5).map((t, i) => (
               <li key={t.href} className="enter-rise w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto" style={{ ["--d" as string]: `${950 + i * 90}ms` }}>
                 <Link href={t.href} className="group relative block aspect-[16/11] overflow-hidden rounded-sm bg-ivory">
-                  {t.image && <Image src={t.image} alt="" fill sizes="(min-width:1024px) 20vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  {t.image && <Image quality={85} src={t.image} alt="" fill sizes="(min-width:1024px) 20vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
                   <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/40" aria-hidden />
                   <span className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-semibold uppercase tracking-[0.1em] text-white sm:text-base">{t.label}</span>
                 </Link>
@@ -113,7 +113,7 @@ export default async function HomePage() {
             const img = p.hoverImage ?? p.image;
             return (
               <Link key={p.id} href={`/product/${p.slug}`} className="group relative flex min-h-[15rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[18rem] lg:min-h-[20rem]">
-                {img && <Image src={img} alt={p.imageAlt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                {img && <Image quality={85} src={img} alt={p.imageAlt} fill sizes="(min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
                 <span className="absolute inset-0 bg-gradient-to-br from-ink/65 via-ink/25 to-transparent" aria-hidden />
                 <span className="relative z-10 p-7 text-white sm:p-9">
                   <span className="block text-[clamp(1.8rem,3.4vw,2.7rem)] font-semibold leading-tight tracking-[-0.02em]">{p.name}</span>
@@ -130,7 +130,7 @@ export default async function HomePage() {
       {home.showStory && (
         <section className="container-x pt-4" aria-labelledby="about-title">
           <Link href="/over-ons" className="group relative flex min-h-[18rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[24rem] lg:min-h-[28rem]">
-            <Image src={home.storyImage} alt="" fill sizes="(min-width:1280px) 1240px, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+            <Image quality={85} src={home.storyImage} alt="" fill sizes="(min-width:1280px) 1240px, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
             <span className="relative z-10 p-7 text-white sm:p-12">
               <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">Over ons</span>
@@ -145,7 +145,7 @@ export default async function HomePage() {
       {home.showPromo && s.promo.enabled && (
         <section className="pt-4" aria-labelledby="promo-title">
           <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem]">
-            <Image src={s.promo.image} alt="" fill sizes="100vw" className="object-cover" />
+            <Image quality={85} src={s.promo.image} alt="" fill sizes="100vw" className="object-cover" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/65 to-transparent" aria-hidden />
             <div className="container-x relative z-10 py-10 text-white sm:py-14">
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>

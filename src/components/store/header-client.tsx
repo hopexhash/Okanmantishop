@@ -197,7 +197,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                   <li key={p.slug}>
                     <Link href={`/product/${p.slug}`} className="group block">
                       <span className="relative mb-3 block aspect-[4/5] overflow-hidden rounded-sm bg-ivory">
-                        {p.image && <Image src={p.image} alt={p.imageAlt} fill sizes="160px" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />}
+                        {p.image && <Image quality={85} src={p.image} alt={p.imageAlt} fill sizes="160px" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />}
                       </span>
                       <span className="block font-display text-lg leading-tight group-hover:text-red">{p.name}</span>
                       {p.price != null && <span className="text-sm text-stone">{formatPrice(p.price)}</span>}
@@ -208,7 +208,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             </div>
             {nav.promo && (
               <Link href={nav.promo.href} className="group relative col-span-3 block min-h-[15rem] overflow-hidden rounded-sm bg-ink text-white">
-                <Image src={nav.promo.image} alt="" fill sizes="320px" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
+                <Image quality={85} src={nav.promo.image} alt="" fill sizes="320px" className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                 <span className="absolute inset-x-0 bottom-0 p-6">
                   <span className="mb-2 block font-display text-2xl leading-tight">{nav.promo.title}</span>
@@ -248,7 +248,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                 <li key={c.slug}>
                   <Link href={`/categorie/${c.slug}`} className="group block">
                     <span className="arch relative mb-2 block aspect-[4/5] bg-ivory">
-                      {c.image && <Image src={c.image} alt="" fill sizes="45vw" className="object-cover" />}
+                      {c.image && <Image quality={85} src={c.image} alt="" fill sizes="45vw" className="object-cover" />}
                     </span>
                     <span className="font-display text-xl">{c.name}</span>
                   </Link>

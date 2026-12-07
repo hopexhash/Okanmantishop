@@ -36,7 +36,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           </div>
           {c.image && (
             <div className="arch relative mx-auto hidden aspect-[4/5] w-full max-w-[20rem] lg:col-span-4 lg:col-start-9 lg:block">
-              <Image src={c.image} alt="" fill priority sizes="20rem" className="object-cover" />
+              <Image quality={85} src={c.image} alt="" fill priority sizes="20rem" className="object-cover" />
             </div>
           )}
         </div>

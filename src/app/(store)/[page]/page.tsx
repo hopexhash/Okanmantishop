@@ -55,7 +55,7 @@ export default async function ContentPage({ params }: { params: Promise<{ page: 
     page === "over-ons" ? (
       <div className="lg:sticky lg:top-28">
         <div className="arch relative aspect-[4/5] bg-ivory">
-          <Image src="/images/products/kayseri-mantisi-3.jpg" alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
+          <Image quality={85} src="/images/products/kayseri-mantisi-3.jpg" alt="Kayseri mantısı met yoghurt en paprikasaus" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
         </div>
         <div className="mt-8 bg-ink p-8 text-white">
           <p className="font-display text-2xl italic">“Ek işimiz değil, tek işimiz mantı.”</p>

@@ -30,7 +30,7 @@ export function ProductCard({ p, priority, index = 0 }: { p: ProductCardData; pr
                 className={`object-contain p-[9%] transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] ${p.hoverImage ? "group-hover:opacity-0" : ""}`}
               />
               {p.hoverImage && (
-                <Image src={p.hoverImage} alt="" fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
+                <Image quality={85} src={p.hoverImage} alt="" fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="scale-105 object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
               )}
             </>
           ) : (

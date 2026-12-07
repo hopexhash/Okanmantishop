@@ -59,7 +59,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
             {p.images.map((img, i) => (
               <li key={img.id} className="rounded-sm border border-line p-3">
                 <div className="relative mb-3 aspect-square overflow-hidden rounded-sm bg-ivory">
-                  <Image src={img.url} alt={img.alt} fill sizes="240px" className="object-contain" />
+                  <Image quality={85} src={img.url} alt={img.alt} fill sizes="240px" className="object-contain" />
                   {i === 0 && <span className="badge absolute left-2 top-2">Hoofdfoto</span>}
                 </div>
                 <AdminForm action={updateProductImage} className="space-y-2">

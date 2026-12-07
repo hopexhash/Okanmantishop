@@ -29,7 +29,7 @@ export function RecentlyViewed({ excludeId, title = "Onlangs bekeken" }: { exclu
           <li key={p.id} className="w-40 flex-none snap-start sm:w-48">
             <Link href={`/product/${p.slug}`} className="group block">
               <span className="relative mb-3 block aspect-[4/5] overflow-hidden rounded-sm bg-ivory">
-                {p.image && <Image src={p.image} alt={p.name} fill sizes="192px" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />}
+                {p.image && <Image quality={85} src={p.image} alt={p.name} fill sizes="192px" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />}
               </span>
               <span className="block font-display text-lg leading-tight group-hover:text-red">{p.name}</span>
               <span className="text-sm text-stone">{p.price != null ? formatPrice(p.price) : "Prijs volgt"}</span>

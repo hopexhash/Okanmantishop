@@ -46,7 +46,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
         <div ref={scroller} onScroll={onScroll} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {list.map((img, n) => (
             <button key={n} type="button" onClick={() => { setI(n); setLightbox(true); }} className="relative aspect-square w-full flex-none snap-center bg-ivory" aria-label={`Afbeelding ${n + 1} vergroten`}>
-              {img.url && <Image src={img.url} alt={img.alt || name} fill priority={n === 0} sizes="100vw" className={isPack(img.url) ? "object-contain p-8" : "object-cover"} />}
+              {img.url && <Image quality={85} src={img.url} alt={img.alt || name} fill priority={n === 0} sizes="100vw" className={isPack(img.url) ? "object-contain p-8" : "object-cover"} />}
             </button>
           ))}
         </div>

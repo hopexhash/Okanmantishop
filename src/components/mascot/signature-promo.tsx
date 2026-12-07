@@ -110,7 +110,7 @@ export function SignaturePromo({ eyebrow, title, text, cta, href, image, pack, p
           </Link>
         </div>
         <div ref={stage} className="relative min-h-[24rem] overflow-hidden lg:min-h-[36rem]">
-          <Image src={image} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-70" />
+          <Image quality={85} src={image} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-70" />
           <span className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-ink/10 max-lg:bg-gradient-to-t" />
           {/* ground */}
           <span className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-ink/90 to-transparent" />
@@ -120,7 +120,7 @@ export function SignaturePromo({ eyebrow, title, text, cta, href, image, pack, p
             className="absolute bottom-[9%] right-[9%] w-[24%] max-w-[10.5rem] origin-top-left drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)]"
             style={{ opacity: phase === "present" || phase === "static" ? 0 : 1 }}
           >
-            <Image src={pack} alt={packAlt} width={440} height={510} sizes="10.5rem" className="h-auto w-full" />
+            <Image quality={85} src={pack} alt={packAlt} width={440} height={510} sizes="10.5rem" className="h-auto w-full" />
           </div>
           <div ref={mover} className="absolute bottom-[8%] right-[29%] z-10" style={{ opacity: phase === "ready" ? 0 : 1 }}>
             <OkanMascot

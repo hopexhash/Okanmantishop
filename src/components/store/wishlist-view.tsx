@@ -50,7 +50,7 @@ export function WishlistView() {
           <li key={p.id} className="flex flex-col">
             <div className="relative">
               <Link href={`/product/${p.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-sm bg-ivory">
-                {p.image && <Image src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-[9%]" />}
+                {p.image && <Image quality={85} src={p.image} alt={p.imageAlt} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-[9%]" />}
               </Link>
               <button type="button" onClick={() => toggleWishlist(p.id)} className="absolute right-2.5 top-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone shadow-sm hover:text-red" aria-label={`${p.name} verwijderen van verlanglijst`}>
                 <IconTrash size={18} />

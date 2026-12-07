@@ -69,7 +69,7 @@ export function AboutStory({ page, foundedYear }: { page: Page; foundedYear: str
             <p className="mt-2 text-white/70">Mantı is niet ons bijbaantje, het is ons enige vak. Sinds {foundedYear}.</p>
             <Link href="/winkel" className="btn btn-primary mt-6">Ontdek onze mantı</Link>
           </div>
-          <Image src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
+          <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
         </div>
         <p className="mt-10 text-center text-xs text-stone">Laatst bijgewerkt: {page.updatedAt.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" })}</p>
       </div>
