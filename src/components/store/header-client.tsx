@@ -10,7 +10,7 @@ import { Logo } from "../logo";
 import { useShop } from "./shop-state";
 import { SearchOverlay } from "./search-overlay";
 import { LocaleSwitcher } from "./locale-switcher";
-import { coverScreen, preloadCurtain, scrollToTop } from "./brand-curtain";
+import { coverScreen, preloadCurtain } from "./brand-curtain";
 import { useT } from "@/i18n/client";
 
 export type NavData = {
@@ -98,11 +98,10 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             className="block flex-none"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              // Back to the top first, then the brand curtain, then a fresh homepage that opens with the banner.
+              // Brand curtain straight away, then a fresh homepage that opens at the top with the banner.
               e.preventDefault();
               (async () => {
                 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-                await scrollToTop();
                 await coverScreen();
                 if (pathname === "/") window.location.reload();
                 else window.location.assign(lhref("/"));
