@@ -104,7 +104,12 @@ export async function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/20 py-7 text-xs text-white/95 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {b.legalName || b.name}. {t("footer.rightsReserved")}{b.kvk ? ` · ${t("footer.kvk", { n: b.kvk })}` : ""}{b.vatNumber ? ` · ${t("footer.vat", { n: b.vatNumber })}` : ""}</p>
+          <p>© {new Date().getFullYear()} {b.legalName || b.name}. {t("footer.rightsReserved")}{b.kvk ? ` · ${t("footer.kvk", { n: b.kvk })}` : ""}{b.vatNumber ? ` · ${t("footer.vat", { n: b.vatNumber })}` : ""}
+            {" · "}
+            <a href="https://wearehopi.nl" target="_blank" rel="noopener" className="link-underline whitespace-nowrap hover:text-white">
+              Design by wearehopi.nl
+            </a>
+          </p>
           <p>{t("footer.pricesInclVat")}</p>
         </div>
       </div>
