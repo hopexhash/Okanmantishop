@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getNavCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
@@ -45,6 +46,7 @@ export async function Footer() {
                 </a>
               )}
             </div>
+            <Image src="/brand/helal-badge.webp" alt="Helal · حلال · Halal" width={800} height={800} sizes="(min-width: 640px) 13rem, 11rem" className="mt-10 h-44 w-44 sm:h-52 sm:w-52" />
           </div>
           <div className="lg:col-span-7">
             <p className="eyebrow mb-3 text-white/80!">{t("footer.newsletterEyebrow")}</p>

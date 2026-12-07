@@ -289,3 +289,27 @@ html.om-intro:not(.om-go) .om-curtain { background: radial-gradient(circle at 50
 @media (hover: none) {
   .btn-primary:not(:disabled):hover { background: var(--color-red); }
 }
+
+/* Brand transition (language switch, logo click): curtain slides up over the page, the next page
+   load lifts it again with the opening animation (html.om-intro). Same red, logo size and label. */
+.om-cover { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem;
+  background: var(--color-red); color: #fff; transform: translateY(100%); transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
+.om-cover[data-in] { transform: none; }
+.om-cover-logo, .om-curtain-logo { height: 3.5rem; width: auto; }
+@media (min-width: 640px) { .om-cover-logo, .om-curtain-logo { height: 5rem; } }
+.om-cover-logo { opacity: 0; transform: translateY(14px) scale(0.92); transition: opacity 0.5s ease 0.35s, transform 0.6s var(--ease-out-soft) 0.35s; }
+.om-cover[data-in] .om-cover-logo { opacity: 1; transform: none; }
+.om-cover-label, .om-curtain-label { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; color: #fff; }
+.om-cover-label span, .om-curtain-label::before { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255 255 255 / 0.75); }
+.om-cover-label strong, .om-curtain-label::after { font-family: var(--font-display); font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 600; line-height: 1; }
+.om-cover-label { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease 0.55s, transform 0.6s var(--ease-out-soft) 0.55s; }
+.om-cover[data-in] .om-cover-label { opacity: 1; transform: none; }
+/* After the reload: the curtain shows the same label until it lifts. */
+.om-curtain-label { display: none; }
+html.om-switch .om-curtain { flex-direction: column; gap: 1.6rem; }
+html.om-switch .om-curtain-label { display: flex; animation: om-logo-out 0.4s ease 0.02s forwards; }
+html.om-switch .om-curtain-label::before { content: var(--om-switch-eyebrow, ""); }
+html.om-switch .om-curtain-label::after { content: var(--om-switch-name, ""); }
+html.om-cont .om-curtain-logo { animation: om-logo-out 0.4s ease 0.02s forwards; }
+html.om-intro:not(.om-go) .om-curtain-label { animation-play-state: paused; }
+html.om-cont:not(.om-go) .om-curtain-logo { animation-play-state: paused; }

@@ -64,12 +64,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables progressive scroll-reveal styles only when JS runs */}
-        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname!=='/'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('om-intro');var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){d.classList.add('om-go')},Math.max(0,700-(Date.now()-t0)))}setTimeout(go,4500);function fonts(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)}function check(){var img=document.querySelector('img[data-hero]');if(!img){if(document.readyState==='complete'){fonts();return}setTimeout(check,40);return}if(img.complete&&img.naturalWidth){fonts()}else{img.addEventListener('load',fonts,{once:true});img.addEventListener('error',go,{once:true})}}check()}catch(e){d.classList.add('om-go')}})()" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('js');try{var sw=null;try{sw=JSON.parse(sessionStorage.getItem('om_switch')||'null');sessionStorage.removeItem('om_switch')}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches||(location.pathname!=='/'&&!sw))return;d.classList.add('om-intro');if(sw)d.classList.add('om-cont');if(sw&&sw.name){d.classList.add('om-switch');d.style.setProperty('--om-switch-eyebrow',JSON.stringify(String(sw.eyebrow||'')));d.style.setProperty('--om-switch-name',JSON.stringify(String(sw.name||'')))}var t0=Date.now(),done=false;function go(){if(done)return;done=true;setTimeout(function(){d.classList.add('om-go')},Math.max(0,(sw?900:700)-(Date.now()-t0)))}setTimeout(go,4500);function fonts(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go)}function check(){var img=document.querySelector('img[data-hero]');if(!img){if(document.readyState==='complete'){fonts();return}setTimeout(check,40);return}if(img.complete&&img.naturalWidth){fonts()}else{img.addEventListener('load',fonts,{once:true});img.addEventListener('error',go,{once:true})}}check()}catch(e){d.classList.add('om-go')}})()" }} />
       </head>
       <body>
         {/* Homepage brand curtain: doubles as loading screen until the hero is ready (see script above) */}
         <div className="om-curtain" aria-hidden>
-          <Logo variant="white" className="om-curtain-logo h-14 w-auto sm:h-20" priority />
+          <Logo variant="white" className="om-curtain-logo" priority />
+          <span className="om-curtain-label" />
         </div>
         <I18nProvider locale={locale} dict={dict}>{children}</I18nProvider>
       </body>

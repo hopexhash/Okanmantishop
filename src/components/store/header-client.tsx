@@ -10,6 +10,7 @@ import { Logo } from "../logo";
 import { useShop } from "./shop-state";
 import { SearchOverlay } from "./search-overlay";
 import { LocaleSwitcher } from "./locale-switcher";
+import { coverScreen, preloadCurtain, scrollToTop } from "./brand-curtain";
 import { useT } from "@/i18n/client";
 
 export type NavData = {
@@ -88,22 +89,27 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
         className={`sticky top-0 z-40 bg-red text-white transition-shadow duration-300 ${scrolled || mega ? "shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]" : ""}`}
         onMouseLeave={scheduleClose}
       >
-        <div className="container-x flex h-[4.25rem] items-center justify-between gap-6 lg:h-[5rem]">
+        <div className="container-x flex h-[4.25rem] items-center justify-between gap-2 sm:gap-6 lg:h-[5rem]">
           {/* Logo (left) */}
           <Link
             href="/"
             aria-label={t("nav.logoLabel")}
             className="block flex-none"
             onClick={(e) => {
-              if (pathname !== "/") return;
-              // Already on the homepage: go back to the top and reload (replays the opening animation).
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              // Back to the top first, then the brand curtain, then a fresh homepage that opens with the banner.
               e.preventDefault();
-              if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-              window.scrollTo(0, 0);
-              window.location.reload();
+              (async () => {
+                if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+                await scrollToTop();
+                await coverScreen();
+                if (pathname === "/") window.location.reload();
+                else window.location.assign("/");
+              })();
             }}
+            onPointerEnter={preloadCurtain}
           >
-            <Logo variant="white" className="h-8 w-auto sm:h-9 lg:h-11" priority />
+            <Logo variant="white" className="h-6 w-auto min-[380px]:h-7 min-[400px]:h-8 sm:h-9 lg:h-11" priority />
           </Link>
 
           {/* Desktop navigation (centre) */}
@@ -143,8 +149,8 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
 
           {/* Right: actions */}
           <div className="flex flex-none items-center justify-end gap-0.5 sm:gap-1.5">
-            <LocaleSwitcher className="hidden lg:flex mr-2" />
-            <button type="button" className="inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75" aria-label={t("nav.searchShortcut")} onClick={() => setSearch(true)}>
+            <LocaleSwitcher className="mr-0.5 lg:mr-2" />
+            <button type="button" className="inline-flex h-11 w-9 items-center justify-center transition-opacity hover:opacity-75 min-[380px]:w-10 sm:w-11" aria-label={t("nav.searchShortcut")} onClick={() => setSearch(true)}>
               <IconSearch />
             </button>
             <Link href={isLoggedIn ? "/account" : "/account/inloggen"} className="hidden h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 sm:inline-flex" aria-label={isLoggedIn ? t("nav.myAccount") : t("nav.login")}>
@@ -157,7 +163,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="relative inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-75 lg:-mr-2"
+              className="relative inline-flex h-11 w-9 items-center justify-center transition-opacity hover:opacity-75 min-[380px]:w-10 sm:w-11 lg:-mr-2"
               aria-label={t("nav.openCart", { n: cartCount })}
             >
               <IconBag />
@@ -165,7 +171,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             </button>
             <button
               type="button"
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+              className="-mr-2 inline-flex h-11 w-9 items-center justify-center min-[380px]:w-10 sm:w-11 lg:hidden"
               aria-label={t("nav.openMenu")}
               aria-expanded={mobile}
               aria-controls="mobile-nav"
@@ -297,7 +303,6 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             </ul>
           </nav>
           <div className="space-y-2 border-t border-line bg-ivory px-5 py-5 text-sm">
-            <LocaleSwitcher tone="dark" className="-ml-1.5 mb-3" />
             <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-center gap-3"><IconPhone size={18} className="text-red" /> {phone}</a>
             <a href={`mailto:${email}`} className="flex items-center gap-3"><IconMail size={18} className="text-red" /> {email}</a>
           </div>
