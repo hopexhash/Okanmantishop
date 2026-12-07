@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
+import { lhref } from "@/i18n/server";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { safeNext } from "@/lib/url";
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;
-  if (await getCurrentUser()) redirect(safeNext(next));
+  if (await getCurrentUser()) redirect(await lhref(safeNext(next)));
   const t = await getT();
   return (
     <AuthShell

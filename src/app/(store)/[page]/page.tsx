@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { pageAlternates } from "@/lib/seo-meta";
+import Link from "@/i18n/link";
 import { notFound } from "next/navigation";
 import { getContentPage } from "@/lib/catalog";
 import { ContentPageView } from "@/components/store/content-page";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
   return {
     title: p.seoTitle || p.title,
     description: p.seoDescription || p.intro || undefined,
-    alternates: { canonical: `/${p.slug}` },
+    alternates: await pageAlternates(`/${p.slug}`),
     robots: p.isDraft ? { index: false, follow: true } : undefined,
   };
 }
@@ -62,7 +63,7 @@ export default async function ContentPage({ params }: { params: Promise<{ page: 
         <div className="mt-8 bg-ink p-8 text-white">
           <p className="font-display text-2xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
           <p className="mt-2 text-sm text-white/70">{t("pages.aboutQuoteSub")}</p>
-          <Link href="/winkel" className="btn btn-primary mt-6">{t("pages.discoverProducts")}</Link>
+          <Link href="/producten" className="btn btn-primary mt-6">{t("pages.discoverProducts")}</Link>
         </div>
       </div>
     ) : undefined;

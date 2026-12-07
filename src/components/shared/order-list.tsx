@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import type { schema } from "@/db";
 import { formatPrice } from "@/lib/money";
 import { StatusBadge } from "./order-details";

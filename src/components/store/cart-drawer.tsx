@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { formatPrice } from "@/lib/money";
@@ -72,7 +72,7 @@ export function CartDrawer() {
             <OkanMascot pose="rest" size="9rem" interactive label={t("cart.mascotNap")} className="mb-6" />
             <p className="font-display text-3xl">{t("cart.empty")}</p>
             <p className="mt-2 text-stone">{t("cart.emptyText")}</p>
-            <Link href="/winkel" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
+            <Link href="/producten" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
           </div>
         ) : (
           <>

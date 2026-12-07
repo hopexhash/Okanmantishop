@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link from "@/i18n/link";
+import { useLocalizedRouter } from "@/i18n/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { IconArrow, IconClose, IconSearch } from "../icons";
@@ -20,7 +20,7 @@ export function SearchOverlay({
   categories: { slug: string; name: string }[];
 }) {
   const tr = useT();
-  const router = useRouter();
+  const router = useLocalizedRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Suggestion[]>([]);
@@ -145,7 +145,7 @@ export function SearchOverlay({
                       {c.name}
                     </Link>
                   ))}
-                  <Link href="/winkel" onClick={onClose} className="btn btn-primary btn-sm">{tr("search.allProducts")}</Link>
+                  <Link href="/producten" onClick={onClose} className="btn btn-primary btn-sm">{tr("search.allProducts")}</Link>
                 </div>
               </div>
             ) : (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
+import { pageAlternates } from "@/lib/seo-meta";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { getContentPage } from "@/lib/catalog";
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("pages.allergensTitle"),
     description: t("pages.allergensDescription"),
-    alternates: { canonical: "/allergenen" },
+    alternates: await pageAlternates("/allergenen"),
   };
 }
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Logo } from "@/components/logo";
 import { OkanMascot } from "@/components/mascot/okan-mascot";
 import { getT } from "@/i18n/server";
@@ -13,7 +13,7 @@ export default async function NotFound() {
       <h1 className="display-lg mt-3">{t("pages.notFoundTitle")}</h1>
       <p className="mt-4 max-w-md text-stone">{t("pages.notFoundText")}</p>
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link href="/winkel" className="btn btn-primary">{t("pages.toShop")}</Link>
+        <Link href="/producten" className="btn btn-primary">{t("pages.toShop")}</Link>
         <Link href="/" className="btn btn-outline">{t("common.homepage")}</Link>
       </div>
     </main>

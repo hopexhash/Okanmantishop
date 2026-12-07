@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { IconHeart, IconTrash } from "../icons";
@@ -37,7 +37,7 @@ export function WishlistView() {
         <span className="mx-auto mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-ivory text-red"><IconHeart size={28} /></span>
         <p className="font-display text-3xl">{t("pages.wishlistEmptyTitle")}</p>
         <p className="mt-2 text-stone">{t("pages.wishlistEmptyText")}</p>
-        <Link href="/winkel" className="btn btn-primary mt-8">{t("pages.discoverProducts")}</Link>
+        <Link href="/producten" className="btn btn-primary mt-8">{t("pages.discoverProducts")}</Link>
       </div>
     );
   return (

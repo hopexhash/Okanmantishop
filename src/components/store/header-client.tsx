@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/i18n/link";
+import { useInternalPathname, useLhref } from "@/i18n/link";
 import { useEffect, useRef, useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { IconArrow, IconBag, IconChevronDown, IconClose, IconHeart, IconMail, IconMenu, IconPhone, IconSearch, IconUser } from "../icons";
@@ -21,7 +21,8 @@ export type NavData = {
 
 export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; isLoggedIn: boolean; phone: string; email: string }) {
   const t = useT();
-  const pathname = usePathname();
+  const pathname = useInternalPathname();
+  const lhref = useLhref();
   const { cartCount, wishlist, setDrawerOpen, lastAdded, ready } = useShop();
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -104,7 +105,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                 await scrollToTop();
                 await coverScreen();
                 if (pathname === "/") window.location.reload();
-                else window.location.assign("/");
+                else window.location.assign(lhref("/"));
               })();
             }}
             onPointerEnter={preloadCurtain}
@@ -128,7 +129,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                   onFocus={openMega}
                 >
                   {t("nav.shop")} <IconChevronDown size={14} className={`transition-transform duration-300 ${mega ? "rotate-180" : ""}`} />
-                  {activeBar(isActive("/winkel") || isActive("/categorie") || isActive("/product"))}
+                  {activeBar(isActive("/producten") || isActive("/categorie") || isActive("/product"))}
                 </button>
               </div>
               {navCats.slice(0, 3).map((c) => (
@@ -208,7 +209,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                   </li>
                 ))}
               </ul>
-              <Link href="/winkel" className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-red">
+              <Link href="/producten" className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-red">
                 {t("nav.viewAllProducts")} <IconArrow size={16} />
               </Link>
             </div>
@@ -277,7 +278,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                 </li>
               ))}
               <li>
-                <Link href="/winkel" className="flex aspect-[4/5] flex-col items-center justify-center rounded-t-full border border-dashed border-line text-center">
+                <Link href="/producten" className="flex aspect-[4/5] flex-col items-center justify-center rounded-t-full border border-dashed border-line text-center">
                   <span className="font-display text-xl">{t("nav.all")}</span>
                   <span className="text-xs uppercase tracking-[0.14em] text-stone">{t("nav.view")}</span>
                 </Link>
@@ -286,7 +287,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             <ul className="divide-y divide-line border-y border-line">
               {[
                 ["/", t("nav.home")],
-                ["/winkel", t("nav.allProducts")],
+                ["/producten", t("nav.allProducts")],
                 ["/over-ons", t("nav.about")],
                 ["/veelgestelde-vragen", t("nav.faq")],
                 ["/contact", t("nav.contact")],

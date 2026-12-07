@@ -2,7 +2,7 @@
 
 import { CelebratingMascot } from "../mascot/scenes";
 
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useActionState, useId } from "react";
 import { subscribeNewsletter, type FormState } from "@/app/actions/public";
 import { IconArrow } from "../icons";

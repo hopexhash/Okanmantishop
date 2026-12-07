@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { getNavCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { IconFacebook, IconWhatsApp, IconInstagram, IconMail, IconPhone, IconPin } from "../icons";
@@ -61,11 +61,11 @@ export async function Footer() {
           <div>
             <p className={head}>{t("footer.shop")}</p>
             <ul className={col}>
-              <li><Link className={a} href="/winkel">{t("footer.allProducts")}</Link></li>
+              <li><Link className={a} href="/producten">{t("footer.allProducts")}</Link></li>
               {cats.map((c) => (
                 <li key={c.slug}><Link className={a} href={`/categorie/${c.slug}`}>{c.name}</Link></li>
               ))}
-              <li><Link className={a} href="/winkel?sort=popular">{t("footer.bestsellers")}</Link></li>
+              <li><Link className={a} href="/producten?sort=popular">{t("footer.bestsellers")}</Link></li>
               <li><Link className={a} href="/allergenen">{t("footer.allergens")}</Link></li>
             </ul>
           </div>

@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { lhref } from "@/i18n/server";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { and, eq, gt, lt } from "drizzle-orm";
@@ -70,7 +71,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
 
 export async function requireUser(next = "/account"): Promise<SessionUser> {
   const u = await getCurrentUser();
-  if (!u) redirect(`/account/inloggen?next=${encodeURIComponent(next)}`);
+  if (!u) redirect(await lhref(`/account/inloggen?next=${encodeURIComponent(next)}`));
   return u;
 }
 
@@ -81,8 +82,8 @@ export function isStaff(u: SessionUser | null): boolean {
 /** Call at the top of every admin page and admin server action. */
 export async function requireAdmin(opts: { adminOnly?: boolean } = {}): Promise<SessionUser> {
   const u = await getCurrentUser();
-  if (!u || !isStaff(u)) redirect("/admin/login");
-  if (opts.adminOnly && u.role !== "admin") redirect("/admin?error=forbidden");
+  if (!u || !isStaff(u)) redirect(await lhref("/admin/login"));
+  if (opts.adminOnly && u.role !== "admin") redirect(await lhref("/admin?error=forbidden"));
   return u;
 }
 

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "@/i18n/link";
+
 import { useEffect, useRef } from "react";
 import { OkanMascot, type MascotHandle } from "./okan-mascot";
 import { useT } from "@/i18n/client";
@@ -45,7 +47,7 @@ export function FaqAccordion({ items }: { items: { title: string; html: string }
       <div className="flex items-center gap-4 lg:col-span-2">
         <OkanMascot ref={bye} size="6rem" hiddenUntilIntro intro={["enter", "wave"]} interactive />
         <p className="text-stone">
-          {t("mascot.faqMissingBefore")} <a href="/contact" className="link-red font-semibold">{t("mascot.faqContactLink")}</a>{t("mascot.faqMissingAfter")}
+          {t("mascot.faqMissingBefore")} <Link href="/contact" className="link-red font-semibold">{t("mascot.faqContactLink")}</Link>{t("mascot.faqMissingAfter")}
         </p>
       </div>
     </div>

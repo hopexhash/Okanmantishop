@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { ForgotForm } from "@/components/store/account-forms";
 import { AuthShell } from "../auth-shell";
 import { getT } from "@/i18n/server";

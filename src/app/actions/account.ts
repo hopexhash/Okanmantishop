@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq, gt, isNull, ne, sql } from "drizzle-orm";
+import { lhref } from "@/i18n/server";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -63,12 +64,12 @@ export async function login(_prev: FormState, fd: FormData): Promise<FormState> 
   if (!user || !valid) return { values: keep(fd, ["email"]), ok: false, message: t("errors.invalidCredentials") };
   await createSession(user.id);
   const isStaff = user.role === "admin" || user.role === "staff";
-  redirect(safeNext(String(fd.get("next") ?? ""), String(fd.get("area")) === "admin" && isStaff ? "/admin" : "/account"));
+  redirect(await lhref(safeNext(String(fd.get("next") ?? ""), String(fd.get("area")) === "admin" && isStaff ? "/admin" : "/account")));
 }
 
 export async function logout() {
   await destroySession();
-  redirect("/");
+  redirect(await lhref("/"));
 }
 
 /* ───────── Register ───────── */
@@ -100,7 +101,7 @@ export async function register(_prev: FormState, fd: FormData): Promise<FormStat
     .returning({ id: schema.users.id });
   if (marketing) await subscribe(d.email, `${d.firstName} ${d.lastName}`, "registratie");
   await createSession(user.id);
-  redirect(safeNext(String(fd.get("next") ?? ""), "/account?welkom=1"));
+  redirect(await lhref(safeNext(String(fd.get("next") ?? ""), "/account?welkom=1")));
 }
 
 async function subscribe(addr: string, fullName: string | null, source: string) {
@@ -156,7 +157,7 @@ export async function resetPassword(_prev: FormState, fd: FormData): Promise<For
   await db.update(schema.users).set({ passwordHash: await hashPassword(parsed.data.password) }).where(eq(schema.users.id, row.userId));
   await destroyAllSessions(row.userId);
   await createSession(row.userId);
-  redirect("/account?wachtwoord=1");
+  redirect(await lhref("/account?wachtwoord=1"));
 }
 
 /* ───────── Profile ───────── */
@@ -220,7 +221,7 @@ export async function deleteAccount(_prev: FormState, fd: FormData): Promise<For
   // Orders are retained for legal bookkeeping obligations (user link is set to null by FK).
   await db.delete(schema.users).where(eq(schema.users.id, user.id));
   (await cookies()).delete(SESSION_COOKIE);
-  redirect("/?account-verwijderd=1");
+  redirect(await lhref("/?account-verwijderd=1"));
 }
 
 /* ───────── Addresses ───────── */
@@ -258,7 +259,7 @@ export async function saveAddress(_prev: FormState, fd: FormData): Promise<FormS
     if (!r.length) return { values: keep(fd, ["label", "firstName", "lastName", "street", "houseNumber", "postalCode", "city", "country", "phone"]), ok: false, message: t("account.addressNotFound") };
   } else await db.insert(schema.addresses).values({ ...values, userId: user.id });
   revalidatePath("/account/adressen");
-  redirect("/account/adressen?opgeslagen=1");
+  redirect(await lhref("/account/adressen?opgeslagen=1"));
 }
 
 export async function deleteAddress(fd: FormData) {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
+import { pageAlternates } from "@/lib/seo-meta";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.seoTitle || p.name,
     description: desc,
-    alternates: { canonical: `/product/${p.slug}` },
+    alternates: await pageAlternates(`/product/${p.slug}`),
     openGraph: { title: p.name, description: desc, images: p.images.slice(0, 3).map((i) => ({ url: i.url, alt: i.alt })), type: "website" },
   };
 }
@@ -129,7 +130,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="container-x pb-6 pt-6">
         <Breadcrumbs
           items={[
-            { name: t("shop.breadcrumb"), path: "/winkel" },
+            { name: t("shop.breadcrumb"), path: "/producten" },
             ...(p.category ? [{ name: p.category.name, path: `/categorie/${p.category.slug}` }] : []),
             { name: p.name, path: `/product/${p.slug}` },
           ]}

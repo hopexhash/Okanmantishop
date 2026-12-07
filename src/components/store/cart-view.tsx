@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { formatPrice } from "@/lib/money";
@@ -57,7 +57,7 @@ export function CartView() {
         <OkanMascot pose="rest" size="10rem" interactive label={t("cart.mascotNap")} className="mx-auto mb-6" />
         <p className="font-display text-3xl">{t("cart.empty")}</p>
         <p className="mt-2 text-stone">{t("cart.emptyText")}</p>
-        <Link href="/winkel" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
+        <Link href="/producten" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
       </div>
     );
 
@@ -95,7 +95,7 @@ export function CartView() {
           })}
         </ul>
         {quote?.removed.map((r) => <p key={r.productId} className="mt-2 rounded-sm bg-ivory p-3 text-sm text-red">{r.reason}</p>)}
-        <Link href="/winkel" className="mt-6 inline-block text-sm font-semibold link-underline">← {t("cart.continueShopping")}</Link>
+        <Link href="/producten" className="mt-6 inline-block text-sm font-semibold link-underline">← {t("cart.continueShopping")}</Link>
       </div>
 
       <aside className="lg:col-span-5">

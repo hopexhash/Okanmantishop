@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { IconChevron } from "../icons";
 import { getT } from "@/i18n/server";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useActionState } from "react";
 import { submitContact, type FormState } from "@/app/actions/public";
 import { CelebratingMascot } from "../mascot/scenes";

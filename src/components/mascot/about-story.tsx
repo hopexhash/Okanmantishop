@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { renderMarkdown } from "@/lib/markdown";
 import { splitSections } from "@/lib/sections";
 import { Breadcrumbs } from "../store/breadcrumbs";
@@ -69,7 +69,7 @@ export async function AboutStory({ page, foundedYear }: { page: Page; foundedYea
           <div>
             <p className="font-display text-3xl italic">“Türkiye'nin lezzetleri, sofranıza.”</p>
             <p className="mt-2 text-white/70">{t("mascot.aboutTagline", { year: foundedYear })}</p>
-            <Link href="/winkel" className="btn btn-primary mt-6">{t("mascot.discoverProducts")}</Link>
+            <Link href="/producten" className="btn btn-primary mt-6">{t("mascot.discoverProducts")}</Link>
           </div>
           <Image quality={85} src="/brand/okan-manti-icon-white.svg" alt="" width={800} height={790} className="pointer-events-none absolute -bottom-16 -right-10 h-64 w-auto opacity-[0.05]" unoptimized />
         </div>

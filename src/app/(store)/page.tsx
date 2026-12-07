@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { getBestsellers, getContentPage, getFeatured, getNavCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { renderMarkdown } from "@/lib/markdown";
@@ -11,12 +11,18 @@ import { OkanMascot } from "@/components/mascot/okan-mascot";
 import { HomeFaqMascot } from "@/components/mascot/home-faq-mascot";
 import { DEFAULT_PACK, PACKS } from "@/components/mascot/rig";
 import { getT } from "@/i18n/server";
+import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo-meta";
 
 /**
  * Homepage: banner-led e-commerce layout (photo banners with overlaid text, scrolling shop tiles,
  * product row, side-by-side promo banners, about banner, story block and FAQ accordions).
  * All texts and images are Okan Foods's own and admin-editable.
  */
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: await pageAlternates("/") };
+}
+
 export default async function HomePage() {
   const [s, categories, bestsellers, featured, faq] = await Promise.all([
     getSettings(),
@@ -34,7 +40,7 @@ export default async function HomePage() {
   const tiles = [
     ...categories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name, image: c.image ?? products.find((p) => p.categorySlug === c.slug)?.hoverImage ?? null })),
     ...products.slice(0, 3).map((p) => ({ href: `/product/${p.slug}`, label: p.name, image: p.hoverImage ?? p.image })),
-    { href: "/winkel", label: t("home.allProducts"), image: home.storyImage },
+    { href: "/producten", label: t("home.allProducts"), image: home.storyImage },
   ];
   const faqItems = faq ? splitSections(faq.body).sections.slice(0, 6) : [];
 
@@ -92,7 +98,7 @@ export default async function HomePage() {
               <p className="mt-1 text-sm text-stone">{t("home.favouritesSubtitle")}</p>
             </div>
             <div className="flex items-end gap-5">
-              <Link href="/winkel" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
+              <Link href="/producten" className="mb-2 hidden items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-red sm:inline-flex">
                 {t("home.viewAll")} <IconArrow size={14} />
               </Link>
               <OkanMascot size="clamp(6rem, 8vw, 9rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />

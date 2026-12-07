@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireUser } from "@/lib/auth";
@@ -21,7 +21,7 @@ export default async function OrdersPage() {
       {orders.length === 0 ? (
         <div className="rounded-sm bg-ivory p-8 text-center">
           <p className="text-stone">{t("account.noOrders")}</p>
-          <Link href="/winkel" className="btn btn-primary mt-6">{t("cart.discoverProducts")}</Link>
+          <Link href="/producten" className="btn btn-primary mt-6">{t("cart.discoverProducts")}</Link>
         </div>
       ) : (
         <OrderList orders={orders} />

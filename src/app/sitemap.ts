@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getNavCategories(),
     db.select({ slug: schema.contentPages.slug, updatedAt: schema.contentPages.updatedAt }).from(schema.contentPages).where(eq(schema.contentPages.isDraft, false)),
   ]);
-  const staticPaths = ["/", "/winkel", "/contact", "/allergenen"];
+  const staticPaths = ["/", "/producten", "/contact", "/allergenen"];
   return [
     ...staticPaths.map((p) => ({ url: absoluteUrl(p), changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.7 })),
     ...categories.map((c) => ({ url: absoluteUrl(`/categorie/${c.slug}`), changeFrequency: "weekly" as const, priority: 0.8 })),

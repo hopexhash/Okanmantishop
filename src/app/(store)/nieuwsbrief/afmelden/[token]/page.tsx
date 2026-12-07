@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { unsubscribeNewsletter } from "@/app/actions/public";
 import { getT } from "@/i18n/server";
 

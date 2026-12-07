@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { useEffect, useState, useTransition } from "react";
 import { placeOrder } from "@/app/actions/checkout";
 import { formatPrice } from "@/lib/money";
@@ -70,7 +70,7 @@ export function CheckoutForm({
     return (
       <div className="rounded-sm border border-dashed border-line px-6 py-16 text-center">
         <p className="font-display text-3xl">{t("cart.empty")}</p>
-        <Link href="/winkel" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
+        <Link href="/producten" className="btn btn-primary mt-8">{t("cart.discoverProducts")}</Link>
       </div>
     );
 

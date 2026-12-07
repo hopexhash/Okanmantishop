@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/i18n/link";
+import { useInternalPathname } from "@/i18n/link";
 import { useT } from "@/i18n/client";
 
 const LINKS = [
@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 export function AccountNav() {
-  const path = usePathname();
+  const path = useInternalPathname();
   const t = useT();
   return (
     <nav aria-label={t("account.navLabel")} className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0">

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/i18n/link";
 import { Suspense } from "react";
 import { getDietaryOptions, getNavCategories, getPriceBounds, queryProducts, type ProductQuery, type SortKey } from "@/lib/catalog";
 import { ProductCard } from "./product-card";
@@ -57,7 +57,7 @@ export async function ProductListing({ query, basePath, lockedCategory }: { quer
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href={basePath} className="btn btn-outline btn-sm">{t("shop.clearFilters")}</Link>
-              <Link href="/winkel" className="btn btn-primary btn-sm">{t("shop.allProducts")}</Link>
+              <Link href="/producten" className="btn btn-primary btn-sm">{t("shop.allProducts")}</Link>
             </div>
             {categories.length > 0 && (
               <div className="mt-10">

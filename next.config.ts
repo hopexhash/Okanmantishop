@@ -5,6 +5,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // HTTPS only (Railway terminates TLS; the custom domain is served over https).
+  ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }] : []),
 ];
 
 const nextConfig: NextConfig = {
@@ -17,6 +19,13 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["sharp", "nodemailer"],
   experimental: {
     serverActions: { bodySizeLimit: "12mb" },
+  },
+  async redirects() {
+    return [
+      // The shop moved from /winkel to /producten ("Turkse producten").
+      { source: "/winkel", destination: "/producten", permanent: true },
+      { source: "/winkel/:path*", destination: "/producten/:path*", permanent: true },
+    ];
   },
   async headers() {
     return [

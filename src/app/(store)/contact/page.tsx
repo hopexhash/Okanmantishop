@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/lib/settings";
+import { pageAlternates } from "@/lib/seo-meta";
 import { Breadcrumbs } from "@/components/store/breadcrumbs";
 import { ContactForm } from "@/components/store/contact-form";
 import { SitOnEdge } from "@/components/mascot/scenes";
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("contact.metaTitle"),
     description: t("contact.metaDescription"),
-    alternates: { canonical: "/contact" },
+    alternates: await pageAlternates("/contact"),
   };
 }
 

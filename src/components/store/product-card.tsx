@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/link";
 import type { ProductCardData } from "@/lib/catalog";
 import { formatPrice } from "@/lib/money";
 import { effectiveUnitPrice } from "@/lib/pricing";

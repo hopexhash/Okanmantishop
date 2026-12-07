@@ -12,7 +12,7 @@ export const CONTENT_SECTIONS: SectionSpec[] = [
     fields: [
       { key: "enabled", label: "Tonen", type: "bool" },
       { key: "messages", label: "Berichten (één per regel)", type: "list", max: 6 },
-      { key: "link", label: "Link (optioneel)", type: "url", hint: "Bijv. /winkel" },
+      { key: "link", label: "Link (optioneel)", type: "url", hint: "Bijv. /producten" },
     ],
   },
   {
