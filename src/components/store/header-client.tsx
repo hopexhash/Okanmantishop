@@ -141,6 +141,9 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
               <Link href="/over-ons" className={navLink} onMouseEnter={scheduleClose}>
                 {t("nav.about")}{activeBar(isActive("/over-ons"))}
               </Link>
+              <Link href="/blog" className={navLink} onMouseEnter={scheduleClose}>
+                {t("nav.blog")}{activeBar(isActive("/blog"))}
+              </Link>
               <Link href="/contact" className={navLink} onMouseEnter={scheduleClose}>
                 {t("nav.contact")}{activeBar(isActive("/contact"))}
               </Link>
@@ -289,6 +292,8 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
                 ["/", t("nav.home")],
                 ["/producten", t("nav.allProducts")],
                 ["/over-ons", t("nav.about")],
+                ["/blog", t("nav.blog")],
+                ["/zakelijk", t("nav.business")],
                 ["/veelgestelde-vragen", t("nav.faq")],
                 ["/contact", t("nav.contact")],
                 [isLoggedIn ? "/account" : "/account/inloggen", isLoggedIn ? t("nav.myAccount") : t("nav.loginRegister")],

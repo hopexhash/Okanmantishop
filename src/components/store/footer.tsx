@@ -83,6 +83,8 @@ export async function Footer() {
             <p className={head}>Okan Foods</p>
             <ul className={col}>
               <li><Link className={a} href="/over-ons">{t("footer.about")}</Link></li>
+              <li><Link className={a} href="/blog">{t("footer.blog")}</Link></li>
+              <li><Link className={a} href="/zakelijk">{t("footer.business")}</Link></li>
               <li><Link className={a} href="/privacy">{t("footer.privacy")}</Link></li>
               <li><Link className={a} href="/cookies">{t("footer.cookies")}</Link></li>
               <li><Link className={a} href="/algemene-voorwaarden">{t("footer.terms")}</Link></li>
