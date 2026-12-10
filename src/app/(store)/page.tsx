@@ -153,16 +153,16 @@ export default async function HomePage() {
 
       {/* ───────── PHOTO STRIP WITH CTA ───────── */}
       {home.showPromo && s.promo.enabled && (
-        <section className="pt-4" aria-labelledby="promo-title">
-          <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem] lg:min-h-[26rem]">
-            <Image quality={85} src={s.promo.image} alt="" aria-hidden fill sizes="100vw" className="object-cover object-[58%_50%]" />
+        <section className="container-x pt-4" aria-labelledby="promo-title">
+          <div className="relative flex min-h-[16rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[20rem] lg:min-h-[clamp(26rem,24vw,36rem)]">
+            <Image quality={85} src={s.promo.image} alt="" aria-hidden fill sizes="(min-width:2200px) 2600px, (min-width:1280px) 94vw, 100vw" className="object-cover object-[58%_50%]" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/65 to-transparent" aria-hidden />
-            <div className="container-x relative z-10 py-10 text-white sm:py-14">
+            <div className="relative z-10 px-6 py-10 text-white sm:px-10 sm:py-14 lg:px-14">
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
               <Link href={s.promo.href} className="btn btn-primary btn-sm mt-5">{s.promo.cta}</Link>
             </div>
-            <div className="absolute bottom-3 right-4 z-10 sm:right-[8%]">
-              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 26vw, 21rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
+            <div className="absolute bottom-3 right-4 z-10 sm:right-[6%]">
+              <OkanMascot pose="present" product={PACKS[s.promo.href.split("/").pop() ?? ""] ?? DEFAULT_PACK} size="clamp(9rem, 24vw, 21rem)" hiddenUntilIntro intro={["enter", "lift", "wave"]} ambient={["lift", "pinch"]} ambientEvery={[9000, 15000]} interactive className="om-on-dark" />
             </div>
           </div>
         </section>
