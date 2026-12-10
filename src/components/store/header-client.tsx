@@ -90,7 +90,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
         className={`sticky top-0 z-40 bg-red text-white transition-shadow duration-300 ${scrolled || mega ? "shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]" : ""}`}
         onMouseLeave={scheduleClose}
       >
-        <div className="container-x flex h-[4.25rem] items-center justify-between gap-2 sm:gap-6 lg:h-[5rem]">
+        <div className="container-x flex h-[4.75rem] items-center justify-between gap-2 sm:gap-6 sm:h-[5rem]">
           {/* Logo (left) */}
           <Link
             href="/"
@@ -109,7 +109,7 @@ export function HeaderClient({ nav, isLoggedIn, phone, email }: { nav: NavData; 
             }}
             onPointerEnter={preloadCurtain}
           >
-            <Logo variant="white" className="h-6 w-auto min-[380px]:h-7 min-[400px]:h-8 sm:h-9 lg:h-11" priority />
+            <Logo variant="white" className="h-[1.625rem] w-auto min-[360px]:h-7 min-[380px]:h-8 min-[420px]:h-9 sm:h-10 lg:h-11" priority />
           </Link>
 
           {/* Desktop navigation (centre) */}
