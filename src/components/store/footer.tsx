@@ -47,10 +47,10 @@ export async function Footer() {
             </div>
             <Image src="/brand/helal-badge.webp" alt="Helal · حلال · Halal" width={800} height={800} sizes="(min-width: 640px) 13rem, 11rem" className="mt-10 h-44 w-44 sm:h-52 sm:w-52" />
           </div>
-          <div className="lg:col-span-7">
+          <div className="w-full lg:col-span-7 lg:max-w-2xl lg:justify-self-end 3xl:max-w-3xl">
             <p className="eyebrow mb-3 text-white/95!">{t("footer.newsletterEyebrow")}</p>
-            <p className="mb-6 max-w-xl font-display text-3xl leading-tight sm:text-4xl">{t("footer.newsletterTitle")}</p>
-            <div className="max-w-xl">
+            <p className="mb-6 font-display text-3xl leading-tight sm:text-4xl">{t("footer.newsletterTitle")}</p>
+            <div>
               <NewsletterForm consentText={s.newsletter.consentText} source="footer" tone="dark" />
             </div>
           </div>

@@ -56,7 +56,7 @@ export default async function BlogIndexPage() {
       {items.length === 0 ? (
         <p className="text-stone">{t("blog.empty")}</p>
       ) : (
-        <ul aria-label={t("blog.listLabel")} className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <ul aria-label={t("blog.listLabel")} className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
           {items.map((it, i) => (
             <li key={it.article.id} className="flex">
               <ArticleCard article={it.article} content={it.content} path={it.path} priority={i === 0} />

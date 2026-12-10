@@ -50,8 +50,8 @@ export default async function HomePage() {
     <div className="space-y-6 pb-6 pt-5 sm:space-y-8 sm:pt-6">
       {/* ───────── HERO BANNER ───────── */}
       <section className="container-x" aria-labelledby="hero-title">
-        <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[26rem]">
-          <Image src={h.image} alt={h.imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:1280px) 1240px, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
+        <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[clamp(26rem,28vw,40rem)]">
+          <Image src={h.image} alt={h.imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:3000px) 2600px, (min-width:2200px) 2100px, (min-width:1280px) 94vw, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
           <span className="enter-fade absolute inset-0 bg-ink/45" aria-hidden />
           <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
             <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance" aria-label={h.title}>
@@ -106,7 +106,7 @@ export default async function HomePage() {
               <OkanMascot size="clamp(6rem, 8vw, 9rem)" hiddenUntilIntro intro={["enter", "wave"]} ambient={["look", "pinch", "jump"]} ambientEvery={[11000, 18000]} interactive />
             </div>
           </div>
-          <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 [&::-webkit-scrollbar]:hidden">
             {products.slice(0, 4).map((p, i) => (
               <div key={p.id} className="w-[46%] flex-none snap-start sm:w-auto">
                 <ProductCard p={p} index={i} />

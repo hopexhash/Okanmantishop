@@ -39,7 +39,7 @@ export async function ProductListing({ query, basePath, lockedCategory }: { quer
   const activeFilters = [q.minPrice != null, q.maxPrice != null, !!q.availability, !!q.temperature, !!q.dietary, !lockedCategory && !!q.category].filter(Boolean).length;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[15rem_1fr] xl:grid-cols-[17rem_1fr]">
+    <div className="grid gap-10 lg:grid-cols-[15rem_1fr] xl:grid-cols-[17rem_1fr] 3xl:gap-14">
       <Suspense fallback={<div className="hidden lg:block" />}>
       <ListingControls
         basePath={basePath}
@@ -84,7 +84,7 @@ export async function ProductListing({ query, basePath, lockedCategory }: { quer
               items: products.slice(0, 50).map((p, i) => toItem({ slug: p.slug, name: p.name, category: p.categoryName, priceCents: effectiveUnitPrice(p), index: i, listName: basePath })),
             }}
           />
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 xl:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-6">
             {products.map((p, i) => (
               <li key={p.id}>
                 <ProductCard p={p} index={i} priority={i < 2} headingLevel={2} />

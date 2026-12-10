@@ -31,7 +31,7 @@ export default async function CheckoutPage() {
     prefill = { email: u.email, phone: u.phone ?? "", firstName: u.firstName ?? "", lastName: u.lastName ?? "", ...(addresses[0]?.data ?? {}) };
   }
   return (
-    <div className="container-x pb-10 pt-8">
+    <div className="container-x container-tight pb-10 pt-8">
       <h1 className="display-md mb-10 mt-4">{t("checkout.title")}</h1>
       <CheckoutForm
         isLoggedIn={!!user}

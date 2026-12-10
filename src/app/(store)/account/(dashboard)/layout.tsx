@@ -7,7 +7,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   const user = await requireUser("/account");
   const t = await getT();
   return (
-    <div className="container-x pb-10 pt-10">
+    <div className="container-x container-tight pb-10 pt-10">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-8">
         <div>
           <p className="eyebrow">{t("account.myAccount")}</p>

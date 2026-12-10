@@ -56,7 +56,7 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       : null;
 
   return (
-    <div className="container-x max-w-6xl pb-10 pt-10">
+    <div className="container-x container-tight max-w-6xl pb-10 pt-10">
       <OrderClient paid={paid} poll={awaiting} purchase={purchase} />
       <div className="mb-12 text-center">
         {paid ? (

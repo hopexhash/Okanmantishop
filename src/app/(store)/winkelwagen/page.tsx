@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CartPage() {
   const t = await getT();
   return (
-    <div className="container-x pb-10 pt-8">
+    <div className="container-x container-tight pb-10 pt-8">
       <Breadcrumbs items={[{ name: t("cart.title"), path: "/winkelwagen" }]} />
       <h1 className="display-lg mb-12 mt-8">{t("cart.title")}</h1>
       <Suspense fallback={<div className="skeleton h-64 rounded-sm" />}>

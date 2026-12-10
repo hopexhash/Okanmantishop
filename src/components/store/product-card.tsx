@@ -30,11 +30,11 @@ export async function ProductCard({ p, priority, index = 0, headingLevel = 3 }: 
                 alt={p.imageAlt}
                 fill
                 loading={priority ? "eager" : "lazy"}
-                sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
+                sizes="(min-width:2560px) 15vw, (min-width:1920px) 18vw, (min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw"
                 className={`object-contain p-[9%] transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] ${p.hoverImage ? "group-hover:opacity-0" : ""}`}
               />
               {p.hoverImage && (
-                <Image quality={85} src={p.hoverImage} alt="" aria-hidden fill sizes="(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="hidden scale-105 object-cover opacity-0 transition-[opacity,transform] lg:block duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
+                <Image quality={85} src={p.hoverImage} alt="" aria-hidden fill sizes="(min-width:2560px) 15vw, (min-width:1920px) 18vw, (min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw" className="hidden scale-105 object-cover opacity-0 transition-[opacity,transform] lg:block duration-700 ease-[var(--ease-out-soft)] group-hover:scale-100 group-hover:opacity-100" />
               )}
             </>
           ) : (

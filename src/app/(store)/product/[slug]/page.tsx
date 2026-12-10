@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <div className="container-x pb-6 pt-6">
+      <div className="container-x container-tight pb-6 pt-6">
         <Breadcrumbs
           items={[
             { name: t("shop.breadcrumb"), path: "/producten" },
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         />
       </div>
 
-      <section className="container-x grid gap-10 pb-16 lg:grid-cols-12 lg:gap-14">
+      <section className="container-x container-tight grid gap-10 pb-16 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
           <ProductGallery images={p.images.map((i) => ({ url: i.url, alt: i.alt }))} name={p.name} />
         </div>
@@ -225,7 +225,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Details */}
       {sections.length > 0 && (
         <section className="border-t border-line bg-ivory py-16 lg:py-20" aria-label={t("product.productInfo")}>
-          <div className="container-x grid gap-10 lg:grid-cols-12">
+          <div className="container-x container-tight grid gap-10 lg:grid-cols-12">
             <nav className="hidden lg:col-span-3 lg:block" aria-label={t("product.productInfo")}>
               <ul className="sticky top-28 space-y-2">
                 {sections.map((s) => (
@@ -250,7 +250,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Frequently bought together (only real purchase data) */}
       {together.length > 0 && (
-        <section className="container-x py-16" aria-labelledby="fbt">
+        <section className="container-x container-tight py-16" aria-labelledby="fbt">
           <p className="eyebrow eyebrow-rule">{t("product.fbtEyebrow")}</p>
           <h2 id="fbt" className="display-md mt-4 mb-10">{t("product.fbtTitle")}</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
@@ -260,7 +260,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* Reviews — genuine, verified, moderated */}
-      <section id="reviews" className="container-x scroll-mt-28 py-16" aria-labelledby="rev">
+      <section id="reviews" className="container-x container-tight scroll-mt-28 py-16" aria-labelledby="rev">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow eyebrow-rule">{t("product.reviewsEyebrow")}</p>
@@ -297,7 +297,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {related.length > 0 && (
         <section className="border-t border-line py-16" aria-labelledby="rel">
-          <div className="container-x">
+          <div className="container-x container-tight">
             <p className="eyebrow eyebrow-rule">{t("product.relatedEyebrow")}</p>
             <h2 id="rel" className="display-md mt-4 mb-10">{t("product.relatedTitle")}</h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
