@@ -145,7 +145,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     storyTitle: "In elk stukje de perfecte smaak.",
     storyText:
       "Okan Foods, voorheen Okan Mantı, maakt sinds 2019 Turkse specialiteiten. Ons hart ligt bij mantı, een van de meest geliefde gerechten uit de traditionele Turkse keuken: langs de Zijderoute, van China tot Anatolië, worden meer dan honderd soorten gemaakt. Wij lieten ons inspireren door onze moeders: om mantı te maken zoals we die van thuis kennen, hebben we alle investeringen gedaan die ons vak vraagt, met de hoogste aandacht voor gezondheid en hygiëne.",
-    storyImage: "/images/products/kayseri-mantisi-2.jpg",
+    storyImage: "/images/site/okan-manti-geserveerd.jpg",
     whyTitle: "Waarom Okan Foods?",
     whyItems: [
       {
@@ -173,7 +173,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     text: "Gevuld met gekruid rundergehakt en ui, klaar om te koken. Serveer met yoghurt en paprikasaus.",
     cta: "Bestel Kayseri mantısı",
     href: "/product/kayseri-mantisi",
-    image: "/images/products/kayseri-mantisi-3.jpg",
+    image: "/images/site/manti-ambachtelijk-gevouwen.jpg",
   },
   newsletter: {
     title: "Blijf op de hoogte van acties en kortingen",

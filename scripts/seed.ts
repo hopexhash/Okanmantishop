@@ -299,5 +299,28 @@ if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   }
 }
 
+// One-time (December 2026): sharper wide banner photos, only where the old default photo is still set.
+{
+  const MARK = "_migration_banner_photos_2026_12";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    let changed = 0;
+    const swaps: [string, string, string, string][] = [
+      ["home", "storyImage", "/images/products/kayseri-mantisi-2.jpg", "/images/site/okan-manti-geserveerd.jpg"],
+      ["promo", "image", "/images/products/kayseri-mantisi-3.jpg", "/images/site/manti-ambachtelijk-gevouwen.jpg"],
+    ];
+    for (const [key, field, from, to] of swaps) {
+      const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, key));
+      const v = row?.value as Record<string, unknown> | undefined;
+      if (v && v[field] === from) {
+        await db.update(schema.settings).set({ value: { ...v, [field]: to }, updatedAt: new Date() }).where(eq(schema.settings.key, key));
+        changed++;
+      }
+    }
+    await db.insert(schema.settings).values({ key: MARK, value: { at: new Date().toISOString(), changed } });
+    console.log(`✓ Banner photos (${MARK}): ${changed} setting(s) updated`);
+  }
+}
+
 console.log("✓ Seed complete");
 await client.end();

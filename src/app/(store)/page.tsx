@@ -140,7 +140,7 @@ export default async function HomePage() {
       {home.showStory && (
         <section className="container-x pt-4" aria-labelledby="about-title">
           <Link href="/over-ons" className="group relative flex min-h-[18rem] items-start overflow-hidden rounded-sm bg-ink sm:min-h-[24rem] lg:min-h-[28rem]">
-            <Image quality={85} src={home.storyImage} alt="" aria-hidden fill sizes="(min-width:1280px) 1240px, 100vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
+            <Image quality={85} src={home.storyImage} alt="" aria-hidden fill sizes="(min-width:2200px) 2600px, (min-width:1280px) 94vw, 100vw" className="object-cover object-[72%_50%] transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent" aria-hidden />
             <span className="relative z-10 p-7 text-white sm:p-12">
               <span id="about-title" className="block text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-tight tracking-[-0.025em]">{t("home.aboutTitle")}</span>
@@ -155,7 +155,7 @@ export default async function HomePage() {
       {home.showPromo && s.promo.enabled && (
         <section className="pt-4" aria-labelledby="promo-title">
           <div className="relative flex min-h-[16rem] items-start overflow-hidden bg-ink sm:min-h-[20rem] lg:min-h-[26rem]">
-            <Image quality={85} src={s.promo.image} alt="" aria-hidden fill sizes="100vw" className="object-cover" />
+            <Image quality={85} src={s.promo.image} alt="" aria-hidden fill sizes="100vw" className="object-cover object-[58%_50%]" />
             <span className="absolute inset-0 bg-gradient-to-r from-ink/65 to-transparent" aria-hidden />
             <div className="container-x relative z-10 py-10 text-white sm:py-14">
               <h2 id="promo-title" className="max-w-md text-[clamp(1.7rem,3vw,2.4rem)] leading-tight">{s.promo.title}</h2>
