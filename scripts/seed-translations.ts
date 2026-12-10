@@ -119,14 +119,88 @@ Mantı hazırlamak çok kolay: mantıyı dondurucudan doğrudan kaynayan tuzlu s
         "Hollanda'da Türk mantısı online: dana kıymalı Kayseri mantısı ve patatesli hingel. Okan Foods'tan dondurulmuş mantı, 8–10 dakikada pişirmeye hazır.",
     },
   },
+  pogaca: {
+    en: {
+      name: "Poğaça",
+      description: `Poğaça is a soft, savoury Turkish bun with a glossy top, often filled with white cheese, potato or olives and sprinkled with sesame or nigella seeds. It's part of almost every Turkish breakfast and delicious with a glass of tea.
+
+Poğaça is coming soon to the Okan Foods range.`,
+    },
+    tr: {
+      name: "Poğaça",
+      description: `Poğaça; üzeri parlak, yumuşacık, çoğunlukla beyaz peynir, patates ya da zeytinle doldurulan ve susam veya çörek otuyla süslenen tuzlu bir Türk hamur işidir. Türk kahvaltısının vazgeçilmezi, bir bardak çayın en güzel eşlikçisidir.
+
+Poğaça çok yakında Okan Foods ürün yelpazesinde.`,
+    },
+  },
+  lahmacun: {
+    en: {
+      name: "Lahmacun",
+      description: `Lahmacun is a thin, crispy Turkish flatbread topped with a layer of spiced minced meat, tomato and pepper. Traditionally it's eaten with fresh parsley, red onion and a squeeze of lemon, often rolled up.
+
+Lahmacun is coming soon to the Okan Foods range.`,
+    },
+    tr: {
+      name: "Lahmacun",
+      description: `Lahmacun; ince ve çıtır hamurun üzerine baharatlı kıyma, domates ve biberden hazırlanan harcın yayıldığı bir Türk lezzetidir. Geleneksel olarak maydanoz, kırmızı soğan ve biraz limonla, çoğu zaman dürüm yapılarak yenir.
+
+Lahmacun çok yakında Okan Foods ürün yelpazesinde.`,
+    },
+  },
+  simit: {
+    en: {
+      name: "Simit",
+      description: `Simit is the famous ring-shaped Turkish sesame bread: crunchy outside, soft inside and generously coated in sesame seeds. A breakfast classic with white cheese, olives and tea.
+
+Simit is coming soon to the Okan Foods range.`,
+    },
+    tr: {
+      name: "Simit",
+      description: `Simit; dışı çıtır, içi yumuşak ve bol susamlı, halka şeklindeki meşhur Türk lezzetidir. Beyaz peynir, zeytin ve çayla kahvaltıların klasiğidir.
+
+Simit çok yakında Okan Foods ürün yelpazesinde.`,
+    },
+  },
   borek: {
     en: {
       name: "Börek",
-      description: "Turkish börek. (Not yet in our range — activate this category once there are products.)",
+      description: `Börek is a savoury Turkish pastry made of paper-thin layers of yufka dough, filled for example with white cheese and parsley, spinach or minced meat. There are countless varieties, from tray bakes to rolls.
+
+Börek is coming soon to the Okan Foods range.`,
     },
     tr: {
       name: "Börek",
-      description: "Türk böreği. (Henüz ürün yelpazemizde yok — ürünler eklendiğinde bu kategoriyi etkinleştirin.)",
+      description: `Börek; incecik yufka katlarıyla hazırlanan, örneğin beyaz peynir ve maydanoz, ıspanak ya da kıymayla doldurulan tuzlu bir Türk hamur işidir. Tepsi böreğinden sigara böreğine kadar sayısız çeşidi vardır.
+
+Börek çok yakında Okan Foods ürün yelpazesinde.`,
+    },
+  },
+  baklava: {
+    en: {
+      name: "Baklava",
+      description: `Baklava is the famous Turkish pastry of crisp layers of filo with nuts, soaked in sugar syrup and often finished with pistachio. Lovely with a cup of Turkish coffee or tea.
+
+Baklava is coming soon to the Okan Foods range.`,
+    },
+    tr: {
+      name: "Baklava",
+      description: `Baklava; ince yufka katları ve cevizle ya da fıstıkla hazırlanan, şerbetle tatlandırılan ve çoğunlukla Antep fıstığıyla süslenen meşhur Türk tatlısıdır. Bir fincan Türk kahvesi ya da çayla harika gider.
+
+Baklava çok yakında Okan Foods ürün yelpazesinde.`,
+    },
+  },
+  desserts: {
+    en: {
+      name: "Desserts",
+      description: `Turkish cuisine has a rich tradition of desserts, from künefe and fırın sütlaç (baked rice pudding) to Turkish delight (lokum). Sweet, festive and the perfect way to end a meal.
+
+Turkish desserts are coming soon to the Okan Foods range.`,
+    },
+    tr: {
+      name: "Tatlılar",
+      description: `Türk mutfağının künefeden fırın sütlaca, lokuma kadar zengin bir tatlı geleneği vardır. Tatlı, bayram havasında ve bir yemeği taçlandırmak için mükemmel.
+
+Türk tatlıları çok yakında Okan Foods ürün yelpazesinde.`,
     },
   },
   "turkse-specialiteiten": {

@@ -23,21 +23,74 @@ Mantı bereiden is eenvoudig: doe de mantı rechtstreeks uit de vriezer in koken
     seoDescription:
       "Turkse mantı online kopen bij Okan Foods: Kayseri mantısı met gekruid rundergehakt en patatesli hingel met aardappel. Diepgevroren, in 8–10 minuten klaar.",
   },
-  // Prepared for the future but NOT published: inactive until real products exist.
+  // Range categories shown on the homepage (December 2026). Until a category has products, its page shows a
+  // "coming soon" message and is kept out of search engines and the menu (see the category page).
+  {
+    slug: "pogaca",
+    name: "Poğaça",
+    description: `Poğaça is een zacht, hartig Turks broodje met een glanzende bovenkant, vaak gevuld met witte kaas, aardappel of olijven en bestrooid met sesam of nigellazaad. Je vindt het bij vrijwel elk Turks ontbijt en het is heerlijk bij een glas thee.
+
+Poğaça komt binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-pogaca.jpg",
+    sortOrder: 2,
+    isActive: true,
+  },
+  {
+    slug: "lahmacun",
+    name: "Lahmacun",
+    description: `Lahmacun is een dun, krokant Turks platbrood met een laagje gekruid gehakt, tomaat en paprika. Traditioneel eet je het met verse peterselie, rode ui en een kneepje citroen, vaak opgerold.
+
+Lahmacun komt binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-lahmacun.jpg",
+    sortOrder: 3,
+    isActive: true,
+  },
+  {
+    slug: "simit",
+    name: "Simit",
+    description: `Simit is het bekende Turkse sesambroodje in ringvorm: knapperig van buiten, zacht van binnen en rijkelijk bedekt met sesamzaad. Een klassieker bij het ontbijt, met witte kaas, olijven en thee.
+
+Simit komt binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-simit.jpg",
+    sortOrder: 4,
+    isActive: true,
+  },
   {
     slug: "borek",
     name: "Börek",
-    description: "Turkse börek. (Nog niet in het assortiment — activeer deze categorie zodra er producten zijn.)",
-    image: null,
-    sortOrder: 2,
-    isActive: false,
+    description: `Börek is een hartig Turks gebak van flinterdunne lagen yufka-deeg, bijvoorbeeld gevuld met witte kaas en peterselie, spinazie of gehakt. Er bestaan talloze varianten, van ovenschotel tot gerold.
+
+Börek komt binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-borek.jpg",
+    sortOrder: 5,
+    isActive: true,
+  },
+  {
+    slug: "baklava",
+    name: "Baklava",
+    description: `Baklava is het beroemde Turkse gebak van knapperige laagjes filodeeg met noten, overgoten met suikersiroop en vaak afgewerkt met pistache. Lekker bij een kop Turkse koffie of thee.
+
+Baklava komt binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-baklava.jpg",
+    sortOrder: 6,
+    isActive: true,
+  },
+  {
+    slug: "desserts",
+    name: "Desserts",
+    description: `De Turkse keuken kent een rijke traditie van desserts, van künefe en fırın sütlaç (gebakken rijstpudding) tot lokum. Zoet, feestelijk en perfect om een maaltijd mee af te sluiten.
+
+Turkse desserts komen binnenkort in het assortiment van Okan Foods.`,
+    image: "/images/categories/turkse-desserts.jpg",
+    sortOrder: 7,
+    isActive: true,
   },
   {
     slug: "turkse-specialiteiten",
     name: "Turkse specialiteiten",
     description: "Overige Turkse specialiteiten. (Nog niet in het assortiment.)",
     image: null,
-    sortOrder: 3,
+    sortOrder: 9,
     isActive: false,
   },
 ];

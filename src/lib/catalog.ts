@@ -125,6 +125,25 @@ export const getNavCategories = cache(async () => {
   return rows.map((r) => localize(r, locale));
 });
 
+/** Every active category in admin order (incl. ones without products yet), for the homepage range tiles. */
+export const getRangeCategories = cache(async () => {
+  const locale = await getLocale();
+  const rows = await cached("range-categories", () =>
+    db
+      .select({ slug: schema.categories.slug, name: schema.categories.name, image: schema.categories.image, translations: schema.categories.translations })
+      .from(schema.categories)
+      .where(eq(schema.categories.isActive, true))
+      .orderBy(asc(schema.categories.sortOrder), asc(schema.categories.name)),
+  );
+  return rows.map((r) => localize(r, locale));
+});
+
+/** Number of active products in a category (0 = "coming soon"). */
+export async function countCategoryProducts(categoryId: number) {
+  const [r] = await db.select({ n: sql<number>`count(*)::int` }).from(P).where(and(eq(P.categoryId, categoryId), eq(P.status, "active")));
+  return r?.n ?? 0;
+}
+
 export async function getCategoryBySlug(slug: string) {
   const [c] = await db
     .select()

@@ -275,5 +275,29 @@ if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   }
 }
 
+// One-time (December 2026): range categories for the homepage. New categories are inserted above; the
+// existing placeholder "börek" row is activated with its new text/photo, but only while it still holds the
+// original placeholder (admin edits are never overwritten).
+{
+  const MARK = "_migration_range_categories_2026_12";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    const [row] = await db.select().from(schema.categories).where(eq(schema.categories.slug, "borek"));
+    const next = categoriesSeed.find((c) => c.slug === "borek")!;
+    let changed = 0;
+    if (row && !row.isActive && (row.description ?? "").includes("Nog niet in het assortiment")) {
+      await db
+        .update(schema.categories)
+        .set({ name: next.name, description: next.description, image: next.image, sortOrder: next.sortOrder, isActive: true, translations: categoryTranslations.borek })
+        .where(eq(schema.categories.id, row.id));
+      changed++;
+    }
+    const [spec] = await db.select().from(schema.categories).where(eq(schema.categories.slug, "turkse-specialiteiten"));
+    if (spec && !spec.isActive) await db.update(schema.categories).set({ sortOrder: 9 }).where(eq(schema.categories.id, spec.id));
+    await db.insert(schema.settings).values({ key: MARK, value: { at: new Date().toISOString(), changed } });
+    console.log(`✓ Range categories (${MARK}): ${changed} existing category updated`);
+  }
+}
+
 console.log("✓ Seed complete");
 await client.end();

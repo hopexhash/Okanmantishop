@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/i18n/link";
-import { getBestsellers, getContentPage, getFeatured, getNavCategories } from "@/lib/catalog";
+import { getBestsellers, getContentPage, getFeatured, getRangeCategories } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { renderMarkdown } from "@/lib/markdown";
 import { splitSections } from "@/lib/sections";
@@ -30,9 +30,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [s, categories, bestsellers, featured, faq] = await Promise.all([
+  const [s, rangeCategories, bestsellers, featured, faq] = await Promise.all([
     getSettings(),
-    getNavCategories(),
+    getRangeCategories(),
     getBestsellers(8),
     getFeatured(4),
     getContentPage("veelgestelde-vragen"),
@@ -42,12 +42,8 @@ export default async function HomePage() {
   const home = s.home;
   const products = bestsellers.length ? bestsellers : featured;
 
-  // Shop tiles: real categories first, then the products themselves (only what is actually sold).
-  const tiles = [
-    ...categories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name, image: c.image ?? products.find((p) => p.categorySlug === c.slug)?.hoverImage ?? null })),
-    ...products.slice(0, 3).map((p) => ({ href: `/product/${p.slug}`, label: p.name, image: p.hoverImage ?? p.image })),
-    { href: "/producten", label: t("home.allProducts"), image: home.storyImage },
-  ];
+  // Range tiles: every active category in admin order (Mantı, Poğaça, Lahmacun, Simit, Börek, Baklava, Desserts).
+  const tiles = rangeCategories.map((c) => ({ href: `/categorie/${c.slug}`, label: c.name, image: c.image }));
   const faqItems = faq ? splitSections(faq.body).sections.slice(0, 6) : [];
 
   return (
@@ -80,14 +76,14 @@ export default async function HomePage() {
         <section aria-label={t("home.shopAria")} className="container-x">
           <ul
             className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:scroll-px-0 sm:px-0 lg:grid lg:gap-4 lg:overflow-visible lg:[grid-template-columns:repeat(var(--tiles),minmax(0,1fr))] [&::-webkit-scrollbar]:hidden"
-            style={{ ["--tiles" as string]: Math.min(tiles.length, 5) }}
+            style={{ ["--tiles" as string]: Math.min(tiles.length, 7) }}
           >
-            {tiles.slice(0, 5).map((t, i) => (
-              <li key={t.href} className="enter-rise w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto" style={{ ["--d" as string]: `${950 + i * 90}ms` }}>
+            {tiles.slice(0, 7).map((t, i) => (
+              <li key={t.href} className="enter-rise w-[42%] flex-none snap-start sm:w-[30%] lg:w-auto" style={{ ["--d" as string]: `${950 + i * 70}ms` }}>
                 <Link href={t.href} className="group relative block aspect-[16/11] overflow-hidden rounded-sm bg-ivory">
-                  {t.image && <Image quality={85} src={t.image} alt="" aria-hidden fill sizes="(min-width:1024px) 20vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  {t.image && <Image quality={85} src={t.image} alt="" aria-hidden fill sizes="(min-width:1024px) 15vw, (min-width:640px) 30vw, 42vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
                   <span className="absolute inset-0 bg-ink/30 transition-colors group-hover:bg-ink/40" aria-hidden />
-                  <span className="absolute inset-0 flex items-center justify-center p-3 text-center text-sm font-semibold uppercase tracking-[0.1em] text-white sm:text-base">{t.label}</span>
+                  <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-sm font-semibold uppercase tracking-[0.1em] text-white sm:text-base lg:text-[0.8rem] xl:text-sm">{t.label}</span>
                 </Link>
               </li>
             ))}
