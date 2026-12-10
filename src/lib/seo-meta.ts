@@ -10,7 +10,7 @@ import { brandedTitle, fullTitle, trimDescription } from "./seo-text";
 import { absoluteUrl } from "./url";
 
 /** Fallback social image when neither the page nor the settings provide one. */
-export const DEFAULT_OG_IMAGE = "/images/site/hero-manti.jpg";
+export const DEFAULT_OG_IMAGE = "/images/site/turkse-tafel-manti-simit-baklava.jpg";
 
 /**
  * Canonical + hreflang for one page. `internalPath` is the Dutch app path ("/product/x");

@@ -322,5 +322,25 @@ if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
   }
 }
 
+// One-time (December 2026): new homepage hero photo, only where the old default is still set.
+{
+  const MARK = "_migration_hero_photo_2026_12";
+  const [done] = await db.select().from(schema.settings).where(eq(schema.settings.key, MARK));
+  if (!done) {
+    let changed = 0;
+    const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "hero"));
+    const v = row?.value as Record<string, unknown> | undefined;
+    if (v && v.image === "/images/site/hero-manti.jpg") {
+      const next: Record<string, unknown> = { ...v, image: "/images/site/turkse-tafel-manti-simit-baklava.jpg" };
+      if (v.imageAlt === "Turkse mantı met yoghurt en paprika op een koperen schaal")
+        next.imageAlt = "Turkse tafel met mantı op een koperen schaal, simit, poğaça, lahmacun, baklava en Turkse thee";
+      await db.update(schema.settings).set({ value: next, updatedAt: new Date() }).where(eq(schema.settings.key, "hero"));
+      changed++;
+    }
+    await db.insert(schema.settings).values({ key: MARK, value: { at: new Date().toISOString(), changed } });
+    console.log(`✓ Hero photo (${MARK}): ${changed} setting(s) updated`);
+  }
+}
+
 console.log("✓ Seed complete");
 await client.end();

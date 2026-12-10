@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("blog.metaDescription"),
       locale: OG_LOCALE[locale],
       url: localizePath("/blog", locale),
-      images: [{ url: "/images/site/hero-manti.jpg" }],
+      images: [{ url: "/images/site/turkse-tafel-manti-simit-baklava.jpg" }],
     },
   };
 }

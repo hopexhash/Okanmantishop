@@ -129,8 +129,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     primaryHref: "/producten",
     secondaryCta: "Bekijk bestsellers",
     secondaryHref: "/producten?sort=popular",
-    image: "/images/site/hero-manti.jpg",
-    imageAlt: "Turkse mantı met yoghurt en paprika op een koperen schaal",
+    image: "/images/site/turkse-tafel-manti-simit-baklava.jpg",
+    imageAlt: "Turkse tafel met mantı op een koperen schaal, simit, poğaça, lahmacun, baklava en Turkse thee",
     packshot: "/images/products/kayseri-mantisi-verpakking.png",
   },
   home: {

@@ -29,7 +29,7 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
       text: "From Kayseri mantısı to patatesli hingel: Turkish mantı made to our mothers' recipes. Frozen, and on the table in about 10 minutes.",
       primaryCta: "Discover our products",
       secondaryCta: "View bestsellers",
-      imageAlt: "Turkish mantı with yoghurt and paprika on a copper platter",
+      imageAlt: "Turkish table with mantı on a copper tray, simit, poğaça, lahmacun, baklava and Turkish tea",
     },
     home: {
       storyEyebrow: "Since 2019",
@@ -100,7 +100,7 @@ export const DEFAULT_I18N: Record<"en" | "tr", SettingsOverlay> = {
       text: "Kayseri mantısından patatesli hingele: annelerimizin tarifleriyle Türk mantısı. Dondurulmuş, yaklaşık 10 dakikada sofranızda.",
       primaryCta: "Ürünlerimizi keşfedin",
       secondaryCta: "Çok satanları görün",
-      imageAlt: "Bakır tabakta yoğurt ve kırmızı biberli Türk mantısı",
+      imageAlt: "Bakır tepside mantı, simit, poğaça, lahmacun, baklava ve Türk çayıyla Türk sofrası",
     },
     home: {
       storyEyebrow: "2019'dan beri",

@@ -51,8 +51,10 @@ export default async function HomePage() {
       {/* ───────── HERO BANNER ───────── */}
       <section className="container-x" aria-labelledby="hero-title">
         <div className="enter-reveal relative flex min-h-[19rem] items-center justify-center overflow-hidden rounded-sm bg-ink sm:min-h-[22rem] lg:min-h-[clamp(26rem,28vw,40rem)]">
-          <Image src={h.image} alt={h.imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:3000px) 2600px, (min-width:2200px) 2100px, (min-width:1280px) 94vw, 100vw" quality={85} data-hero className="enter-zoom object-cover object-[50%_68%]" />
-          <span className="enter-fade absolute inset-0 bg-ink/45" aria-hidden />
+          <Image src={h.image} alt={h.imageAlt} fill loading="eager" fetchPriority="high" sizes="(min-width:3000px) 2600px, (min-width:2200px) 2100px, (min-width:1280px) 94vw, 100vw" quality={85} data-hero className="enter-zoom object-cover object-center" />
+          <span className="enter-fade absolute inset-0 bg-ink/40" aria-hidden />
+          {/* Soft darker glow behind the centred text, so it stays readable over the bright centre of the photo. */}
+          <span className="enter-fade absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_50%,rgb(29_27_26/0.5),transparent_75%)]" aria-hidden />
           <div className="relative z-10 max-w-2xl px-6 py-12 text-center text-white">
             <h1 id="hero-title" className="text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.08] text-balance" aria-label={h.title}>
               {h.title.split(" ").map((w, i, all) => (
